@@ -1,4 +1,4 @@
-package dev.crec.generator.artifact.source
+package dev.crec.generator.providers
 
 import com.squareup.moshi.Moshi
 import okhttp3.OkHttpClient
@@ -8,5 +8,4 @@ interface ModProvider {
     val moshi: Moshi
 
     suspend fun process(projectId: String)
-    suspend fun processVersion(projectId: String, fileId: String, bytes: ByteArray)
 }

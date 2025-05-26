@@ -1,4 +1,4 @@
-package dev.crec.generator.artifact.cache
+package dev.crec.generator.cache
 
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.adapter

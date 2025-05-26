@@ -1,10 +1,10 @@
-package dev.crec.generator.artifact.source
+package dev.crec.generator.providers.modrinth
 
 import com.squareup.moshi.Moshi
+import dev.crec.generator.providers.ModProvider
 import okhttp3.OkHttpClient
-import java.net.URI
 
-class ModrinthProvider(client: OkHttpClient, moshi: Moshi) : AbstractProvider(client, moshi) {
+class ModrinthProvider(override val client: OkHttpClient, override val moshi: Moshi) : ModProvider {
     override suspend fun process(projectId: String) {
         TODO("Not yet implemented")
     }

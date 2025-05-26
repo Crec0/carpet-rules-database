@@ -2,8 +2,9 @@ package dev.crec.generator
 
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import dev.crec.generator.artifact.cache.CacheManager
-import dev.crec.generator.artifact.source.curseforge.CurseforgeProvider
+import dev.crec.generator.cache.CacheManager
+import dev.crec.generator.providers.curseforge.CurseforgeProvider
+import dev.crec.generator.repo.Repository
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
@@ -50,8 +51,11 @@ val cacheManager = CacheManager(moshi)
 fun main(args: Array<String>) {
     cacheManager.load()
     val cf = CurseforgeProvider(client, moshi)
+    val repo = Repository.load()
     runBlocking {
-        cf.processLocal("349239")
+//        cf.processLocal("349239")
+//        cf.processLocal("carpet-tis-addition-v1.66.1-mc1.21.5.jar")
+//        cf.processLocal("carpet-tis-addition-mc1.15.2-v1.29.0.jar")
     }
     cacheManager.save()
 }

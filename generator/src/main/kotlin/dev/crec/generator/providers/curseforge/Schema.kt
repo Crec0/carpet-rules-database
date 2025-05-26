@@ -1,4 +1,4 @@
-package dev.crec.generator.artifact.source.curseforge
+package dev.crec.generator.providers.curseforge
 
 import com.squareup.moshi.Json
 
