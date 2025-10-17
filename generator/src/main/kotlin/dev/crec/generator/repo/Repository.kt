@@ -27,24 +27,15 @@ data class Repository(
 ) {
     companion object {
         fun load(): Repository {
-            if (!SOURCE_FILE
-                    .toFile()
-                    .exists()
-            ) {
+            if (!SOURCE_FILE.toFile().exists()) {
                 logger.info { "No $SOURCE_FILE file exists. Creating a blank one." }
-
-                SOURCE_FILE
-                    .toFile()
-                    .createNewFile()
-
+                SOURCE_FILE.toFile().createNewFile()
                 return Repository()
             }
             FileSystem.SYSTEM
                 .source(SOURCE_FILE)
                 .use { fs ->
-                    val contents = fs
-                        .buffer()
-                        .readString(Charset.defaultCharset())
+                    val contents = fs.buffer().readString(Charset.defaultCharset())
 
                     if (contents.isEmpty()) return Repository()
                     val parsed = try {
@@ -53,6 +44,7 @@ data class Repository(
                         logger.error { "Failed to parse $SOURCE_FILE" }
                         throw e
                     }
+
                     logger.info { "Successfully parsed $SOURCE_FILE" }
 
                     return parsed

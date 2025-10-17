@@ -16,3 +16,7 @@ pnpm-lock.yaml
 
 # Ignore Gradle build output directory
 build
+
+.kotlin
+
+*.jar

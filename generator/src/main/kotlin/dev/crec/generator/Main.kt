@@ -53,7 +53,7 @@ fun main(args: Array<String>) {
     val cf = CurseforgeProvider(client, moshi)
     val repo = Repository.load()
     runBlocking {
-//        cf.processLocal("349239")
+        cf.processLocal("349239")
 //        cf.processLocal("carpet-tis-addition-v1.66.1-mc1.21.5.jar")
 //        cf.processLocal("carpet-tis-addition-mc1.15.2-v1.29.0.jar")
     }

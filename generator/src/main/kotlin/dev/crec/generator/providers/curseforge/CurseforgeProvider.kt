@@ -52,7 +52,7 @@ class CurseforgeProvider(
     }
 
     companion object {
-        fun String.toCurseURL() = HttpUrl
+        private fun String.toCurseURL() = HttpUrl
             .Builder()
             .scheme("https")
             .host("curseforge.com")

@@ -1,4 +1,4 @@
-package dev.crec.generator.providers
+package dev.crec.generator.repo
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
