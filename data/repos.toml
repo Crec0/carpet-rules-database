@@ -284,6 +284,21 @@ lang-file-path = "carpetgamerules/lang/en_us.json"
 branches = ["1.19", "1.20"]
 
 [[translations-json]]
+name = "Carpet Ice Addition"
+owner-repo = "Ice2974/Carpet-Ice-Addition"
+settings-file-paths = [
+    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionSettings.java",
+    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionEndPlatformSettings.java",
+    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionFluidSettings.java",
+    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionHighVersionSettings.java",
+    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionLowVersionSettings.java",
+    "com/ice2974/carpeticeaddition/settings/CalciteStonecuttingRecipeSettings.java",
+    "com/ice2974/carpeticeaddition/settings/CraftableCoralBlocksSettings.java",
+]
+lang-file-path = "carpet-ice-addition/lang/en_us.json"
+branches = ["main"]
+
+[[translations-json]]
 name = "Carpet Igny Addition"
 owner-repo = "liuyuexiaoyu1/Carpet-Igny-Addition"
 settings-file-paths = ["com/liuyue/igny/IGNYSettings.java"]
