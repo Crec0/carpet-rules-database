@@ -286,15 +286,7 @@ branches = ["1.19", "1.20"]
 [[translations-json]]
 name = "Carpet Ice Addition"
 owner-repo = "Ice2974/Carpet-Ice-Addition"
-settings-file-paths = [
-    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionSettings.java",
-    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionEndPlatformSettings.java",
-    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionFluidSettings.java",
-    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionHighVersionSettings.java",
-    "com/ice2974/carpeticeaddition/settings/CarpetIceAdditionLowVersionSettings.java",
-    "com/ice2974/carpeticeaddition/settings/CalciteStonecuttingRecipeSettings.java",
-    "com/ice2974/carpeticeaddition/settings/CraftableCoralBlocksSettings.java",
-]
+settings-file-paths = ["com/ice2974/carpeticeaddition/settings/CarpetIceAdditionSettings.java"]
 lang-file-path = "carpet-ice-addition/lang/en_us.json"
 branches = ["main"]
 
