@@ -295,7 +295,7 @@ name = "Carpet Igny Addition"
 owner-repo = "liuyuexiaoyu1/Carpet-Igny-Addition"
 settings-file-paths = ["com/liuyue/igny/IGNYSettings.java"]
 lang-file-path = "carpet-igny-addition/lang/en_us.json"
-branches = ["master"]
+branches = ["carpet-rules-database-support"]
 
 [[translations-json]]
 name = "Carpet Org Addition"
