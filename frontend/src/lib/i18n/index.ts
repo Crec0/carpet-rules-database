@@ -20,21 +20,23 @@ export const dictionaries: Record<string, Messages> = {
     zh_TW
 };
 
+function localeFor(code: string) {
+    try {
+        return new Intl.Locale(code.replace("_", "-")).maximize();
+    } catch {
+        return undefined;
+    }
+}
+
 export function preferredLanguage(available: string[], preferences: readonly string[]) {
     for (const preference of preferences) {
-        let locale: Intl.Locale;
-        try {
-            locale = new Intl.Locale(preference);
-        } catch {
-            continue;
-        }
-        const { language, region, script } = locale.maximize();
+        const locale = localeFor(preference);
+        if (!locale) continue;
+        const { language, region, script } = locale;
         const code = language + "_" + region;
         if (available.includes(code)) return code;
         const match = available.find(
-            (item) =>
-                item.startsWith(language + "_") &&
-                new Intl.Locale(item.replace("_", "-")).maximize().script === script
+            (item) => item.startsWith(language + "_") && localeFor(item)?.script === script
         );
         if (match) return match;
     }

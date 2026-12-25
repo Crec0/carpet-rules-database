@@ -412,12 +412,13 @@ test("page jumps accept only whole page numbers in the current result set", () =
 
 test("every interface translation has the English keys and interpolation parameters", () => {
     const params = (value) => (value.match(/\{\w+\}/g) ?? []).sort();
-    for (const messages of Object.values(dictionaries)) {
-        expect(Object.keys(messages).sort()).toEqual(Object.keys(dictionaries.en_US).sort());
-        for (const [key, value] of Object.entries(messages)) {
-            expect(value.trim()).not.toBe("");
-            expect(params(value)).toEqual(params(dictionaries.en_US[key]));
-        }
+    const english = dictionaries.en_US;
+    for (const messages of new Set(Object.values(dictionaries))) {
+        for (const value of Object.values(messages)) expect(value.trim()).not.toBe("");
+        if (messages === english) continue;
+        expect(Object.keys(messages).sort()).toEqual(Object.keys(english).sort());
+        for (const [key, value] of Object.entries(messages))
+            expect(params(value)).toEqual(params(english[key]));
     }
 });
 
@@ -425,6 +426,7 @@ test("language preferences match by region and script with an English fallback",
     const available = Object.keys(dictionaries);
     expect(preferredLanguage(available, ["en-GB"])).toBe("en_GB");
     expect(preferredLanguage(available, ["invalid_", "de", "fr-CA"])).toBe("fr_FR");
+    expect(preferredLanguage(["en_US", "fr_12", "fr_FR"], ["fr-CA"])).toBe("fr_FR");
     expect(preferredLanguage(available, ["zh-HK"])).toBe("zh_TW");
     expect(preferredLanguage(available, ["zh-Hans"])).toBe("zh_CN");
     expect(preferredLanguage(available, ["de-DE"])).toBe("en_US");
