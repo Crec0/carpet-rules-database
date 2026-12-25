@@ -40,7 +40,7 @@ Each rule groups identical metadata and links to publication pages. The `publish
 ```
 
 - `parsed_data.json` is the frontend database. New results replace only their covered game versions. A run that produces identical data leaves the file untouched.
-- `versions.json` records the selected release, provider ID, revision, date and parse status per project and Minecraft version. A revision change can trigger a scan even if the version label is unchanged. Empty results are remembered. Failed or pending scans can be retried.
+- `versions.json` records the selected release, provider ID, revision, date and parse status per project and Minecraft version. A revision change can trigger a scan even if the version label is unchanged. Empty first scans are remembered. If a replacement has no rules for a previously covered game, the run fails, preserves the old rules and retries that release next time.
 - `scans.json` stores opaque asset keys and Fabric dependency predicates for Git hosts. Keep all three files together between runs.
 
 Online runs resume the output automatically. `--resume=path` selects a different starting database. `--report=path` and `--scans=path` override the state files beside the output. `--limit=N` allows N new parses per project (default 5). `--scan-limit=N` separately bounds compatibility discovery for Git hosts and defaults to the same limit. Zero uses only known compatibility records. Git hosts are checked newest first. Each run also works through older unscanned assets within this budget, including files added to historical releases.

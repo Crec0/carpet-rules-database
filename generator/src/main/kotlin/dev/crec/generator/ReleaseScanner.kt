@@ -79,17 +79,17 @@ class ReleaseScanner(
         val repo = project.repo
         val scanned = mutableSetOf<ReleaseAsset>()
         val failures = mutableSetOf<ReleaseAsset>()
-        database.refreshPublished(repo, selected)
-        for (release in selected) {
-            val needed = report.needsScan(repo, release, database)
-            if (!needed) {
-                if (project.isBaseMod) libraries.register(project, release)
-                continue
-            }
-            if (scanned.size + failures.size >= limit) continue
+        val (pending, known) = selected.partition { report.needsScan(repo, it, database) }
+        database.refreshPublished(repo, known)
+        if (project.isBaseMod) selected.forEach { libraries.register(project, it) }
+        for (release in pending.take(limit)) {
             try {
                 val file = jars.get(release)
                 val parsed = parseRelease(project, release, file, libraries)
+                // Empty first scans are valid. An empty replacement must never certify old rows.
+                val covered = parsed.keys.flatMap { it.minecraft }
+                val missing = release.minecraft.filter { it !in covered && database.hasGame(repo, it) }
+                check(missing.isEmpty()) { "No replacement rules for $missing" }
                 if (project.isBaseMod) libraries.register(project, release, file)
                 database.replace(repo, parsed)
                 scanned += release
@@ -103,5 +103,6 @@ class ReleaseScanner(
             database.retainGames(repo, selected.flatMapTo(hashSetOf()) { it.minecraft })
         }
         report.record(repo, selected, database, scanned, failures)
+        check(failures.isEmpty()) { "${failures.size} release scans failed" }
     }
 }

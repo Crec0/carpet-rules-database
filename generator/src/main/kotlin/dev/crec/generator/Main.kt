@@ -74,9 +74,12 @@ fun main(args: Array<String>) {
                 System.err.println("::warning::${project.repo} - ${e.message}")
             }
         }
-        check(failures < projects.size) { "All repository lookups failed" }
         index.save()
         report.save()
+        if (failures > 0) {
+            if (failures < projects.size || resume != null) database.save(output)
+            error("$failures of ${projects.size} project scans failed")
+        }
     }
     println(if (database.save(output)) "Updated $output" else "No changes to $output")
 }

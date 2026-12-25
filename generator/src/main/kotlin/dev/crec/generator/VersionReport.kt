@@ -18,9 +18,9 @@ class VersionReport(private val file: File) {
     private fun state(repo: String, game: String) = (rows[repo] as? Map<*, *>)?.get(game) as? Map<*, *>
 
     fun needsScan(repo: String, asset: ReleaseAsset, database: RuleDatabase): Boolean {
-        val known = database.has(repo, asset)
         return asset.minecraft.any { game ->
             val old = state(repo, game)
+            val known = database.hasGame(repo, game, asset)
             when {
                 old == null -> !known
                 old["id"] != asset.id || old["revision"] != asset.revision -> true

@@ -627,12 +627,15 @@ test("compact ranges reproduce each rule's exact supported versions", () => {
     }
 });
 
-test("the provider link selects the matching publication or source for every supported version", () => {
+test("each declared game links to its publication or source", () => {
     for (const rule of rules) {
-        for (const game of supportedVersions(rule)) {
-            const target = publicationFor(rule, [game])?.url ?? rule.source?.url;
-            const record = report[rule.repo];
-            expect(target).toBe(rule.source ? record.source.url : record[game].url);
+        const record = report[rule.repo];
+        if (rule.source) expect(rule.source.url).toBe(record.source.url);
+        for (const release of rule.releases) {
+            for (const game of release.minecraft) {
+                expect(publicationFor(rule, [game])?.url).toBe(release.url);
+                if (record[game].parsed) expect(release.url).toBe(record[game].url);
+            }
         }
     }
 });

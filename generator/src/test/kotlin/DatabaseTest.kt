@@ -4,7 +4,6 @@ import dev.crec.generator.providers.*
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.io.path.createTempDirectory
 import kotlin.test.*
 
 class DatabaseTest {
@@ -127,8 +126,7 @@ class DatabaseTest {
 
     @Test
     fun unchangedReleaseDoesNotDownloadOrRewriteAndChangedContentIsRescanned() {
-        val dir = createTempDirectory().toFile()
-        try {
+        withTempDirectory { dir ->
             val db = RuleDatabase()
             val file = File(dir, "rules.json")
             val state = File(dir, "versions.json")
@@ -157,17 +155,22 @@ class DatabaseTest {
             fun scan(database: RuleDatabase, release: ReleaseAsset) {
                 val report = VersionReport(state)
                 val scanner = ReleaseScanner(database, CompatibilityIndex(File(dir, "scans")), report, 1, 1)
-                TemporaryJars { _, target ->
-                    downloads++
-                    temp = target
-                    ZipOutputStream(target.outputStream()).use { zip ->
-                        zip.putNextEntry(ZipEntry("FactorySettings.class"))
-                        javaClass.getResourceAsStream("/FactorySettings.class")!!.use { it.copyTo(zip) }
+                try {
+                    TemporaryJars { _, target ->
+                        downloads++
+                        temp = target
+                        ZipOutputStream(target.outputStream()).use { zip ->
+                            if (release.revision == "broken") error("Download failed")
+                            if (release.revision == "empty") return@use
+                            zip.putNextEntry(ZipEntry("FactorySettings.class"))
+                            javaClass.getResourceAsStream("/FactorySettings.class")!!.use { it.copyTo(zip) }
+                        }
                     }
+                        .use { scanner.update(project, listOf(release), it) }
+                } finally {
+                    assertFalse(temp!!.exists())
+                    report.save()
                 }
-                    .use { scanner.update(project, listOf(release), it) }
-                assertFalse(temp!!.exists())
-                report.save()
             }
             scan(db, asset)
             assertTrue(db.save(file))
@@ -187,9 +190,13 @@ class DatabaseTest {
             scan(next, asset.copy(revision = "updated"))
             assertEquals(2, downloads)
             assertFalse(next.save(file))
-        } finally {
-            dir.listFiles()?.forEach { it.delete() }
-            dir.delete()
+            for (revision in listOf("empty", "broken")) {
+                val bad = asset.copy(revision = revision)
+                assertFailsWith<IllegalStateException> { scan(next, bad) }
+                assertTrue(next.has(project.repo, asset))
+                assertTrue(VersionReport(state).needsScan(project.repo, bad, next))
+                assertFalse(next.save(file))
+            }
         }
     }
 }

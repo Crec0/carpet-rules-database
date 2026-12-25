@@ -38,6 +38,7 @@ class PublishedDataTest {
                 }
             }
         }
+        assertTrue(claims.isNotEmpty(), "Expected published game versions")
         val db = RuleDatabase().also { it.restore(output) }
         val report = VersionReport(state)
         for ((repo, games) in adapter.fromJson(state.readText()) as Map<*, *>) {
@@ -48,7 +49,12 @@ class PublishedDataTest {
                     assertEquals(reference.minecraft, item["minecraft"])
                     continue
                 }
-                if (item !is Map<*, *> || item["parsed"] != true) continue
+                if (item !is Map<*, *>) continue
+                if (item["status"] == "pending" || item["status"] == "failed") {
+                    claims.remove(repo as String to game as String)
+                    continue
+                }
+                if (item["parsed"] != true) continue
                 val asset =
                     ReleaseAsset(
                         "renamed.jar",
@@ -60,10 +66,11 @@ class PublishedDataTest {
                         item["url"] as String,
                         item["revision"] as String,
                     )
-                assertEquals(asset.publicationUrl to asset.version, claims[repo as String to game])
+                assertEquals(asset.publicationUrl to asset.version, claims.remove(repo as String to game))
                 assertEquals(asset.published, dates[repo to game])
                 assertFalse(report.needsScan(repo, asset, db), "$repo $game")
             }
         }
+        assertTrue(claims.isEmpty(), "Missing parsed records for ${claims.keys}")
     }
 }

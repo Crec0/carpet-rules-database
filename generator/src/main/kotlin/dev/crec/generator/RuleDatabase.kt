@@ -76,18 +76,15 @@ class RuleDatabase {
         if (rows.getOrPut(key) { linkedSetOf() }.add(link)) modified = true
     }
 
-    fun has(repo: String, asset: ReleaseAsset): Boolean {
-        val games =
-            projects[repo]
-                ?.values
-                ?.asSequence()
-                ?.flatten()
-                ?.filter { it.url == asset.publicationUrl && it.version == asset.version }
-                ?.flatMap { it.minecraft }
-                ?.toSet()
-                .orEmpty()
-        return games.containsAll(asset.minecraft)
-    }
+    fun hasGame(repo: String, game: String, asset: ReleaseAsset? = null) =
+        projects[repo]?.values.orEmpty().any { links ->
+            links.any { link ->
+                game in link.minecraft &&
+                    (asset == null || link.url == asset.publicationUrl && link.version == asset.version)
+            }
+        }
+
+    fun has(repo: String, asset: ReleaseAsset) = asset.minecraft.all { hasGame(repo, it, asset) }
 
     /** Refresh metadata for known artifacts without opening the jar again. */
     fun refreshPublished(repo: String, assets: List<ReleaseAsset>) {
@@ -141,7 +138,6 @@ class RuleDatabase {
             if (remaining.isNotEmpty()) add(repo, rule, publication.copy(minecraft = remaining))
         }
         for ((asset, rows) in updates) for (rule in rows) add(repo, rule, asset.publication())
-        modified = true
     }
 
     fun restore(file: File) {
