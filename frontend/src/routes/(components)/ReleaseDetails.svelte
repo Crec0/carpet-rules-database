@@ -76,7 +76,6 @@
     {#if active}
         {@render contents()}
     {:else}
-        <!-- Native command buttons still work on static pages without scripting. -->
         <noscript>{@render contents()}</noscript>
     {/if}
 </dialog>

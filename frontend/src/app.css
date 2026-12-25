@@ -294,12 +294,8 @@ select {
     min-width: 0;
     flex: 1;
     height: 100%;
-    background: transparent;
     box-shadow: none;
-    padding: 0;
-    font: inherit;
     color: var(--ink);
-    border: 0;
     outline: none;
 }
 
@@ -455,8 +451,7 @@ footer {
     padding: 3px;
 }
 
-.text-button:not(:disabled):hover,
-.release-dialog a:hover {
+.text-button:not(:disabled):hover {
     text-decoration: underline;
 }
 
@@ -477,10 +472,7 @@ footer {
     margin-top: 18px;
 }
 
-.field-header,
-.field > label {
-    display: flex;
-    align-items: center;
+.field-header {
     min-height: 26px;
     font-size: 14px;
     font-weight: 680;
@@ -547,7 +539,6 @@ footer {
 
 .choices {
     margin: 7px -5px 0;
-    min-height: 132px;
     height: 165px;
     scrollbar-color: var(--line) transparent;
 }
@@ -868,7 +859,6 @@ h1 {
     background: var(--field);
     border: 1px solid var(--line);
     border-radius: var(--radius-small);
-    color: var(--text);
 }
 
 .compatibility {
@@ -1418,7 +1408,6 @@ dialog .choices {
 
     .mobile-filter {
         padding-inline: 10px;
-        gap: 6px;
         font-size: 14px;
     }
 }

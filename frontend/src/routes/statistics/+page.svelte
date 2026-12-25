@@ -1,29 +1,13 @@
 <script lang="ts">
-    import { onMount } from "svelte";
     import ArrowLeft from "lucide-svelte/icons/arrow-left";
     import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
     import ChevronDown from "lucide-svelte/icons/chevron-down";
     import { displayValue } from "#lib/catalog.js";
-    import SiteTitle from "../(components)/SiteTitle.svelte";
-    import SiteFooter from "../(components)/SiteFooter.svelte";
-    import SiteTools from "../(components)/SiteTools.svelte";
-    import { browserLanguage, createUI, saveLanguage } from "#lib/i18n/index.js";
+    import InfoPage from "../(components)/InfoPage.svelte";
     import { rulePath } from "#lib/share.js";
-    import { startAnalytics } from "#lib/analytics.js";
     import type { PageData } from "./$types";
 
     let { data }: { data: PageData } = $props();
-    let language = $state("en_US");
-    const ui = $derived(createUI(language));
-    const m = $derived(ui.m);
-    $effect(() => {
-        document.documentElement.lang = ui.tag;
-    });
-    onMount(() => {
-        language = browserLanguage(data.languages.map((item) => item.code));
-        startAnalytics();
-    });
-
     let project = $state("");
     let version = $state("");
     let type = $state("");
@@ -77,210 +61,204 @@
     }
 </script>
 
-<svelte:head>
-    <title>{m.statistics} | {m.title}</title>
-    <meta name="description" content={m.statsHelp} />
-</svelte:head>
-
-{#snippet bars(rows: { label: string; count: number; href: string }[])}
-    {const max = $derived(Math.max(1, ...rows.map((row) => row.count)))}
-    <div class="scroll bars">
-        {#each rows as row (row.label)}
-            <a href={row.href} data-sveltekit-reload>
-                <span>{row.label}</span><strong>{ui.number(row.count)}</strong>
-                <i aria-hidden="true" style:width={(100 * row.count) / max + "%"}></i>
-            </a>
-        {/each}
-    </div>
-{/snippet}
-
-<header class="topbar">
-    <div class="frame top-inner">
-        <SiteTitle label={m.home} />
-        <SiteTools
-            {ui}
-            {language}
-            languages={data.languages}
-            select={(code) => {
-                language = code;
-                saveLanguage(code);
-            }}
-        />
-    </div>
-</header>
-
-<main class="frame">
-    <a class="back" href="/" data-sveltekit-reload><ArrowLeft size={16} />{m.browseRules}</a>
-    <h1>{m.statistics}</h1>
-    <p>{m.statsHelp}</p>
-    <dl class="summary">
-        {#each [[m.rules, data.total], [m.projectsTotal, data.projects.length], [m.definitions, data.definitions], [m.duplicates, data.duplicates.length]] as item}
-            <div>
-                <dt>{item[0]}</dt>
-                <dd>{ui.number(Number(item[1]))}</dd>
-            </div>
-        {/each}
-    </dl>
-    <div class="panels">
-        <section>
-            <h2>{m.byProject}</h2>
-            <select aria-label={m.byProject} bind:value={version}>
-                <option value="">{m.allVersions}</option>
-                {#each data.versions as game}<option value={game}>Minecraft {game}</option>{/each}
-            </select>
-            {@render bars(byProject)}
-        </section>
-        <section>
-            <h2>{m.byVersion}</h2>
-            <select aria-label={m.byVersion} bind:value={project}>
-                <option value="">{m.allProjects}</option>
-                {#each data.projects as row}<option value={row.name}>{row.name}</option>{/each}
-            </select>
-            {@render bars(byVersion)}
-        </section>
-        <section class="wide">
-            <h2>{m.byType}</h2>
-            <p>{m.statsOptionsHelp}</p>
-            <select aria-label={m.byType} bind:value={optionKind} onchange={() => (expanded = undefined)}>
-                <option value="">{m.allTypes}</option>
-                <option value="required">{m.required}</option>
-                <option value="suggested">{m.suggested}</option>
-                <option value="missing">{m.missingOptions}</option>
-            </select>
-            <div class="scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">{m.type}</th>
-                            {#each [[m.required, m.requiredShort], [m.suggested, m.suggestedShort], [m.missingOptions, m.missingShort]] as labels}
-                                <th scope="col" aria-label={labels[0]} title={labels[0]}>
-                                    <span class="full-label">{labels[0]}</span><span class="short-label">
-                                        {labels[1]}
-                                    </span>
-                                </th>
-                            {/each}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {#each rows as row (row.type)}
-                            {const open = $derived(expanded === row.type)}
-                            <tr>
-                                <th scope="row">
-                                    <div class="type-name">
-                                        {#if row.required.length || row.suggested.length}
-                                            <button
-                                                class="expand-type"
-                                                aria-expanded={open}
-                                                aria-label={m.byType + " · " + row.type}
-                                                onclick={() => (expanded = open ? undefined : row.type)}
-                                            >
-                                                <ChevronDown size={16} />
-                                            </button>
-                                        {/if}
-                                        <a data-sveltekit-reload href={browse({ type: row.type })}>
-                                            <code>{row.type}</code>
-                                        </a>
-                                    </div>
-                                </th>
-                                {#each optionColumns as kind}
-                                    <td>{ui.number(row[kind].length)}</td>
-                                {/each}
-                                <td>
-                                    {#if row.missing}
-                                        <a href="#missing" onclick={() => (type = row.type)}>
-                                            {ui.number(row.missing)}
-                                        </a>
-                                    {:else}
-                                        {ui.number(0)}
-                                    {/if}
-                                </td>
-                            </tr>
-                            {#if open}
-                                <tr class="option-values">
-                                    <td colspan="4">
-                                        {#each optionColumns as kind}
-                                            {#if row[kind].length}
-                                                <strong>{m[kind]}</strong>
-                                                <ul aria-label={m[kind]}>
-                                                    {#each row[kind] as value}
-                                                        <li><code>{displayValue(value, m.unknown)}</code></li>
-                                                    {/each}
-                                                </ul>
-                                            {/if}
-                                        {/each}
-                                    </td>
-                                </tr>
-                            {/if}
-                        {/each}
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <th scope="row">{m.total}</th><td>{ui.number(totals.required)}</td>
-                            <td>{ui.number(totals.suggested)}</td><td>{ui.number(totals.missing)}</td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </div>
-        </section>
-        <section>
-            <h2>
-                {m.duplicates}
-                <span class="count">
-                    {ui.number(showFolded ? data.folded.length : data.duplicates.length)}
-                </span>
-            </h2>
-            <select aria-label={m.duplicates} bind:value={showFolded}>
-                <option value={false}>{m.acrossProjects}</option>
-                <option value={true}>{m.foldedRules}</option>
-            </select>
-            <div class="scroll links">
-                {#if showFolded}
-                    {#each data.folded as row}
-                        <a
-                            data-sveltekit-reload
-                            href={browse({ name: row.name, strict: "1", project: row.project })}
-                        >
-                            <span>{row.name}<small>{row.project}</small></span>
-                            <strong>{ui.number(row.count)}</strong>
-                        </a>
-                    {/each}
-                {:else}
-                    {#each data.duplicates as row}
-                        <a data-sveltekit-reload href={browse({ name: row.name, strict: "1" })}>
-                            <span>{row.name}<small>{row.owners.join(" · ")}</small></span>
-                            <strong>{ui.number(row.owners.length)}</strong>
-                        </a>
-                    {/each}
-                {/if}
-            </div>
-        </section>
-        <section id="missing">
-            <h2>{m.missingOptions} <span class="count">{ui.number(missing.length)}</span></h2>
-            <select aria-label={m.missingOptions} bind:value={type}>
-                <option value="">{m.allTypes}</option>
-                {#each data.types.filter((row) => row.missing) as row}<option value={row.type}>
-                        {row.type}
-                    </option>{/each}
-            </select>
-            <div class="scroll links">
-                {#each missing as rule}
-                    <a data-sveltekit-reload href={rulePath(rule.id)}>
-                        <span>
-                            {rule.name}<small>
-                                {rule.project} · {rule.type}{rule.games ? " · " + rule.games : ""}
-                            </small>
-                        </span>
-                        <ArrowUpRight size={16} />
+<InfoPage page="statistics" languages={data.languages}>
+    {#snippet children(ui)}
+        {const m = $derived(ui.m)}
+        {#snippet bars(rows: { label: string; count: number; href: string }[])}
+            {const max = $derived(Math.max(1, ...rows.map((row) => row.count)))}
+            <div class="scroll bars">
+                {#each rows as row (row.label)}
+                    <a href={row.href} data-sveltekit-reload>
+                        <span>{row.label}</span><strong>{ui.number(row.count)}</strong>
+                        <i aria-hidden="true" style:width={(100 * row.count) / max + "%"}></i>
                     </a>
                 {/each}
             </div>
-        </section>
-    </div>
-</main>
-<SiteFooter {ui} />
+        {/snippet}
+
+        <main class="frame">
+            <a class="back" href="/" data-sveltekit-reload><ArrowLeft size={16} />{m.browseRules}</a>
+            <h1>{m.statistics}</h1>
+            <p>{m.statsHelp}</p>
+            <dl class="summary">
+                {#each [[m.rules, data.total], [m.projectsTotal, data.projects.length], [m.definitions, data.definitions], [m.duplicates, data.duplicates.length]] as item}
+                    <div>
+                        <dt>{item[0]}</dt>
+                        <dd>{ui.number(Number(item[1]))}</dd>
+                    </div>
+                {/each}
+            </dl>
+            <div class="panels">
+                <section>
+                    <h2>{m.byProject}</h2>
+                    <select aria-label={m.byProject} bind:value={version}>
+                        <option value="">{m.allVersions}</option>
+                        {#each data.versions as game}<option value={game}>Minecraft {game}</option>{/each}
+                    </select>
+                    {@render bars(byProject)}
+                </section>
+                <section>
+                    <h2>{m.byVersion}</h2>
+                    <select aria-label={m.byVersion} bind:value={project}>
+                        <option value="">{m.allProjects}</option>
+                        {#each data.projects as row}<option value={row.name}>{row.name}</option>{/each}
+                    </select>
+                    {@render bars(byVersion)}
+                </section>
+                <section class="wide">
+                    <h2>{m.byType}</h2>
+                    <p>{m.statsOptionsHelp}</p>
+                    <select
+                        aria-label={m.byType}
+                        bind:value={optionKind}
+                        onchange={() => (expanded = undefined)}
+                    >
+                        <option value="">{m.allTypes}</option>
+                        <option value="required">{m.required}</option>
+                        <option value="suggested">{m.suggested}</option>
+                        <option value="missing">{m.missingOptions}</option>
+                    </select>
+                    <div class="scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">{m.type}</th>
+                                    {#each [[m.required, m.requiredShort], [m.suggested, m.suggestedShort], [m.missingOptions, m.missingShort]] as labels}
+                                        <th scope="col" aria-label={labels[0]} title={labels[0]}>
+                                            <span class="full-label">{labels[0]}</span><span
+                                                class="short-label"
+                                            >
+                                                {labels[1]}
+                                            </span>
+                                        </th>
+                                    {/each}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {#each rows as row (row.type)}
+                                    {const open = $derived(expanded === row.type)}
+                                    <tr>
+                                        <th scope="row">
+                                            <div class="type-name">
+                                                {#if row.required.length || row.suggested.length}
+                                                    <button
+                                                        class="expand-type"
+                                                        aria-expanded={open}
+                                                        aria-label={m.byType + " · " + row.type}
+                                                        onclick={() =>
+                                                            (expanded = open ? undefined : row.type)}
+                                                    >
+                                                        <ChevronDown size={16} />
+                                                    </button>
+                                                {/if}
+                                                <a data-sveltekit-reload href={browse({ type: row.type })}>
+                                                    <code>{row.type}</code>
+                                                </a>
+                                            </div>
+                                        </th>
+                                        {#each optionColumns as kind}
+                                            <td>{ui.number(row[kind].length)}</td>
+                                        {/each}
+                                        <td>
+                                            {#if row.missing}
+                                                <a href="#missing" onclick={() => (type = row.type)}>
+                                                    {ui.number(row.missing)}
+                                                </a>
+                                            {:else}
+                                                {ui.number(0)}
+                                            {/if}
+                                        </td>
+                                    </tr>
+                                    {#if open}
+                                        <tr class="option-values">
+                                            <td colspan="4">
+                                                {#each optionColumns as kind}
+                                                    {#if row[kind].length}
+                                                        <strong>{m[kind]}</strong>
+                                                        <ul aria-label={m[kind]}>
+                                                            {#each row[kind] as value}
+                                                                <li>
+                                                                    <code>
+                                                                        {displayValue(value, m.unknown)}
+                                                                    </code>
+                                                                </li>
+                                                            {/each}
+                                                        </ul>
+                                                    {/if}
+                                                {/each}
+                                            </td>
+                                        </tr>
+                                    {/if}
+                                {/each}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th scope="row">{m.total}</th><td>{ui.number(totals.required)}</td>
+                                    <td>{ui.number(totals.suggested)}</td><td>{ui.number(totals.missing)}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </section>
+                <section>
+                    <h2>
+                        {m.duplicates}
+                        <span class="count">
+                            {ui.number(showFolded ? data.folded.length : data.duplicates.length)}
+                        </span>
+                    </h2>
+                    <select aria-label={m.duplicates} bind:value={showFolded}>
+                        <option value={false}>{m.acrossProjects}</option>
+                        <option value={true}>{m.foldedRules}</option>
+                    </select>
+                    <div class="scroll links">
+                        {#if showFolded}
+                            {#each data.folded as row}
+                                <a
+                                    data-sveltekit-reload
+                                    href={browse({ name: row.name, strict: "1", project: row.project })}
+                                >
+                                    <span>{row.name}<small>{row.project}</small></span>
+                                    <strong>{ui.number(row.count)}</strong>
+                                </a>
+                            {/each}
+                        {:else}
+                            {#each data.duplicates as row}
+                                <a data-sveltekit-reload href={browse({ name: row.name, strict: "1" })}>
+                                    <span>{row.name}<small>{row.owners.join(" · ")}</small></span>
+                                    <strong>{ui.number(row.owners.length)}</strong>
+                                </a>
+                            {/each}
+                        {/if}
+                    </div>
+                </section>
+                <section id="missing">
+                    <h2>{m.missingOptions} <span class="count">{ui.number(missing.length)}</span></h2>
+                    <select aria-label={m.missingOptions} bind:value={type}>
+                        <option value="">{m.allTypes}</option>
+                        {#each data.types.filter((row) => row.missing) as row}<option value={row.type}>
+                                {row.type}
+                            </option>{/each}
+                    </select>
+                    <div class="scroll links">
+                        {#each missing as rule}
+                            <a data-sveltekit-reload href={rulePath(rule.id)}>
+                                <span>
+                                    {rule.name}<small>
+                                        {rule.project} · {rule.type}{rule.games ? " · " + rule.games : ""}
+                                    </small>
+                                </span>
+                                <ArrowUpRight size={16} />
+                            </a>
+                        {/each}
+                    </div>
+                </section>
+            </div>
+        </main>
+    {/snippet}
+</InfoPage>
 
 <style>
-    .top-inner,
     .back,
     .scroll a {
         display: flex;
