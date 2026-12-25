@@ -1,7 +1,14 @@
 <script lang="ts">
     import "../app.css";
+    import { page } from "$app/state";
     let { children } = $props();
 </script>
+
+<svelte:head>
+    {#if page.route.id !== "/rule/[id]"}
+        <meta content="Carpet Rules Database" property="og:site_name" />
+    {/if}
+</svelte:head>
 
 <div class="site">
     {@render children()}

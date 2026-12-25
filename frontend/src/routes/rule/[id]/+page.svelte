@@ -4,4 +4,4 @@
     let { data }: { data: PageData } = $props();
 </script>
 
-<RuleBrowser {data} preview={data.preview} />
+<RuleBrowser {data} sharedTitle={data.sharedTitle} />

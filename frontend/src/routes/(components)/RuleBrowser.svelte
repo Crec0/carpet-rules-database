@@ -24,7 +24,7 @@
     import Chart from "lucide-svelte/icons/chart-column";
     import SiteFooter from "./SiteFooter.svelte";
 
-    let { data, preview }: { data: BrowsePage; preview?: { title: string; description: string } } = $props();
+    let { data, sharedTitle }: { data: BrowsePage; sharedTitle?: string } = $props();
     const app = new AppState(untrack(() => data));
     const ui = $derived(app.ui);
     const m = $derived(ui.m);
@@ -39,7 +39,7 @@
     let mounted = $state(false);
     const defaultBrowse = $derived(!app.query && app.perPage === pageSize);
     const path = (number: number) => (number === 1 ? "/" : `/page/${number}/`);
-    const shared = $derived(app.filters.ruleId === data.sharedId ? preview : undefined);
+    const shared = $derived(app.filters.ruleId === data.sharedId ? sharedTitle : undefined);
     const canonical = $derived(site + (shared ? rulePath(app.filters.ruleId) : path(app.currentPage)));
 
     onMount(() => {
@@ -158,16 +158,13 @@
 </script>
 
 <svelte:head>
-    <title>{shared ? shared.title + " | " + m.title : m.title}</title>
-    <meta name="description" content={shared?.description ?? m.meta} />
-    <meta property="og:title" content={shared?.title ?? m.title} />
-    <meta property="og:description" content={shared?.description ?? m.meta} />
+    <title>{shared ? shared + " | " + m.title : m.title}</title>
     <meta property="og:url" content={canonical} />
     <meta
         property="og:image"
         content={shared ? canonical + "card.png" : site + "/android-chrome-512x512.png"}
     />
-    <meta property="og:image:alt" content={shared?.title ?? m.title} />
+    <meta property="og:image:alt" content={shared ?? m.title} />
     {#if shared}
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
@@ -175,6 +172,10 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={canonical + "card.png"} />
         <link rel="canonical" href={canonical} />
+    {:else}
+        <meta name="description" content={m.meta} />
+        <meta property="og:title" content={m.title} />
+        <meta property="og:description" content={m.meta} />
     {/if}
 </svelte:head>
 <svelte:window onkeydown={shortcut} />

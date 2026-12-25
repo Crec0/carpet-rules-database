@@ -27,13 +27,5 @@ export function rulePreview(rule: Rule, project: string, versions: string[]) {
         ? en.sourceOnly
         : en.releases.replace("{count}", String(rule.releases.length));
     const title = `${rule.name} · ${project}`;
-    const description = [
-        notes[0],
-        ...details.map(([key, text]) => `${key}: ${text}`),
-        ...notes.slice(1),
-        publication
-    ]
-        .filter(Boolean)
-        .join("\n");
-    return { title, description, name: rule.name, project, notes, details, publication };
+    return { title, name: rule.name, project, notes, details, publication };
 }

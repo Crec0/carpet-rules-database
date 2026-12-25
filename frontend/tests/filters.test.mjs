@@ -309,7 +309,7 @@ test("promoted float choices and defaults use short labels without rounding genu
     expect(rule.id).toBe(original.id);
     expect(original.value).toBe(widened);
     expect(prepareRules([{ ...original, type: "String" }])[0].options).toEqual(original.options);
-    expect(rulePreview(rule, "Example", []).description).not.toContain(widened);
+    expect(rulePreview(rule, "Example", []).details.flat().join(" ")).not.toContain(widened);
     for (const n of [0.05, 0.1, -0.1, 0.00000123, 0.33333333, 1.2345678, 1e-40]) {
         const value = Math.fround(n);
         const label = prepareRules([{ ...original, type: "float", value: String(value) }])[0].value;
@@ -355,27 +355,24 @@ test("chat preview includes card details and preserves gaps in supported version
     };
     const card = rulePreview(rule, "Test Project", ["1.21", "1.20", "1.19", "1.18"]);
     expect(card.title).toBe("example · Test Project");
-    expect(card.description).toContain("Type: int");
-    for (const text of [
-        rule.description,
-        "Default: 1",
-        "Suggested Options: 1, 2",
-        "Categories: SURVIVAL",
-        "Minecraft Versions: 1.21–1.20, 1.18",
-        "Positive only",
-        "Extra note",
-        "Releases (1)"
-    ]) {
-        expect(card.description).toContain(text);
-    }
+    expect(card.notes).toEqual([rule.description, "Extra note"]);
+    expect(card.details).toEqual([
+        ["Type", "int"],
+        ["Default", "1"],
+        ["Suggested Options", "1, 2"],
+        ["Categories", "SURVIVAL"],
+        ["Minecraft Versions", "1.21–1.20, 1.18"],
+        ["Validators", "Positive only"]
+    ]);
+    expect(card.publication).toBe("Releases (1)");
     const source = rulePreview(
         { ...rule, value: false, strict: true, source: { minecraft: [] }, releases: [] },
         "Demo",
         []
     );
-    expect(source.description).toContain("Default: false");
-    expect(source.description).toContain("Required Options");
-    expect(source.description).toContain("Unpublished Source");
+    expect(source.details).toContainEqual(["Default", "false"]);
+    expect(source.details).toContainEqual(["Required Options", "1, 2"]);
+    expect(source.publication).toBe("Unpublished Source");
 });
 
 test("enum types and required choices survive search indexing and sharing", () => {
@@ -394,11 +391,10 @@ test("enum types and required choices survive search indexing and sharing", () =
     );
     expect(rule.type).toBe("ExampleSettings$Mode");
     const preview = rulePreview(rule, "Demo", []);
-    expect(preview.description).toContain("Type: Mode");
-    expect(preview.description).toContain("Required Options: off, fast");
-    expect(rulePreview({ ...rule, type: "char", value: "\0" }, "Demo", []).description).toContain(
-        "Default: \\u0000"
-    );
+    expect(preview.details).toContainEqual(["Type", "Mode"]);
+    expect(preview.details).toContainEqual(["Required Options", "off, fast"]);
+    const character = rulePreview({ ...rule, type: "char", value: "\0" }, "Demo", []);
+    expect(character.details).toContainEqual(["Default", "\\u0000"]);
 });
 
 test("page jumps accept only whole page numbers in the current result set", () => {
