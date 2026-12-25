@@ -1,18 +1,17 @@
 <script lang="ts">
-    import '../app.css';
-    import { SidebarProvider } from '$lib/components/ui/sidebar';
-    import AppSidebar from './(components)/AppSidebar.svelte';
-    import { ModeWatcher } from 'mode-watcher';
-
-
+    import "../app.css";
     let { children } = $props();
 </script>
 
-<ModeWatcher/>
+<div class="site">
+    {@render children()}
+</div>
 
-<SidebarProvider style="--sidebar-width: 18rem">
-    <AppSidebar/>
-    <main class="w-full h-full">
-        {@render children?.()}
-    </main>
-</SidebarProvider>
+<style>
+    .site {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        padding-bottom: var(--controls-height, 0px);
+    }
+</style>
