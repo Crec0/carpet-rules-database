@@ -1,21 +1,15 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
 declare global {
-	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
-	}
+    const __BUILD_INFO__: { commit: string; lastAdded: string };
 
-	declare interface Umami {
-		track: (event?: string, data?: Record<string, any>) => void
-	}
+    interface Umami {
+        track: (
+            payload: (defaults: Record<string, unknown>) => Record<string, unknown>
+        ) => Promise<unknown> | void;
+    }
 
-	declare interface Window {
-		umami: Umami;
-	}
+    interface Window {
+        umami?: Umami;
+    }
 }
 
 export {};

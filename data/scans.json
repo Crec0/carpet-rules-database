@@ -1,0 +1,488 @@
+[
+  {
+    "key": "bc44d7a2bb01c2f1856cb7c8ee4be4d66918ebccdaadbb93f18534d5e5f2cf21",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "0aa2403dcfe3dacfc1129c48ef965e693340b8dd4ec12cfd4da48e219f6bdca3",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "fa4e9d1ad1fdec718e5c78292f7a9ecbdf88fef17aae76eb1f057a7e94ad4723",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "1b5631d140afba916af8961e575329981814631bf9b8504df67c85aa67896335",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "e996fa995803e00f79c067cd44e74a3924fd7fbdfa7a8a46d492f4e3caf74f31",
+    "requirements": [
+      "1.17.1"
+    ]
+  },
+  {
+    "key": "304f3cede1400b8eecd6d4cf025d19f46fd582d402160b73b628f7f7ba9b9a7d",
+    "requirements": [
+      "1.18.2"
+    ]
+  },
+  {
+    "key": "e61143c160bce203219607a0817f46ce6b8d0c5d8b0167129f145f98fcdb95c5",
+    "requirements": [
+      "~1.19"
+    ]
+  },
+  {
+    "key": "d5b275517c019992411474fcb43d674317f9e2167df858800cbef7ac37f2d8f2",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "a8a0faa63240e32380749f9bdc40d6720181a44c18fc60383ea6ce0a197ad1c7",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "d5d371514a850404811b168eb41dba78c9f0dc622b4cd91f6fa9c34cf7b752c1",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "19fc80d3e027533e0fb4dc1ff06c69b741ecce30d06f7194c3c23b5733d6c6ff",
+    "requirements": [
+      "1.20.1+"
+    ]
+  },
+  {
+    "key": "bcd05aee0f55ab57178ca70fb72b83a0fb85193fb5761b1188f112a499c3b526",
+    "requirements": [
+      "1.20.1+"
+    ]
+  },
+  {
+    "key": "67fd058fd3297e730d5dd21e14b87d086026078263d03e93f01046ec0df79a26",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "0a912253a6138ab2733ecc90ca4dcb3a437c2a2d23f430e82bae24f517866368",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "2484055a72acb9f2c0f1071e7af6c2a0cb72cedc1e35af996a30d7c43e08cc7c",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "e216c45d9e00cdb9bb73cb96a65992d33d893ddb0f19fca1fba4957c43d29911",
+    "requirements": [
+      ">=1.21.10"
+    ]
+  },
+  {
+    "key": "4c492509e32032f0042c8eb2609b8689327c144d0d6da4260883028606037f19",
+    "requirements": [
+      ">=1.21.11"
+    ]
+  },
+  {
+    "key": "14b55ed110d5cabf65bc873d4538a80cd336285784aa55084a86521dbaf3ce8e",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "c94242045bcc691790f49cd3fa3d65ae5ce6945d130b40e86d13d7e7d83e430d",
+    "requirements": [
+      "^1.16.2"
+    ]
+  },
+  {
+    "key": "a28dfe0255b471500a27a7daaa3d6f41a2fffa6f5595514671462c10b255b3f2",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "1fec3a5434e45aa872b14ade8761eacf706f60412ec8de1e3312bc1f3ac0a9eb",
+    "requirements": [
+      ">=1.14.4"
+    ]
+  },
+  {
+    "key": "843af3f507f1bdd4083dbcfcb45ab3820ee6d74fcbbbcb90795eef40593fceb7",
+    "requirements": [
+      ">=1.15.2"
+    ]
+  },
+  {
+    "key": "2368b798ac307a3714aefb8ebfc582ce3869a72e4133721ad1d7caf63a805230",
+    "requirements": [
+      "*"
+    ]
+  },
+  {
+    "key": "af70fda409fc1a6d20c6a4fc6caeef4984bd7cd697dd415f744adbc3cd827a28",
+    "requirements": [
+      "*"
+    ]
+  },
+  {
+    "key": "eb26048c43bf2dcb489465b52e08e34860df9d6e70fdf72fc6b135d12bfa274c",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "ef92195b5dcf22739e06ef735c18a2e39dd3ba9e925cd1f405d37af21c90a006",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "45e448d7e186a02d50c20fc0a41b568428aa0405140e3ef24901f9ac8798015e",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "eefb6bec58097af07334d0cb5c757f410d208aeb739d25787659a189a927027c",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "fb2dcc86c0112022e6b75deb443dc6d8dcdd01974fb0891320aabb3956718e15",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "8b1d8314d81baf09cd6fc276cbbcaa5ca0b8d7c56f49171ccf2f7604bb8af8f5",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "2a2670b582480d96789f5871bfb6269ad14896441a585fd382a0c9a48e6f81b5",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "d908cd25240f7121738ece557fa45a340b6d568bdd479de7b58e4e5e7378963d",
+    "requirements": [
+      ">=1.20"
+    ]
+  },
+  {
+    "key": "93dd9701c258e5d80d6d4ab60d366a6dc9c18ba2be872c5c1cb7dde193b25196",
+    "requirements": [
+      "1.19.x"
+    ]
+  },
+  {
+    "key": "ec8eca0377b004065a561e81f484755779426cd928ac77fb57f6cdbd3f3dffd0",
+    "requirements": [
+      "~1.21.11"
+    ]
+  },
+  {
+    "key": "96079bb91b1d6b0d3ad0575e48fe82ac1cc4264eaa1abd0c149343baef0fc644",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "9e4bf111a2d6249d25ddb6b255059937788c155c98647a67efc0b66da794ab8e",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "1b78d33509e194873b09dc0a660985ce71ca004d1479ad214e2ed1c653db4f4d",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "147a9eb65c68d2ce5b8158f34d231451b154932bd37a7da8227781caae698a1a",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "035187cfabbcf3fb23a26e63df7a5b2cc9e2f7f862138b764830bc6ecfd59a5e",
+    "requirements": [
+      ">=1.19.4"
+    ]
+  },
+  {
+    "key": "4dd6e13aae882a4b362f9a4cf2b029c074e842ebf2342e89ba6f0aaecb50ed0c",
+    "requirements": [
+      ">=1.20.2"
+    ]
+  },
+  {
+    "key": "c0a902d44435f25da2efa665330ef19e52e16a54fb7dcd3c9036f4cd4df88df6",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "ae3d881a5acb1149bb72c85aea17bc446f415f012182c94e323ab2157882aa28",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "574d6e19ca86bc0376e099793e0c89bdafe296016194a63a0e48b0ad2841c28e",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "d28e252699cce8f6d1444293e2bf3fcb175aa466c712197ebbe35bc7342c2054",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "0d9c485b091b6664efaf3ac197e34f5c1b27643466047e5d5b00d70c943af072",
+    "requirements": [
+      "1.20.1+"
+    ]
+  },
+  {
+    "key": "62e69c6e4046bd9b7df1b5068271700e8d9c7ea9164158f70cb9428c237c41ee",
+    "requirements": [
+      "1.20.x"
+    ]
+  },
+  {
+    "key": "5908c6ca43c3d19271e7dce08f279a7764606d67972b22639946624129b9ad65",
+    "requirements": [
+      ">=1.21.9"
+    ]
+  },
+  {
+    "key": "a684b297c1a96fe5c49525ddfd8fe2360919e2325242515d6fe20112f6ff5794",
+    "requirements": [
+      ">=26.1"
+    ]
+  },
+  {
+    "key": "d899cb081c5d6faf7c4efc723266d0253b81fdcb968cfd179e51256676e98609",
+    "requirements": [
+      "^1.16.2"
+    ]
+  },
+  {
+    "key": "b1e40f6d5775b09bbcb47c4b9a792c6c0ffca3150a724048c54e0aea35ba427b",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "99e148fd7bb8ec90dfc76c2302d739950b7dab32b3cd2e3b6665bcc60c892b9c",
+    "requirements": [
+      ">=1.16.2"
+    ]
+  },
+  {
+    "key": "f0f0d1766d673ece73aa244b23900f49ed0976442c52ccdfa81a7e6215596490",
+    "requirements": [
+      ">=1.17"
+    ]
+  },
+  {
+    "key": "df2d62fdc217e92d1f60c15c27e3b97aa968dfe13b7f2b026585a0efc7642ddf",
+    "requirements": [
+      "*"
+    ]
+  },
+  {
+    "key": "aa77de745533b18f23cf4c9b2e3ec622ed763599cfb3a21c3f9157f6d5884f31",
+    "requirements": [
+      "*"
+    ]
+  },
+  {
+    "key": "58ef3457cddff4a1a3036650e3a560ef8b8fa7e80c8678ec9c2af8bc28f32f4a",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "4ea3e4fe2fa24462b7ed1ede4a7b1a61156da7b39348a20563237b3039f6c6bd",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "a9d38953987880660b3e53bd796f961869bb3213b2798db11a834cfec6459fae",
+    "requirements": [
+      "1.16.x"
+    ]
+  },
+  {
+    "key": "9aab7884a2123bfb7411f0f26fd341d74b03b3ecdafaf2a69b465f426c7b69c9",
+    "requirements": [
+      "1.17.x"
+    ]
+  },
+  {
+    "key": "7d9bb92241ae10a5efb7f019a4ba0553ba1ca6ecb1312b49c177d850d26816ac",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "3abfec442b17f8486b17d08e4f943dfb9e0d89e5e27b78382f4023cdbe082f55",
+    "requirements": [
+      "1.19.x"
+    ]
+  },
+  {
+    "key": "740f187162d0eee92e80271d6c13f894353bb53ea37f358a7b3b92d92585b332",
+    "requirements": [
+      "1.19.x"
+    ]
+  },
+  {
+    "key": "074b46be75aa3f90a5759d610eb05f27bfc3d36a5e5b3c7e98c11e4030be2b07",
+    "requirements": [
+      ">=1.21.8"
+    ]
+  },
+  {
+    "key": "e1eb863420e7fd1db6b4e91f1fe00e1da5fc459d436316b9e62be096b7d8234c",
+    "requirements": [
+      ">=1.21.5"
+    ]
+  },
+  {
+    "key": "ed0dbc32e77ed1ff5f1ec4688473331975af665ce0bd8b5507f168a99f5784ec",
+    "requirements": [
+      ">=1.21.4"
+    ]
+  },
+  {
+    "key": "72fb5d245a1482b8dc25295342bb6bf80cc07a888d4e1b1bc2982923c9c6bc91",
+    "requirements": [
+      ">=1.21.3"
+    ]
+  },
+  {
+    "key": "d9c019e68a97279f6f5220cae7da2ed34b7f75b0fdbcd9a617f38f14c5b01e45",
+    "requirements": [
+      ">=1.21.11"
+    ]
+  },
+  {
+    "key": "6e5072d6a42acdf8814da3da98cbd94d06afe108bca17435dde90ec0257cbf93",
+    "requirements": [
+      "1.21"
+    ]
+  },
+  {
+    "key": "64828cced47f8f1390f09d2a48c68c9a9140433aca84c1788cc111338dc552ea",
+    "requirements": [
+      ">=1.21.6"
+    ]
+  },
+  {
+    "key": "0cb00b88ff3a952a3f5794bd669efa5fa7ede503b1af72cea0f819e4bdd93007",
+    "requirements": [
+      "1.21.5"
+    ]
+  },
+  {
+    "key": "2fc5f8593349658ec6678a54b9e03ff83ef3d96fa90a27ba002e82cb3e87297e",
+    "requirements": [
+      "1.21.4"
+    ]
+  },
+  {
+    "key": "f6f203d0d8c4c158e2e638d44a66b3a86725839f1c02ec669b55b7b796eca44f",
+    "requirements": [
+      ">=1.21.2"
+    ]
+  },
+  {
+    "key": "f30a6d78c279b5abdcba9a39b4eb06092338882722ce93bca404aec9e6ec902e",
+    "requirements": [
+      "1.18.x"
+    ]
+  },
+  {
+    "key": "ffdf28b0e7196220c6b6582d66d9546dc2b5366a8a587c23754318e6a5ed33d7",
+    "requirements": [
+      "*"
+    ]
+  },
+  {
+    "key": "a74abd88dc980c28a0f0f70eb0bca3ddda1a2190428e77a594458da754117c60",
+    "requirements": [
+      "1.21.1"
+    ]
+  },
+  {
+    "key": "4f13375347bd29844929cd766a5f285ef8ee1e7ca6f6edc27c1b32b87e6a079c",
+    "requirements": [
+      "1.20.x"
+    ]
+  },
+  {
+    "key": "6b0b685e89835b8f44d02443dd64e7cfc259939a706cf94dc43113fce6cf1991",
+    "requirements": [
+      "1.20.x"
+    ]
+  },
+  {
+    "key": "500e0667bda9c70aa35e2d6b91a8c6bba68e8daebee2d5106391030ba53c0917",
+    "requirements": [
+      "1.20.x"
+    ]
+  },
+  {
+    "key": "4687150581a391d1ae351a20d7e44bc254e0e15ec2fe66ef5266b73346c94271",
+    "requirements": [
+      "1.20.x"
+    ]
+  },
+  {
+    "key": "5cdacff26b836621ae29675028a0b6105c15f28be5a945c7f96cf9553fc01172",
+    "requirements": [
+      "1.19.x"
+    ]
+  },
+  {
+    "key": "64c1c90f10430319b17df60fed3f8963560478de17e73d33d2fc795619032889",
+    "requirements": [
+      "1.19.2"
+    ]
+  },
+  {
+    "key": "7ab4fd126fbe49aec2feeda8a450a9d9e117662fc4d947aaca9dcbbf645ffef1",
+    "requirements": [
+      ">=26.2"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+# Website fallbacks for rules that have no parsed options.
+# Use exactly one of required or suggested. Values are strings, including numbers.
+# Match type and name exactly. Category matches one whole badge, ignoring case.
+# Run `bun test tests/filters.test.mjs` from frontend/ to validate this file.
+
+# All rules of this type, regardless of category.
+[[options]]
+type = "CommandPermissionLevel"
+required = ["true", "false", "ops", "0", "1", "2", "3", "4"]
+
+# String rules must also have the COMMAND category.
+[[options]]
+type = "String"
+category = "command"
+required = ["true", "false", "ops", "0", "1", "2", "3", "4"]
+
+# Project lists accept exact repository IDs or display names from repos.toml.
+# Omit whitelist to allow every project. Blacklist always wins.
+# Match order: name + category, name, category, type alone. First match wins ties.
+#
+# Example of a narrower fallback. Uncomment and adapt the rule and projects.
+# [[options]]
+# type = "String"
+# category = "command"
+# name = "exampleRule"
+# suggested = ["true", "false", "ops"]
+# whitelist = ["gnembon/fabric-carpet", "gnembon/carpet-extra"]
+# blacklist = ["gnembon/carpet-extra"]

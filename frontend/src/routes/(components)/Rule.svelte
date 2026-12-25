@@ -1,136 +1,126 @@
 <script lang="ts">
-    import type { Rule } from "$lib/types";
-    import { Card, CardContent, CardHeader, CardTitle } from "$lib/components/ui/card";
+    import type { Rule } from "#lib/types.js";
+    import type { AppState } from "#lib/app-state.svelte.js";
+    import Link from "lucide-svelte/icons/link";
+    import Check from "lucide-svelte/icons/check";
+    import ReleaseDetails from "./ReleaseDetails.svelte";
+    import ProviderLink from "./ProviderLink.svelte";
+    import {
+        displayType,
+        displayValue,
+        publicationFor,
+        supportedVersions,
+        versionRanges
+    } from "#lib/catalog.js";
+    import { trackRule } from "#lib/analytics.js";
+    import { rulePath } from "#lib/share.js";
     import OutboundUrl from "./OutboundUrl.svelte";
-    import { Badge } from "$lib/components/ui/badge";
-    import { Link } from "lucide-svelte";
-    import { Button } from "$lib/components/ui/button";
 
+    let { rule, app, children }: { rule: Rule; app: AppState; children?: import("svelte").Snippet } =
+        $props();
+    const ui = $derived(app.ui);
+    const m = $derived(ui.m);
+    const project = $derived(app.initial.repositories[rule.repo]);
+    const projectName = $derived(app.projectName(rule.repo));
+    const selectedProject = $derived(
+        app.filters.projectFilter.length === 1 && app.filters.projectFilter[0] === projectName
+    );
+    const versions = $derived(app.filters.minecraftFilter);
+    const publication = $derived(publicationFor(rule, versions));
+    const games = $derived(supportedVersions(rule, versions));
+    let copyState = $state<"copy" | "copied" | "copyFailed">("copy");
 
-    interface ParsedText {
-        type: string;
-        name?: string;
-        content: string;
-    }
-
-    interface Props {
-        rule: Rule;
-    }
-
-    let { rule }: Props = $props();
-
-    const URL_REGEX = /(?:\[(?<name>[^\]]+)])?\(?(?<href>[()?:\/.a-zA-Z0-9@%_+~#=]{2,256}\.[a-z]{2,63}\b[-a-zA-Z0-9@:%_+.~#?&\/=]*)\)?/g;
-
-    export function replaceLinksWithHtml(texts: ( string | null )[]): ParsedText[] {
-        const inputText = texts.filter(t => t != null && t.trim()).join("\n");
-        if ( !inputText ) return [ { type: "text", content: "" } ];
-
-        const uriMatches = inputText.matchAll(URL_REGEX);
-        const separated: ParsedText[] = [];
-
-        let consumableInput = inputText;
-        let charsEaten = 0;
-
-        for ( const match of uriMatches ) {
-            const { name, href } = match.groups as { name: string | undefined, href: string };
-
-            const split = consumableInput.slice(0, match.index - charsEaten);
-            consumableInput = consumableInput.slice(match.index - charsEaten + match[0].length);
-            charsEaten += match.index + match[0].length;
-
-            separated.push({ type: "text", content: split });
-            separated.push({ type: "link", name, content: href });
+    async function copyLink() {
+        const url = new URL(rulePath(rule.id), location.origin);
+        for (const version of versions) url.searchParams.append("minecraft", version);
+        try {
+            await navigator.clipboard.writeText(url.href);
+            copyState = "copied";
+            trackRule("copy", rule);
+        } catch {
+            copyState = "copyFailed";
         }
-
-        if ( consumableInput.length > 0 ) {
-            separated.push({ type: "text", content: consumableInput });
-        }
-
-        return separated;
-    }
-
-    function copyRuleLink(name: string) {
-        navigator.clipboard.writeText(`${ window.location.origin }/?name=${ name }`);
+        setTimeout(() => (copyState = "copy"), 1800);
     }
 </script>
 
-<Card>
-    <CardHeader>
-        <CardTitle class="flex items-center text-lg space-x-2">
-            <span class="overflow-x-auto">{rule.name}</span>
-            <Button class="" onclick={() => copyRuleLink(rule.name)} size="icon" variant="ghost">
-                <span class="sr-only">Copy link</span>
-                <Link class="" />
-            </Button>
-        </CardTitle>
-    </CardHeader>
-    <CardContent class="flex flex-col py-4">
-        <div class="text-sm">
-            {#each replaceLinksWithHtml([ rule.description ]) as { type, name, content }}
-                {#if type === "text"}
-                    {content}
-                {:else}
-                    <OutboundUrl {name} href={content} />
-                {/if}
+<article class="rule-card" id={"rule-" + rule.id}>
+    <div class="card-top">
+        <button
+            class="project-filter"
+            aria-pressed={selectedProject}
+            title={selectedProject ? m.clearProject : ui.format("filterProject", { project: projectName })}
+            onclick={() => app.filterByProject(projectName)}
+        >
+            {projectName}
+            {#if selectedProject}<Check size={14} />{/if}
+        </button>
+        <div class="card-actions">
+            {#if project?.url}
+                <ProviderLink {ui} href={project.url} {rule} />
+            {/if}
+            {#if publication?.url}
+                <ProviderLink {ui} href={publication.url} version={publication.version} {rule} />
+            {/if}
+            <button
+                class="icon copy"
+                aria-label={m[copyState] + " – " + rule.name}
+                title={m[copyState]}
+                onclick={copyLink}
+            >
+                {#if copyState === "copied"}<Check size={17} />{:else}<Link size={16} />{/if}
+                {#if copyState !== "copy"}<span role="status">{m[copyState]}</span>{/if}
+            </button>
+        </div>
+    </div>
+    <h2>{rule.name}</h2>
+    {#if rule.localizedName}<p><strong>{rule.localizedName}</strong></p>{/if}
+    {#if rule.description}<p><OutboundUrl text={rule.description} /></p>{/if}
+    {#each rule.extras ?? [] as extra}
+        <p><OutboundUrl text={extra} /></p>
+    {/each}
+    {#if rule.validators?.length}
+        <div class="validators">
+            <h3>{rule.validators.length === 1 ? m.validator : m.validators}</h3>
+            {#each rule.validators as validator}
+                <p><OutboundUrl text={validator} /></p>
             {/each}
-            {#if rule.extras}
-                <br />
-                {#each replaceLinksWithHtml(rule.extras) as { type, name, content }}
-                    {#if type === "text"}
-                        {content}
-                    {:else}
-                        <OutboundUrl {name} href={content} />
-                    {/if}
-                {/each}
-            {/if}
-            {#if rule.validators}
-                <br />
-                {#each replaceLinksWithHtml(rule.validators) as { type, name, content }}
-                    {#if type === "text"}
-                        {content}
-                    {:else}
-                        <OutboundUrl {name} href={content} />
-                    {/if}
-                {/each}
-            {/if}
         </div>
-        <div
-            class="flex flex-col lg:grid lg:grid-cols-[max-content_minmax(0,1fr)] text-sm lg:gap-x-4 gap-y-2 mt-4 [&>*:nth-child(even)]:mb-2">
-            <span class="font-bold"> Type </span>
-            <Badge class="select-text" variant="secondary">{rule.type}</Badge>
-
-            <span class="font-bold"> Default Value </span>
-            <Badge class="select-text" variant="secondary">{rule.value}</Badge>
-
-            <span class="font-bold"> Repo </span>
-            <OutboundUrl href={`https://github.com/${rule.repo}`} name={rule.repo} />
-
-            {#if rule.options}
-                <span class="font-bold">
-                    {rule.strict ? "Required" : "Suggested"} options
-                </span>
-                <span class="flex flex-wrap gap-1">
-                    {#each rule.options as option}
-                        <Badge variant="secondary" class="select-text">{option}</Badge>
-                    {/each}
-                </span>
-            {/if}
-            {#if rule.branches}
-                <span class="font-bold"> Branches </span>
-                <span class="flex flex-wrap gap-1">
-                    {#each rule.branches as branch}
-                        <OutboundUrl href={`https://github.com/${rule.repo}/tree/${branch}`} name={branch} />
-                    {/each}
-                </span>
-            {/if}
-            {#if rule.categories}
-                <span class="font-bold"> Categories </span>
-                <span class="flex flex-wrap gap-1">
-                    {#each rule.categories as category}
-                        <Badge variant="secondary" class="select-text">{category}</Badge>
-                    {/each}
-                </span>
-            {/if}
+    {/if}
+    {#if rule.categories?.length}
+        <div class="tags">
+            {#each rule.categories as category}
+                <button
+                    class="tag"
+                    aria-pressed={app.filters.categoryFilter.includes(category)}
+                    onclick={() => app.toggle("category", category)}
+                >
+                    {category}
+                </button>
+            {/each}
         </div>
-    </CardContent>
-</Card>
+    {/if}
+    <dl class="rule-meta">
+        <dt>{m.type}</dt>
+        <dd><code title={rule.type}>{displayType(rule.type)}</code></dd>
+        {#if rule.options?.length}
+            <dt>{rule.strict ? m.required : m.suggested}</dt>
+            <dd class="rule-options">
+                {#each rule.options as option}<code>{displayValue(option, m.unknown)}</code>{/each}
+            </dd>
+        {/if}
+        <dt>{m.defaultValue}</dt>
+        <dd><code>{displayValue(rule.value, m.unknown)}</code></dd>
+        <dt>{m.versions}</dt>
+        <dd class="compatibility">
+            <span>{versionRanges(games, app.initial.versions) || m.unknown}</span>
+            {#if rule.source}<span class="tag">{m.unpublished}</span>{/if}
+        </dd>
+    </dl>
+    <div class="rule-actions">
+        {@render children?.()}
+        {#key versions}
+            <ReleaseDetails {ui} {rule} {games} {versions} allVersions={app.initial.versions} />
+        {/key}
+    </div>
+</article>

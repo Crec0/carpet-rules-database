@@ -1,0 +1,26 @@
+name: Report an issue
+description: Report a missing rule, incorrect data, a website problem or another issue.
+title: "[Issue] "
+
+body:
+    - type: input
+      id: link
+      attributes:
+          label: Affected page, rule or project
+          description: Use Copy Link on a rule card to share the exact definition.
+
+    - type: textarea
+      id: problem
+      attributes:
+          label: What happened?
+          description: Describe the problem and what you expected instead.
+      validations:
+          required: true
+
+    - type: textarea
+      id: details
+      attributes:
+          label: Steps and relevant versions
+          description: |
+              Include steps to reproduce the issue and any relevant Minecraft, mod or browser versions.
+              Links to the release, source code or screenshots are welcome. Remove any private information.

@@ -1,90 +1,124 @@
-import rawRules from "$lib/assets/rules.json";
-import { parse as valibotParse } from "valibot";
-import { type Rules, RulesSchema } from "$lib/types";
+import { filterParams, filterRules, readFilters } from "./filters";
+import { searchTerms } from "./rule-search";
+import { browserLanguage, createUI, saveLanguage } from "./i18n";
+import { track, trackRule } from "./analytics";
+import { foldRules, localizeRules, pageSize, unpackRules, type BrowsePage } from "./catalog";
+import type { Rules } from "./types";
 
+export const filterKinds = ["minecraft", "project", "category", "type"] as const;
 
-function dedupe(categories: string[] | null): string[] {
-    if (!categories || categories.length === 0) {
-        return [];
+export class AppState {
+    constructor(readonly initial: BrowsePage) {
+        this.currentPage = initial.number;
+        if (initial.sharedId) this.filters.ruleId = initial.sharedId;
     }
-    return [ ...new Set(categories.flatMap(t => t.split(",")).map(t => t.trim())) ];
+
+    filters = $state(readFilters(new URLSearchParams(), (repo) => repo));
+    categoryQuery = $state("");
+    projectQuery = $state("");
+    typeQuery = $state("");
+    currentPage = $state(1);
+    perPage = $state(pageSize);
+    language = $state("en_US");
+    readonly ui = $derived(createUI(this.language));
+    private index = $state.raw<Rules>();
+    private readonly localized = $derived(
+        this.index && localizeRules(this.index, this.language, this.filters.minecraftFilter)
+    );
+    status = $state<"idle" | "loading" | "ready" | "failed">("idle");
+    projectName = (repo: string) => this.initial.repositories[repo]?.name ?? repo;
+    readonly query = $derived(filterParams(this.filters).toString());
+    readonly activeCount = $derived(
+        this.filters.categoryFilter.length +
+            this.filters.projectFilter.length +
+            this.filters.minecraftFilter.length +
+            this.filters.typeFilter.length +
+            Number(!!this.filters.descriptionFilter) +
+            Number(searchTerms(this.filters.nameFilter).length > 0) +
+            Number(!!this.filters.ruleId)
+    );
+    private readonly results = $derived.by(() => {
+        if (!this.query) return null;
+        const rules = this.localized ?? (this.initial.sharedId ? this.initial.rules : null);
+        return rules && filterRules(rules, this.filters, this.projectName);
+    });
+    get facets() {
+        return this.results ?? this.initial;
+    }
+    private readonly cards = $derived.by(() => {
+        const matches = this.results?.rules ?? this.localized;
+        return matches && foldRules(matches, this.projectName, this.filters.minecraftFilter);
+    });
+    get total() {
+        return this.cards?.length ?? this.initial.total;
+    }
+    readonly pages = $derived(Math.max(1, Math.ceil(this.total / this.perPage)));
+    readonly start = $derived((this.currentPage - 1) * this.perPage);
+    readonly visible = $derived.by(() => {
+        // Preserve the prerendered cards and open details while search loads.
+        if (
+            !this.localized ||
+            (!this.initial.sharedId &&
+                this.language === "en_US" &&
+                !this.query &&
+                this.perPage === pageSize &&
+                this.currentPage === this.initial.number)
+        ) {
+            return this.initial.rules;
+        }
+        return this.cards!.slice(this.start, this.start + this.perPage);
+    });
+
+    loadLanguage() {
+        this.language = browserLanguage(this.initial.languages.map((lang) => lang.code));
+    }
+
+    setLanguage(value: string) {
+        this.language = this.initial.languages.some((lang) => lang.code === value) ? value : "en_US";
+        saveLanguage(this.language);
+    }
+
+    async load(signal: AbortSignal) {
+        if (this.status === "loading" || this.status === "ready") return;
+        this.status = "loading";
+        try {
+            const response = await fetch("/rules.json?v=" + this.initial.revision, { signal });
+            if (!response.ok) throw new Error("Cannot load rules");
+            const rules = unpackRules(await response.json());
+            if (rules.length !== this.initial.indexSize) throw new Error("Mismatched rule index");
+            this.index = rules;
+            this.status = "ready";
+            if (!this.initial.sharedId && this.filters.ruleId && this.visible.length === 1)
+                trackRule("shared", this.visible[0]);
+        } catch {
+            if (!signal.aborted) {
+                this.perPage = pageSize;
+                this.status = "failed";
+                track("catalog/load-error");
+            }
+        }
+    }
+
+    toggle(kind: (typeof filterKinds)[number], value: string) {
+        const key = `${kind}Filter` as const;
+        const selected = this.filters[key];
+        this.filters[key] = selected.includes(value)
+            ? selected.filter((v) => v !== value)
+            : [...selected, value];
+        if (!selected.includes(value)) track("filter/" + kind, { value });
+    }
+
+    filterByProject(name: string) {
+        const selected = this.filters.projectFilter;
+        this.filters.ruleId = "";
+        this.filters.projectFilter = selected.length === 1 && selected[0] === name ? [] : [name];
+        if (this.filters.projectFilter.length) track("filter/project", { value: name });
+    }
+
+    reset() {
+        this.filters = readFilters(new URLSearchParams(), this.projectName);
+        this.categoryQuery = "";
+        this.projectQuery = "";
+        this.typeQuery = "";
+    }
 }
-
-class AppState {
-
-    nameFilter: string = $state("");
-    descriptionFilter: string = $state("");
-    typeFilter: string[] = $state([]);
-    repoFilter: string[] = $state([]);
-    categoryFilter: string[] = $state([]);
-
-
-    private _rules: Rules = valibotParse(RulesSchema, rawRules)
-        .map(rule => {
-            rule.categories = dedupe(rule.categories)
-            return rule;
-        })
-        .sort((a, b) => a.name.localeCompare(b.name));
-
-    private _types: string[] = [ ...new Set(this._rules
-        .filter(r => r.type)
-        .map((r) => r.type)) ]
-        .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-
-    private _repositories: string[] = [ ...new Set(this._rules
-        .filter(r => r.repo)
-        .map((r) => r.repo)) ]
-        .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-
-    private _categories: string[] = [ ...new Set(
-        this._rules
-            .filter(r => r.categories)
-            .flatMap(r => r.categories!.flat())
-            .flatMap(a => a.split(",").map(b => b.trim()))
-    ) ].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-
-    private _filteredRules = $derived.by(() =>
-        this._rules.filter((rule) => {
-            const name = rule.name.toLowerCase();
-            const description = rule.description?.toLowerCase() ?? "";
-            const type = rule.type ?? "";
-            const repo = rule.repo ?? "";
-            const categories = rule.categories ?? [];
-
-            return (
-                this.nameFilter.toLowerCase().split("|").some(s => name.includes(s)) &&
-                this.descriptionFilter.toLowerCase().split("|").some(s => description.includes(s)) &&
-                ( this.typeFilter.length === 0 || this.typeFilter.includes(type!) ) &&
-                ( this.repoFilter.length === 0 || this.repoFilter.includes(repo!) ) &&
-                ( this.categoryFilter.length === 0 || this.categoryFilter.some((c) => categories.includes(c)) )
-            );
-        }));
-
-    private _filteredRulesCount = $derived.by(() => this.filteredRules.length);
-
-    get allRules(): Rules {
-        return this._rules;
-    }
-
-    get types(): string[] {
-        return this._types;
-    }
-
-    get repositories(): string[] {
-        return this._repositories;
-    }
-
-    get categories(): string[] {
-        return this._categories;
-    }
-
-    get filteredRules(): Rules {
-        return this._filteredRules;
-    }
-
-    get rulesCount(): number {
-        return this._filteredRulesCount;
-    }
-}
-
-export const gState = new AppState();
