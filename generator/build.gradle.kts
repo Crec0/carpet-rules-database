@@ -16,7 +16,6 @@ repositories {
 }
 
 application {
-    applicationName = "generator"
     mainClass.set("dev.crec.generator.MainKt")
 }
 
@@ -35,8 +34,7 @@ dependencies {
     testImplementation(kotlin("test"))
     implementation(platform(kotlin("bom")))
 
-    val moshiVersion = "1.15.2"
-    implementation("com.squareup.moshi:moshi-kotlin:$moshiVersion")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
 
     implementation(platform("com.squareup.okhttp3:okhttp-bom:5.5.1"))
     implementation("com.squareup.okhttp3:okhttp")

@@ -48,7 +48,7 @@ Once you are good to go, follow the steps below to submit a pull request.
 #### Working on generator
 
 - Open `generator` with JDK 26.
-- Run `./gradlew test` and `./gradlew run --args="--validate"` or use `gradlew.bat` on Windows.
+- Run `bash gradlew test` and `bash gradlew run --args="--validate"` or use `gradlew.bat` on Windows.
 - See the [generator guide](generator/README.md) for local and incremental scans.
 
 Once you are finished, push the changes and make a PR
