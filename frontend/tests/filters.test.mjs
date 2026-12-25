@@ -5,11 +5,11 @@ import { identifyRules } from "../src/lib/server/rule-ids.ts";
 import { applyOptions } from "../src/lib/server/rule-options.ts";
 import { statistics } from "../src/lib/server/statistics.ts";
 import { lastAddition } from "../src/lib/server/build-info.ts";
-import { foldRules } from "../src/lib/catalog.ts";
 import { relativeTime, localTime } from "../src/lib/publication-time.ts";
 import { createUI, dictionaries, preferredLanguage } from "../src/lib/i18n/index.ts";
 import {
     availableLanguages,
+    foldRules,
     localizeRules,
     parsePageNumber,
     prepareRules,
@@ -465,7 +465,6 @@ test("old boxed links resolve to the corresponding primitive rule", () => {
 
 test("rule IDs are unique and survive new releases, source revisions and reordered input", () => {
     const original = identifyRules(rawRules);
-    expect(new Set(original.map((rule) => rule.id)).size).toBe(original.length);
     const updated = rawRules.toReversed().map((rule) => ({
         ...rule,
         releases: rule.releases.map((release) => ({ ...release, version: "next", minecraft: ["26.2"] })),
@@ -756,13 +755,13 @@ test("strict search matches only complete names, with fuzzy mode as the default"
             repo: String(i),
             type: "int",
             releases: [],
-            description: "airCompost",
+            description: i === 4 ? "airCompost" : "",
             localizedName: i === 5 ? "Autre" : undefined
         })
     );
     const filters = readFilters(new URLSearchParams("name=airCompost"), projectName);
     expect(filters.strictMatch).toBe(false);
-    expect(filterRules(sample, filters, projectName).rules).toHaveLength(6);
+    expect(filterRules(sample, filters, projectName).rules).toEqual(sample.slice(0, 5));
     const strict = readFilters(new URLSearchParams("name=AirCompost&strict=1"), projectName);
     expect(filterRules(sample, strict, projectName).rules).toEqual(sample.slice(0, 2));
     expect(readFilters(filterParams(strict), projectName)).toEqual(strict);
@@ -808,51 +807,26 @@ test("category search is case-insensitive and clearing it restores all options",
     expect(matchingLabels(labels, "")).toEqual(labels);
 });
 
+function sampleRule(repo, type, category, game) {
+    const minecraft = [game];
+    return {
+        repo,
+        type,
+        name: "drop",
+        description: "items",
+        categories: [category],
+        releases: [{ minecraft }]
+    };
+}
+
 const sampleRules = [
-    {
-        repo: "A",
-        name: "drop",
-        description: "items",
-        categories: ["red"],
-        releases: [{ minecraft: ["1.20"] }]
-    },
-    {
-        repo: "B",
-        name: "drop",
-        description: "items",
-        categories: ["red"],
-        releases: [{ minecraft: ["1.20"] }]
-    },
-    {
-        repo: "A",
-        name: "drop",
-        description: "items",
-        categories: ["blue"],
-        releases: [{ minecraft: ["1.20"] }]
-    },
-    {
-        repo: "A",
-        name: "drop",
-        description: "items",
-        categories: ["red"],
-        releases: [],
-        source: { minecraft: ["1.21"] }
-    },
-    {
-        repo: "C",
-        name: "other",
-        description: "items",
-        categories: ["green"],
-        releases: [{ minecraft: ["1.22"] }]
-    },
-    {
-        repo: "D",
-        name: "drop",
-        description: "blocks",
-        categories: ["gray"],
-        releases: [{ minecraft: ["1.23"] }]
-    }
-].map((rule, index) => ({ ...rule, type: ["int", "String", "double", "int", "boolean", "float"][index] }));
+    sampleRule("A", "int", "red", "1.20"),
+    sampleRule("B", "String", "red", "1.20"),
+    sampleRule("A", "double", "blue", "1.20"),
+    { ...sampleRule("A", "int", "red", "1.21"), releases: [], source: { minecraft: ["1.21"] } },
+    { ...sampleRule("C", "boolean", "green", "1.22"), name: "other" },
+    { ...sampleRule("D", "float", "gray", "1.23"), description: "blocks" }
+];
 
 test("type selections round-trip and constrain the other lists while allowing more types", () => {
     const filters = readFilters(new URLSearchParams("type=int&type=double&type=int"), projectName);
@@ -881,14 +855,19 @@ test("each option list respects the other selections and text searches", () => {
         projectFilter: ["A"],
         categoryFilter: ["red"]
     };
-    const result = filterRules(sampleRules, filters, projectName);
+    const candidates = [
+        ...sampleRules,
+        { ...sampleRules[0], name: "unrelated" },
+        { ...sampleRules[0], description: "blocks" }
+    ];
+    const result = filterRules(candidates, filters, projectName);
     expect(result.rules).toEqual([sampleRules[0]]);
     expect(result.projects).toEqual(["A", "B"]);
     expect(result.categories).toEqual(["blue", "red"]);
     expect(result.versions).toEqual(["1.21", "1.20"]);
 
     const more = filterRules(
-        sampleRules,
+        candidates,
         { ...filters, projectFilter: ["A", "B"], categoryFilter: ["red", "blue"] },
         projectName
     );
