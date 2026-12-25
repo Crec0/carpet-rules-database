@@ -44,11 +44,11 @@ class DatabaseTest {
                 "settings-files = [3]",
                 "settings-files = ['../bad']",
                 "lang-file-path = '/abc.txt'",
+                "lang-file-path = 'json'",
                 "source-fallback = true",
                 "source-fallback = 'yes'",
                 "repository-host = 'modrinth'",
                 "rules-root = 'a..b'",
-                "project-id = 'again'",
                 "layout = []",
                 "layouts = []",
                 "settingsFiles = ['Example']",
@@ -87,6 +87,12 @@ class DatabaseTest {
             codeberg.archive("abc"),
         )
         assertEquals("https://codeberg.org/owner/example/src/commit/abc", codeberg.tree("abc"))
+        val split = Catalog.parse("$direct\nproject-id = 'owner/releases'").single()
+        assertEquals("https://codeberg.org/owner/example/src/commit/abc", GitRepository(split).tree("abc"))
+        assertEquals(
+            "https://codeberg.org/api/v1/repos/owner/releases",
+            GitRepository(split, split.projectId).api,
+        )
         assertFailsWith<IllegalArgumentException> { Catalog.parse("$direct\nrepository-host = 'github'") }
         assertFailsWith<IllegalArgumentException> {
             Catalog.parse(direct.replace("owner/example", "owner/../example"))

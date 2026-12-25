@@ -342,7 +342,6 @@ jar-publisher = "modrinth"
 project-id = "hGOHBiok"
 settings-files = ["com/ayakacraft/carpetayakaaddition/CarpetAyakaSettings"]
 lang-file-path = "carpet-ayaka-addition/lang/en_us.yml"
-rules-root = "carpet.rule"
 
 [[carpet-extension]]
 display-name = "Carpet TIS Addition"
@@ -370,4 +369,3 @@ jar-publisher = "modrinth"
 project-id = "qr7VQIiR"
 settings-files = ["dev/kikugie/shulkerfix/carpet/ShulkerFixSettings"]
 lang-file-path = "shulkerfix/lang/en_us.yml"
-rules-root = "carpet.rule"

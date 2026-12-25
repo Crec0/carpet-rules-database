@@ -97,7 +97,7 @@ fun CarpetExtension.releases(): Sequence<ReleaseAsset> = sequence {
 
         PublicationSource.GITLAB -> {
             var page = 1
-            val api = GitRepository(this@releases).api
+            val api = GitRepository(this@releases, id).api
             do {
                 val batch = fetch<Array<Gitlab>>("$api/releases?per_page=100&page=${page++}")
                 for (v in batch) for (f in v.assets.links.filter { it.name.jar() }) yield(
@@ -122,7 +122,7 @@ fun CarpetExtension.releases(): Sequence<ReleaseAsset> = sequence {
 
         PublicationSource.GITHUB,
         PublicationSource.CODEBERG -> {
-            val api = GitRepository(this@releases).api
+            val api = GitRepository(this@releases, id).api
             val codeberg = source == PublicationSource.CODEBERG
             val size = if (codeberg) 50 else 100
             val query = if (codeberg) "limit=$size" else "per_page=$size"

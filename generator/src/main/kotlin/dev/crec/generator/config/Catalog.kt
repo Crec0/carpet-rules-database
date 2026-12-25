@@ -132,7 +132,7 @@ object Catalog {
         val lang = string("lang-file-path")
         require(
             lang == null ||
-                (validPath(lang.substringBeforeLast('.')) &&
+                (validPath(lang.substringBeforeLast('.', "")) &&
                     lang.substringAfterLast('.') in setOf("json", "json5", "yaml", "yml"))
         ) {
             "Invalid lang-file-path"

@@ -7,9 +7,8 @@ import java.net.URLEncoder
 
 private data class Commit(val sha: String? = null, val id: String? = null)
 
-internal class GitRepository(project: CarpetExtension) {
+internal class GitRepository(project: CarpetExtension, private val repo: String = project.repo) {
     private val host = requireNotNull(project.repositoryHost)
-    private val repo = if (project.source.gitHost) project.projectId else project.repo
     val api =
         when (host) {
             GITHUB -> "https://api.github.com/repos/$repo"
