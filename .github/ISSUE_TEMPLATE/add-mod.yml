@@ -1,0 +1,49 @@
+name: Add a Carpet mod
+description: Request a new Carpet extension for the rules database.
+title: "[Add mod] "
+
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Please search existing issues for the mod first. Use public links so the scanner can access them.
+
+    - type: input
+      id: name
+      attributes:
+          label: Mod name
+          placeholder: Carpet Example
+      validations:
+          required: true
+
+    - type: input
+      id: repository
+      attributes:
+          label: Source repository
+          description: Link to the GitHub, GitLab or Codeberg repository.
+          placeholder: https://github.com/owner/project
+      validations:
+          required: true
+
+    - type: input
+      id: publication
+      attributes:
+          label: Where are releases published?
+          description: |
+              Prefer Modrinth. A CurseForge project or GitHub, GitLab or Codeberg releases page also works.
+              If there are no published jars, enter "Source only".
+          placeholder: https://modrinth.com/mod/example
+      validations:
+          required: true
+
+    - type: textarea
+      id: details
+      attributes:
+          label: Scanner details
+          description: |
+              If known, include supported Minecraft versions, the CurseForge project ID, settings classes,
+              language files or any class names that changed between releases.
+          placeholder: |
+              Minecraft 1.21.1
+              src/main/java/example/ExampleSettings.java
+              src/main/resources/assets/example/lang/en_us.json
