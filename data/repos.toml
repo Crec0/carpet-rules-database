@@ -1,430 +1,373 @@
-[[legacy]]
-name = "AlligatorZone Carpet Addon"
-owner-repo = "CrazyHPi/Az-Carpet-Addon"
-settings-file-paths = ["azcarpetaddon/AzCarpetAddonSettings.java"]
-branches = ["master"]
+[carpet]
+display-name = "Carpet"
+repository = "gnembon/fabric-carpet"
+jar-publisher = "modrinth"
+project-id = "TQTTVgYE"
+settings-files = ["carpet/CarpetSettings"]
 
-[[legacy]]
-name = "Anvil Crush"
-owner-repo = "Ma_124/mc-anvil-crush"
-settings-file-paths = ["technicalma/carpet/anvilcrush/AnvilCrushSettings.java"]
-branches = ["master"]
-source = "gitlab"
+[[carpet-extension]]
+display-name = "AlligatorZone Carpet Addon"
+repository = "CrazyHPi/Az-Carpet-Addon"
+jar-publisher = "github"
+source-fallback = true
+settings-files = ["azcarpetaddon/AzCarpetAddonSettings"]
 
-[[legacy]]
-name = "Bastion SMP"
-owner-repo = "luisch444/Bastion-Carpet"
-settings-file-paths = ["carpet/bastion/BastionCarpetSettings.java"]
-branches = ["main"]
+[[carpet-extension]]
+display-name = "Anvil Crush"
+repository = "Ma_124/mc-anvil-crush"
+jar-publisher = "modrinth"
+repository-host = "gitlab"
+source-fallback = true
+project-id = "bz2FsRmv"
+settings-files = ["technicalma/carpet/anvilcrush/AnvilCrushSettings"]
 
-[[legacy]]
-name = "Carpet"
-owner-repo = "gnembon/fabric-carpet"
-settings-file-paths = ["carpet/CarpetSettings.java"]
-branches = ["master", "1.16.5", "1.17.1", "1.18.2"]
+[[carpet-extension]]
+display-name = "Bastion SMP"
+repository = "luisch444/Bastion-Carpet"
+jar-publisher = "github"
+settings-files = ["carpet/bastion/BastionCarpetSettings"]
 
-[[legacy]]
-name = "Carpet Addons"
-owner-repo = "whoImT/carpet-addons"
-settings-file-paths = ["carpetaddons/CarpetAddonsSettings.java"]
-branches = ["1.15.2", "1.16.x", "1.17"]
-
-[[legacy]]
-name = "Carpet Addons Not Found"
-owner-repo = "Gilly7CE/Carpet-Addons-Not-Found"
-settings-file-paths = ["carpetaddonsnotfound/CarpetAddonsNotFoundSettings.java"]
-branches = ["1.17.1", "1.18.2"]
-
-[[legacy]]
-name = "Carpet DRC-Addition"
-owner-repo = "DreamRealmCraft/carpet-DRC-Addition"
-settings-file-paths = ["com/github/Primeppzi/DRCAdditionSettings.java"]
-branches = ["1.16.5", "1.18.2", "1.19.2"]
-
-[[legacy]]
-name = "Carpet Extra"
-owner-repo = "gnembon/carpet-extra"
-settings-file-paths = ["carpetextra/CarpetExtraSettings.java"]
-branches = ["1.16.5", "1.17.1", "1.18.2"]
-
-[[legacy]]
-name = "Carpet Fixes"
-owner-repo = "fxmorin/carpet-fixes"
-settings-file-paths = ["carpetfixes/CarpetFixesSettings.java"]
-branches = ["1.17", "1.16"]
-
-[[legacy]]
-name = "Carpet Fixes"
-owner-repo = "fxmorin/carpet-fixes"
-settings-file-paths = ["carpetfixes/CFSettings.java"]
-branches = ["1.18"]
-
-[[legacy]]
-name = "Carpet Gamerules"
-owner-repo = "RubixDev/CarpetGamerules"
-settings-file-paths = ["de/rubixdev/carpetgamerules/CarpetGamerulesSettings.java"]
-branches = ["1.17", "1.18"]
-
-[[legacy]]
-name = "Carpet Redcraft Addons"
-owner-repo = "MultiCoreNetwork/carpet-redcraft-addons"
-settings-file-paths = ["it/multicoredev/carpetredcraftaddons/CarpetRedCraftSettings.java"]
-branches = ["1.16.X", "1.17.X", "1.18.X", "1.19.X"]
-
-[[legacy]]
-name = "Carpet Shadow"
-owner-repo = "mattymatty97/carpet-shadow"
-settings-file-paths = ["com/carpet_shadow/CarpetShadowSettings.java"]
-branches = ["1.16.5"]
-
-[[legacy]]
-name = "Carpet Shadow"
-owner-repo = "mattymatty97/carpet-shadow"
-settings-file-paths = ["com/carpet_shadow/CarpetShadowSettings.java", "com/carpet_shadow/CarpetShadowServerSettings.java"]
-branches = ["master", "1.18"]
-
-[[legacy]]
-name = "Carpet Sky Additions"
-owner-repo = "jsorrell/CarpetSkyAdditions"
-settings-file-paths = ["com/jsorrell/skyblock/SkyBlockSettings.java"]
-branches = ["1.17", "1.18"]
-
-[[legacy]]
-name = "Carpet TCTC Addition"
-owner-repo = "The-Cat-Town-Craft/Carpet-TCTC-Addition"
-settings-file-paths = ["top/catowncraft/CarpetTCTCAddition/CarpetTCTCAdditionSettings.java"]
-branches = ["legacy/1.14.4", "legacy/1.15.2", "legacy/1.16.5", "legacy/1.17.1", "legacy/1.18.2", "legacy/1.19-snapshot"]
-
-[[legacy]]
-name = "Carpet-DGBCraft"
-owner-repo = "DGBCraft/Carpet-DGBCraft"
-settings-file-paths = ["online/dgbcraft/carpet/CarpetDGBCraftSetting.java"]
-branches = ["1.16.x", "1.17.x"]
-
-[[legacy]]
-name = "Chronos Addons"
-owner-repo = "ChronosServer/chronos-carpet-addons"
-settings-file-paths = ["chronos/ChronosSettings.java"]
-branches = ["master"]
-
-[[legacy]]
-name = "Epsilon-Carpet"
-owner-repo = "EpsilonSMP/Epsilon-Carpet"
-settings-file-paths = ["world/epsilonsmp/EpsilonCarpet/EpsilonCarpetSettings.java"]
-branches = ["main", "1.17"]
-
-[[legacy]]
-name = "Essential Addons"
-owner-repo = "Super-Santa/EssentialAddons"
-settings-file-paths = ["essentialaddons/EssentialAddonsSettings.java"]
-branches = ["1.16.x"]
-
-[[legacy]]
-name = "Essential Addons"
-owner-repo = "Super-Santa/EssentialAddons"
-settings-file-paths = ["essentialaddons/EssentialSettings.java"]
-branches = ["1.17.x", "1.18.x"]
-
-[[legacy]]
-name = "Hosting-luisch Carpet"
-owner-repo = "luisch444/Hosting-luisch-Carpet"
-settings-file-paths = ["xyz/luisch444/carpet/HostingluischSettings.java"]
-branches = ["main", "1.17"]
-
-[[legacy]]
-name = "Intricarpet"
-owner-repo = "lntricate1/intricarpet"
-settings-file-paths = ["me/lntricate/intricarpet/Rules.java"]
-branches = ["master"]
-
-[[legacy]]
-name = "Jank Addons"
-owner-repo = "Crec0/JankAddons"
-settings-file-paths = ["jankaddons/JankAddonsSettings.java"]
-branches = ["1.18.1", "1.17.1", "main"]
-
-[[legacy]]
-name = "Litetech Additions"
-owner-repo = "LiteTechMC/litetech-additions"
-settings-file-paths = ["cf/litetech/additions/carpet/CarpetAddonsSettings.java"]
-branches = ["main"]
-
-[[legacy]]
-name = "Lunaar Carpet Addons"
-owner-repo = "Lunaar-SMP/lunaar-carpet-addons"
-settings-file-paths = ["carpetlunaaraddons/CarpetLunaarSettings.java"]
-branches = ["1.16", "1.17", "1.18"]
-
-[[legacy]]
-name = "Minitweaks"
-owner-repo = "manyrandomthings/minitweaks"
-settings-file-paths = ["minitweaks/MiniTweaksSettings.java", "minitweaks/MiniTweaksRuleCategory.java"]
-branches = ["1.16", "1.17", "1.18"]
-
-[[legacy]]
-name = "Plusls Carpet Additions"
-owner-repo = "plusls/plusls-carpet-addition"
-settings-file-paths = ["com/plusls/carpet/PcaSettings.java"]
-branches = ["1.14.x", "1.15.x", "1.16.x", "1.17.x", "1.18.x", "1.19.x"]
-
-[[legacy]]
-name = "Purple Fabric Carpet Extension"
-owner-repo = "McDevTeam/purple-fabric-carpet"
-settings-file-paths = ["com/github/mcdevteam/purple/PurpleCarpetSettings.java"]
-branches = ["master"]
-
-[[legacy]]
-name = "Rober-Carpet"
-owner-repo = "RLLD576/Rober-Carpet"
-settings-file-paths = ["net/rober/robercarpet/RoberCarpetSettings.java"]
-branches = ["1.17", "1.18", "1.19.2"]
-
-[[legacy]]
-name = "Rug"
-owner-repo = "RubixDev/Rug"
-settings-file-paths = ["de/rubixdev/rug/RugSettings.java"]
-branches = ["1.16", "1.17", "1.18"]
-
-[[legacy]]
-name = "SubTick"
-owner-repo = "chiraagChakravarthy/SubTick"
-settings-file-paths = ["subtick/SubTickSettings.java"]
-branches = ["main"]
-
-[[legacy]]
-name = "Swaggy Carpet Addon"
-owner-repo = "enjarai/swaggy-carpet-addon"
-settings-file-paths = ["nl/enjarai/swaggycarpet/SwaggySettings.java"]
-branches = ["master"]
-
-[[legacy]]
-name = "Toto's Carpet Tweaks"
-owner-repo = "totorewa/totos-carpet-tweaks"
-settings-file-paths = ["totoscarpettweaks/TotoCarpetSettings.java"]
-branches = ["mc1.16.x", "mc1.17.x", "mc1.18.x"]
-
-[[legacy]]
-name = "Weird Addons"
-owner-repo = "fxmorin/WeirdAddons"
-settings-file-paths = ["weirdaddons/WeirdAddonsSettings.java"]
-branches = ["1.18"]
-
-[[legacy]]
-name = "XpBeacons"
-owner-repo = "FracturedCode/XpBeacons"
-settings-file-paths = ["net/fracturedcode/xpbeacons/XpBeaconsSimpleSettings.java"]
-branches = ["master"]
-
-[[legacy]]
-name = "johan-carpet"
-owner-repo = "JohanVonElectrum/Johan-Carpet"
-settings-file-paths = ["com/johanvonelectrum/johan_carpet/JohanSettings.java"]
-branches = ["1.16", "1.17-dev", "1.18-dev", "master"]
-
-[[legacy]]
-name = "sus carpet addons"
-owner-repo = "11-90-an/suscarpetaddons"
-settings-file-paths = ["susaddons/SusAddonsSettings.java"]
-branches = ["main"]
-
-[[translations-json]]
-name = "AmaCarpet"
-owner-repo = "amateras-server/ama-carpet"
-settings-file-paths = ["org/amateras_smp/amacarpet/AmaCarpetSettings.java"]
-lang-file-path = "ama-carpet/lang/en_us.json"
-branches = ["main"]
-
-[[translations-json]]
-name = "Auto Crafting Table"
-owner-repo = "gnembon/carpet-autoCraftingTable"
-settings-file-paths = ["carpet_autocraftingtable/AutoCraftingTableSettings.java"]
-lang-file-path = "carpet-autocraftingtable/lang/en_us.json"
-branches = ["master"]
-
-[[translations-json]]
-name = "Carpet Addons"
-owner-repo = "whoImT/carpet-addons"
-settings-file-paths = ["carpetaddons/CarpetAddonsSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Addons"
+repository = "whoImT/carpet-addons"
+jar-publisher = "github"
+settings-files = ["carpetaddons/CarpetAddonsSettings"]
 lang-file-path = "carpetaddons/lang/en_us.json"
-branches = ["1.19.x"]
 
-[[translations-json]]
-name = "Carpet Addons Not Found"
-owner-repo = "Gilly7CE/Carpet-Addons-Not-Found"
-settings-file-paths = ["carpetaddonsnotfound/CarpetAddonsNotFoundSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Addons Not Found"
+repository = "Gilly7CE/Carpet-Addons-Not-Found"
+jar-publisher = "github"
+settings-files = ["carpetaddonsnotfound/CarpetAddonsNotFoundSettings"]
 lang-file-path = "carpet-addons-not-found/lang/en_us.json"
-branches = ["1.19.3", "1.19.4", "1.20.x"]
 
-[[translations-json]]
-name = "Carpet Extra"
-owner-repo = "gnembon/carpet-extra"
-settings-file-paths = ["carpetextra/CarpetExtraSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet DRC-Addition"
+repository = "DreamRealmCraft/carpet-DRC-Addition"
+jar-publisher = "github"
+settings-files = ["com/github/Primeppzi/DRCAdditionSettings"]
+
+[[carpet-extension]]
+display-name = "Carpet Extra"
+repository = "gnembon/carpet-extra"
+jar-publisher = "modrinth"
+project-id = "VX3TgwQh"
+settings-files = ["carpetextra/CarpetExtraSettings"]
 lang-file-path = "carpet-extra/lang/en_us.json"
-branches = ["master"]
 
-[[translations-json]]
-name = "Carpet Fixes"
-owner-repo = "fxmorin/carpet-fixes"
-settings-file-paths = ["carpetfixes/CFSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Fixes"
+repository = "fxmorin/carpet-fixes"
+jar-publisher = "modrinth"
+project-id = "7Jaxgqip"
+settings-files = ["carpetfixes/CarpetFixesSettings", "carpetfixes/CFSettings"]
 lang-file-path = "carpet-fixes/lang/en_us.json"
-branches = ["dev"]
 
-[[translations-json]]
-name = "Carpet Flying"
-owner-repo = "kosma/carpet-flying"
-settings-file-paths = ["pl/kosma/carpetflying/CarpetFlyingSettings.java"]
-lang-file-path = "carpet-flying/carpet/lang/en_us.json"
-branches = ["main"]
-
-[[translations-json]]
-name = "Carpet Gamerules"
-owner-repo = "RubixDev/CarpetGamerules"
-settings-file-paths = ["de/rubixdev/carpetgamerules/CarpetGamerulesSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Gamerules"
+repository = "RubixDev/CarpetGamerules"
+jar-publisher = "modrinth"
+project-id = "BZjbriEM"
+settings-files = ["de/rubixdev/carpetgamerules/CarpetGamerulesSettings"]
 lang-file-path = "carpetgamerules/lang/en_us.json"
-branches = ["1.19", "1.20"]
 
-[[translations-json]]
-name = "Carpet Ice Addition"
-owner-repo = "Ice2974/Carpet-Ice-Addition"
-settings-file-paths = ["com/ice2974/carpeticeaddition/settings/CarpetIceAdditionSettings.java"]
-lang-file-path = "carpet-ice-addition/lang/en_us.json"
-branches = ["main"]
+[[carpet-extension]]
+display-name = "Carpet Redcraft Addons"
+repository = "MultiCoreNetwork/carpet-redcraft-addons"
+jar-publisher = "github"
+settings-files = ["it/multicoredev/carpetredcraftaddons/CarpetRedCraftSettings"]
 
-[[translations-json]]
-name = "Carpet Igny Addition"
-owner-repo = "liuyuexiaoyu1/Carpet-Igny-Addition"
-settings-file-paths = ["com/liuyue/igny/IGNYSettings.java"]
-lang-file-path = "carpet-igny-addition/lang/en_us.json"
-branches = ["carpet-rules-database-support"]
-
-[[translations-json]]
-name = "Carpet Org Addition"
-owner-repo = "cdqtzrc/Carpet-Org-Addition"
-settings-file-paths = ["org/carpetorgaddition/CarpetOrgAdditionSettings.java"]
-lang-file-path = "carpet-org-addition/lang/en_us.json"
-branches = ["1.20.1", "1.20.4", "1.21"]
-
-[[translations-json]]
-name = "Carpet SRU Addition"
-owner-repo = "ZhangSihanQWQ/Carpet-SRU-Addition"
-settings-file-paths = ["carpetsruaddition/CarpetSettings.java"]
-lang-file-path = "carpet/lang/en_us.json"
-branches = ["master"]
-
-[[translations-json]]
-name = "Carpet Shadow"
-owner-repo = "mattymatty97/carpet-shadow"
-settings-file-paths = ["com/carpet_shadow/CarpetShadowSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Shadow"
+repository = "mattymatty97/carpet-shadow"
+jar-publisher = "github"
+settings-files = ["com/carpet_shadow/CarpetShadowSettings", "com/carpet_shadow/CarpetShadowServerSettings"]
 lang-file-path = "carpet-shadow/lang/en_us.json"
-branches = ["1.19", "1.20"]
 
-[[translations-json]]
-name = "Carpet Sky Additions"
-owner-repo = "jsorrell/CarpetSkyAdditions"
-settings-file-paths = ["com/jsorrell/carpetskyadditions/settings/SkyAdditionsSetting.java", "com/jsorrell/carpetskyadditions/settings/SkyAdditionsSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Sky Additions"
+repository = "jsorrell/CarpetSkyAdditions"
+jar-publisher = "modrinth"
+project-id = "3oX3JnAP"
+settings-files = ["com/jsorrell/skyblock/SkyBlockSettings", "com/jsorrell/carpetskyadditions/settings/SkyAdditionsSetting", "com/jsorrell/carpetskyadditions/settings/SkyAdditionsSettings"]
 lang-file-path = "carpetskyadditions/lang/en_us.json"
-branches = ["1.19"]
 
-[[translations-json]]
-name = "Carpet TCTC Addition"
-owner-repo = "The-Cat-Town-Craft/Carpet-TCTC-Addition"
-settings-file-paths = ["top/catowncraft/carpettctcaddition/CarpetTCTCAdditionSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet TCTC Addition"
+repository = "The-Cat-Town-Craft/Carpet-TCTC-Addition"
+jar-publisher = "modrinth"
+project-id = "vbBQ6dVH"
+settings-files = ["top/catowncraft/CarpetTCTCAddition/CarpetTCTCAdditionSettings", "top/catowncraft/carpettctcaddition/CarpetTCTCAdditionSettings"]
 lang-file-path = "carpet-tctc-addition/lang/en_us.json"
-branches = ["dev"]
 
-[[translations-json]]
-name = "Ceramic"
-owner-repo = "adryd325/ceramic"
-settings-file-paths = ["com/adryd/ceramic/CeramicSettings.java"]
-lang-file-path = "ceramic/lang/en_us.json"
-branches = ["main"]
+[[carpet-extension]]
+display-name = "Carpet-DGBCraft"
+repository = "DGBCraft/Carpet-DGBCraft"
+jar-publisher = "github"
+source-fallback = true
+settings-files = ["online/dgbcraft/carpet/CarpetDGBCraftSetting"]
 
-[[translations-json]]
-name = "Doormat"
-owner-repo = "axialeaa/DoormatCarpetExtension"
-settings-file-paths = ["com/axialeaa/doormat/setting/DoormatSettings.java"]
-lang-file-path = "doormat/lang/en_us.json"
-branches = ["master"]
+[[carpet-extension]]
+display-name = "Chronos Addons"
+repository = "ChronosServer/chronos-carpet-addons"
+jar-publisher = "github"
+settings-files = ["chronos/ChronosSettings"]
 
-[[translations-json]]
-name = "Essential Addons"
-owner-repo = "Super-Santa/EssentialAddons"
-settings-file-paths = ["essentialaddons/EssentialSettings.java"]
+[[carpet-extension]]
+display-name = "Epsilon-Carpet"
+repository = "EpsilonSMP/Epsilon-Carpet"
+jar-publisher = "github"
+settings-files = ["world/epsilonsmp/EpsilonCarpet/EpsilonCarpetSettings"]
+
+[[carpet-extension]]
+display-name = "Essential Addons"
+repository = "Super-Santa/EssentialAddons"
+jar-publisher = "modrinth"
+project-id = "3WQaouc1"
+settings-files = ["essentialaddons/EssentialAddonsSettings", "essentialaddons/EssentialSettings"]
 lang-file-path = "essentialaddons/lang/en_us.json"
-branches = ["1.19.x"]
 
-[[translations-json]]
-name = "IBCarpet"
-owner-repo = "TKperson/ibcarpet"
-settings-file-paths = ["com/ibcarpet/IBCarpetSettings.java"]
-lang-file-path = "ibcarpet/locale/en_us.json"
-branches = ["26.2", "26.1.2", "1.21.11"]
+[[carpet-extension]]
+display-name = "Hosting-luisch Carpet"
+repository = "luisch444/Hosting-luisch-Carpet"
+jar-publisher = "github"
+settings-files = ["xyz/luisch444/carpet/HostingluischSettings"]
 
-[[translations-json]]
-name = "Minitweaks"
-owner-repo = "manyrandomthings/minitweaks"
-settings-file-paths = ["minitweaks/MiniTweaksSettings.java", "minitweaks/MiniTweaksRuleCategory.java"]
+[[carpet-extension]]
+display-name = "Intricarpet"
+repository = "lntricate1/intricarpet"
+jar-publisher = "modrinth"
+project-id = "6e6IWRZq"
+settings-files = ["me/lntricate/intricarpet/Rules"]
+
+[[carpet-extension]]
+display-name = "Jank Addons"
+repository = "Crec0/JankAddons"
+jar-publisher = "modrinth"
+project-id = "RwzIxtrF"
+settings-files = ["jankaddons/JankAddonsSettings"]
+
+[[carpet-extension]]
+display-name = "Litetech Additions"
+repository = "LiteTechMC/litetech-additions"
+jar-publisher = "github"
+settings-files = ["cf/litetech/additions/carpet/CarpetAddonsSettings"]
+
+[[carpet-extension]]
+display-name = "Lunaar Carpet Addons"
+repository = "Lunaar-SMP/lunaar-carpet-addons"
+jar-publisher = "github"
+settings-files = ["carpetlunaaraddons/CarpetLunaarSettings"]
+
+[[carpet-extension]]
+display-name = "Minitweaks"
+repository = "manyrandomthings/minitweaks"
+jar-publisher = "modrinth"
+project-id = "gdCHYfN8"
+settings-files = ["minitweaks/MiniTweaksSettings", "minitweaks/MiniTweaksRuleCategory"]
 lang-file-path = "minitweaks/lang/en_us.json"
-branches = ["1.19"]
 
-[[translations-json]]
-name = "Rug"
-owner-repo = "RubixDev/Rug"
-settings-file-paths = ["de/rubixdev/rug/RugSettings.java"]
+[[carpet-extension]]
+display-name = "Plusls Carpet Additions"
+repository = "plusls/plusls-carpet-addition"
+jar-publisher = "github"
+settings-files = ["com/plusls/carpet/PcaSettings"]
+
+[[carpet-extension]]
+display-name = "Purple Fabric Carpet Extension"
+repository = "McDevTeam/purple-fabric-carpet"
+jar-publisher = "github"
+source-fallback = true
+settings-files = ["com/github/mcdevteam/purple/PurpleCarpetSettings"]
+
+[[carpet-extension]]
+display-name = "Rober-Carpet"
+repository = "RLLD576/Rober-Carpet"
+jar-publisher = "github"
+settings-files = ["net/rober/robercarpet/RoberCarpetSettings"]
+
+[[carpet-extension]]
+display-name = "Rug"
+repository = "RubixDev/Rug"
+jar-publisher = "modrinth"
+project-id = "VishnYFF"
+settings-files = ["de/rubixdev/rug/RugSettings"]
 lang-file-path = "rug/lang/en_us.json5"
-branches = ["1.19"]
 
-[[translations-json]]
-name = "Toto's Carpet Tweaks"
-owner-repo = "totorewa/totos-carpet-tweaks"
-settings-file-paths = ["totoscarpettweaks/TotoCarpetSettings.java"]
+[[carpet-extension]]
+display-name = "SubTick"
+repository = "chiraagChakravarthy/SubTick"
+jar-publisher = "github"
+settings-files = ["subtick/SubTickSettings"]
+
+[[carpet-extension]]
+display-name = "Swaggy Carpet Addon"
+repository = "enjarai/swaggy-carpet-addon"
+jar-publisher = "github"
+settings-files = ["nl/enjarai/swaggycarpet/SwaggySettings"]
+
+[[carpet-extension]]
+display-name = "Toto's Carpet Tweaks"
+repository = "totorewa/totos-carpet-tweaks"
+jar-publisher = "modrinth"
+project-id = "WISqpDy6"
+settings-files = ["totoscarpettweaks/TotoCarpetSettings"]
 lang-file-path = "totos-carpet-tweaks/lang/en_us.json"
-branches = ["mc1.19.x"]
 
-[[translations-json]]
-name = "Veyga's Tweaks and Tools"
-owner-repo = "VeygaX/Carpet-VTT-Extension"
-settings-file-paths = ["dev/veygax/carpetvttextension/VTTSettings.java"]
+[[carpet-extension]]
+display-name = "Weird Addons"
+repository = "fxmorin/WeirdAddons"
+jar-publisher = "github"
+settings-files = ["weirdaddons/WeirdAddonsSettings"]
+
+[[carpet-extension]]
+display-name = "XpBeacons"
+repository = "FracturedCode/XpBeacons"
+jar-publisher = "modrinth"
+project-id = "mtdLMSz0"
+settings-files = ["net/fracturedcode/xpbeacons/XpBeaconsSimpleSettings"]
+
+[[carpet-extension]]
+display-name = "johan-carpet"
+repository = "JohanVonElectrum/Johan-Carpet"
+jar-publisher = "github"
+settings-files = ["com/johanvonelectrum/johan_carpet/JohanSettings"]
+
+[[carpet-extension]]
+display-name = "sus carpet addons"
+repository = "11-90-an/suscarpetaddons"
+jar-publisher = "github"
+source-fallback = true
+settings-files = ["susaddons/SusAddonsSettings"]
+
+[[carpet-extension]]
+display-name = "AmaCarpet"
+repository = "amateras-server/ama-carpet"
+jar-publisher = "modrinth"
+project-id = "O0njZQzO"
+settings-files = ["org/amateras_smp/amacarpet/AmaCarpetSettings"]
+lang-file-path = "ama-carpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Auto Crafting Table"
+repository = "gnembon/carpet-autoCraftingTable"
+jar-publisher = "github"
+settings-files = ["carpet_autocraftingtable/AutoCraftingTableSettings"]
+lang-file-path = "carpet-autocraftingtable/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Flying"
+repository = "kosma/carpet-flying"
+jar-publisher = "modrinth"
+project-id = "lGfBTGLq"
+settings-files = ["pl/kosma/carpetflying/CarpetFlyingSettings"]
+lang-file-path = "carpet-flying/carpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Ice Addition"
+repository = "Ice2974/Carpet-Ice-Addition"
+jar-publisher = "modrinth"
+project-id = "3ZWOd2ma"
+settings-files = ["com/ice2974/carpeticeaddition/settings/CarpetIceAdditionSettings"]
+lang-file-path = "carpet-ice-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Igny Addition"
+repository = "liuyuexiaoyu1/Carpet-Igny-Addition"
+jar-publisher = "modrinth"
+project-id = "7PCm6yD1"
+parser = "rulefactory"
+settings-files = ["com/liuyue/igny/IGNYSettings"]
+lang-file-path = "carpet-igny-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Org Addition"
+repository = "cdqtzrc/Carpet-Org-Addition"
+jar-publisher = "modrinth"
+project-id = "L0bOPIqR"
+parser = "rulefactory"
+settings-files = ["org/carpetorgaddition/CarpetOrgAdditionSettings"]
+lang-file-path = "carpet-org-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet SRU Addition"
+repository = "ZhangSihanQWQ/Carpet-SRU-Addition"
+jar-publisher = "github"
+settings-files = ["carpetsruaddition/CarpetSettings"]
+lang-file-path = "carpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Ceramic"
+repository = "adryd325/ceramic"
+jar-publisher = "github"
+settings-files = ["com/adryd/ceramic/CeramicSettings"]
+lang-file-path = "ceramic/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Doormat"
+repository = "axialeaa/DoormatCarpetExtension"
+jar-publisher = "modrinth"
+project-id = "RdXRLZrn"
+settings-files = ["com/axialeaa/doormat/setting/DoormatSettings"]
+lang-file-path = "doormat/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "IBCarpet"
+repository = "TKperson/ibcarpet"
+jar-publisher = "modrinth"
+project-id = "dZhnUIjT"
+settings-files = ["com/ibcarpet/IBCarpetSettings"]
+lang-file-path = "ibcarpet/locale/en_us.json"
+
+[[carpet-extension]]
+display-name = "Veyga's Tweaks and Tools"
+repository = "VeygaX/Carpet-VTT-Extension"
+jar-publisher = "github"
+settings-files = ["dev/veygax/carpetvttextension/VTTSettings"]
 lang-file-path = "carpetvttextension/lang/en_us.json"
-branches = ["main"]
 
-[[translations-yaml]]
-name = "Carpet AMS Addition"
-owner-repo = "Minecraft-AMS/Carpet-AMS-Addition"
-settings-file-paths = ["carpetamsaddition/CarpetAMSAdditionSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet AMS Addition"
+repository = "Minecraft-AMS/Carpet-AMS-Addition"
+jar-publisher = "modrinth"
+project-id = "q4fx1eTg"
+settings-files = ["carpetamsaddition/CarpetAMSAdditionSettings"]
 lang-file-path = "carpetamsaddition/lang/en_us.yml"
 rules-root = "carpetamsaddition.carpet_translations.rule"
-branches = ["master"]
 
-[[translations-yaml]]
-name = "Carpet Ayaka Addition"
-owner-repo = "AyakaCraft/Carpet-Ayaka-Addition"
-settings-file-paths = ["com/ayakacraft/carpetayakaaddition/CarpetAyakaSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet Ayaka Addition"
+repository = "AyakaCraft/Carpet-Ayaka-Addition"
+jar-publisher = "modrinth"
+project-id = "hGOHBiok"
+settings-files = ["com/ayakacraft/carpetayakaaddition/CarpetAyakaSettings"]
 lang-file-path = "carpet-ayaka-addition/lang/en_us.yml"
 rules-root = "carpet.rule"
-branches = ["main"]
 
-[[translations-yaml]]
-name = "Carpet TIS Addition"
-owner-repo = "TISUnion/Carpet-TIS-Addition"
-settings-file-paths = ["carpettisaddition/CarpetTISAdditionSettings.java"]
+[[carpet-extension]]
+display-name = "Carpet TIS Addition"
+repository = "TISUnion/Carpet-TIS-Addition"
+jar-publisher = "modrinth"
+project-id = "jE0SjGuf"
+settings-files = ["carpettisaddition/CarpetTISAdditionSettings"]
 lang-file-path = "carpettisaddition/lang/en_us.yml"
 rules-root = "carpettisaddition.carpet_translations.rule"
-branches = ["master"]
 
-[[translations-yaml]]
-name = "Ivan Carpet Addition"
-owner-repo = "Ivan-1F/Ivan-Carpet-Addition"
-settings-file-paths = ["me/ivan/ivancarpetaddition/IvanCarpetAdditionSettings.java"]
+[[carpet-extension]]
+display-name = "Ivan Carpet Addition"
+repository = "Ivan-1F/Ivan-Carpet-Addition"
+jar-publisher = "modrinth"
+project-id = "5MInqOGg"
+settings-files = ["me/ivan/ivancarpetaddition/IvanCarpetAdditionSettings"]
 lang-file-path = "ivancarpetaddition/lang/en_us.yml"
 rules-root = "ivancarpetaddition.carpet_translations.rule"
-branches = ["master"]
 
-[[translations-yaml]]
-name = "Stackable Shulkers Fix"
-owner-repo = "kikugie/stackable-shulkers-fix"
-settings-file-paths = ["dev/kikugie/shulkerfix/carpet/ShulkerFixSettings.java"]
+[[carpet-extension]]
+display-name = "Stackable Shulkers Fix"
+repository = "kikugie/stackable-shulkers-fix"
+repository-host = "codeberg"
+jar-publisher = "modrinth"
+project-id = "qr7VQIiR"
+settings-files = ["dev/kikugie/shulkerfix/carpet/ShulkerFixSettings"]
 lang-file-path = "shulkerfix/lang/en_us.yml"
 rules-root = "carpet.rule"
-branches = ["main"]
-source = "codeberg"
