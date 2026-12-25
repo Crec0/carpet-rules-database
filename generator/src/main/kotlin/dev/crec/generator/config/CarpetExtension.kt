@@ -13,4 +13,6 @@ data class CarpetExtension(
     val rulesRoot: String? = null,
     val sourceFallback: Boolean = false,
     val repositoryHost: PublicationSource? = source.takeIf { it.gitHost },
-)
+) {
+    fun isSettings(path: String) = path.endsWith("Settings", true) || path in settingsFiles
+}

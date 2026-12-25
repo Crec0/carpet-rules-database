@@ -36,7 +36,7 @@ internal fun parseJavaSources(
             compiler.getTask(null, manager, diagnostics, listOf("-proc:none"), null, sources) as JavacTask
         for ((index, unit) in task.parse().withIndex()) {
             val path = paths[index].removeSuffix(".java")
-            val selected = path in project.settingsFiles || path.endsWith("Settings", true)
+            val selected = project.isSettings(path)
             if (selected) {
                 val issue =
                     diagnostics.diagnostics.firstOrNull {
@@ -87,7 +87,24 @@ private class SourceIndex(
         return when (expr) {
             is LiteralTree -> expr.value?.toString()
             is ParenthesizedTree -> resolve(expr.expression)
-            is TypeCastTree -> resolve(expr.expression)
+            is TypeCastTree -> {
+                val raw = resolve(expr.expression) ?: return null
+                val target = expr.type.toString()
+                if (target == "boolean" || target == "String") return raw
+                val n: Number =
+                    if (expr.expression.kind == Tree.Kind.CHAR_LITERAL) raw.single().code
+                    else raw.toLongOrNull() ?: raw.toDoubleOrNull() ?: return null
+                when (target) {
+                    "byte" -> n.toInt().toByte()
+                    "short" -> n.toInt().toShort()
+                    "int" -> n.toInt()
+                    "long" -> n.toLong()
+                    "float" -> n.toFloat()
+                    "double" -> n.toDouble()
+                    "char" -> n.toInt().toChar()
+                    else -> return null
+                }.toString()
+            }
             is BinaryTree -> {
                 if (expr.kind != Tree.Kind.PLUS) return null
                 val left = resolve(expr.leftOperand) ?: return null
@@ -173,21 +190,8 @@ private class SourceIndex(
         }
 
         val id = attr("name").firstOrNull()?.ifBlank { null } ?: field.name.toString()
-        val root =
-            listOfNotNull(project.rulesRoot, "carpet.rule", "rule")
-                .map { "$it.$id" }
-                .firstOrNull { prefix -> lang.keys.any { it.startsWith("$prefix.") } }
-                ?: lang.keys
-                    .firstOrNull { ".rule.$id." in it }
-                    ?.substringBefore(".rule.$id.")
-                    ?.let { "$it.rule.$id" }
-
-        fun texts(key: String) =
-            listOfNotNull(lang["$root.$key"]) +
-                lang.keys
-                    .filter { it.startsWith("$root.$key.") }
-                    .sortedBy { it.substringAfterLast('.').toIntOrNull() }
-                    .map { lang.getValue(it) }
+        val root = lang.ruleRoot(project.rulesRoot, id)
+        fun texts(key: String) = listOfNotNull(lang["$root.$key"]) + lang.numbered("$root.$key")
 
         val declaredType = field.type.toString().substringAfterLast('.')
         val type = ruleType(declaredType)

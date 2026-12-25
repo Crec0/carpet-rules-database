@@ -5,8 +5,6 @@ import dev.crec.generator.providers.*
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.io.path.createTempDirectory
-import kotlin.io.path.createTempFile
 import kotlin.test.*
 
 class SourceParserTest {
@@ -123,21 +121,25 @@ class SourceParserTest {
                             @Rule public static Long total = 5000000000L;
                             @Rule public static Double unknown = Double.valueOf(System.getProperty("limit"));
                             @Rule public static Boolean unset;
+                            @Rule public static int truncated = (int) 1.9;
+                            @Rule public static byte wrapped = (byte) 130;
                         }
                         """
                             .trimIndent()
                 ),
                 emptyMap(),
             )
-        assertEquals(listOf("false", "123", "5000000000", null, null), rules.map { it.value })
-        assertEquals(listOf("boolean", "int", "long", "double", "boolean"), rules.map { it.type })
+        assertEquals(listOf("false", "123", "5000000000", null, null, "1", "-126"), rules.map { it.value })
+        assertEquals(
+            listOf("boolean", "int", "long", "double", "boolean", "int", "byte"),
+            rules.map { it.type },
+        )
         assertEquals(listOf("true", "false"), rules.first().options)
     }
 
     @Test
     fun localizedNotesReplaceAnnotationTextAndRespectNumberedKeys() {
-        val file = createTempFile().toFile()
-        try {
+        withTempFile { file ->
             ZipOutputStream(file.outputStream()).use { zip ->
                 fun language(code: String, text: String) {
                     zip.putNextEntry(ZipEntry("assets/demo/lang/$code.json"))
@@ -190,17 +192,14 @@ class SourceParserTest {
             assertEquals(listOf("Ensemble"), notes["combined"])
             assertEquals(listOf("Premier", "Deuxième"), notes["shifted"])
             assertEquals(listOf("Repeated", "Deuxième"), notes["partial"])
-            assertNull(notes["fallback"])
+            assertNull(notes.getValue("fallback"))
             assertEquals(rules.map { it.extras }, result.map { it.extras })
-        } finally {
-            file.delete()
         }
     }
 
     @Test
     fun sourceArchiveUsesModuleMetadataAndTranslatedNames() {
-        val file = createTempFile().toFile()
-        try {
+        withTempFile { file ->
             ZipOutputStream(file.outputStream()).use { zip ->
                 fun add(path: String, content: String) {
                     zip.putNextEntry(ZipEntry("demo-commit/$path"))
@@ -246,15 +245,12 @@ class SourceParserTest {
             assertEquals("fr_FR", translation.language)
             assertEquals("Activer", translation.description)
             assertEquals(listOf("First", "Deuxième"), translation.extras)
-        } finally {
-            file.delete()
         }
     }
 
     @Test
     fun sourceSkipsUnchangedCommitsAndYieldsToPublishedRules() {
-        val dir = createTempDirectory().toFile()
-        try {
+        withTempDirectory { dir ->
             val file = File(dir, "rules.json")
             val rule =
                 parseJavaSources(
@@ -294,9 +290,6 @@ class SourceParserTest {
             assertFailsWith<IllegalArgumentException> {
                 scanner(restored).updateSource(project, "third") { source }
             }
-        } finally {
-            dir.listFiles()?.forEach { it.delete() }
-            dir.delete()
         }
     }
 }

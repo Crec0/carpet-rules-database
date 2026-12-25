@@ -6,7 +6,6 @@ import dev.crec.generator.providers.ReleaseAsset
 import java.io.ByteArrayOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.io.path.createTempFile
 import kotlin.test.*
 
 class FactoryTest {
@@ -30,10 +29,11 @@ class FactoryTest {
                 "FactorySettings\$Mode.class" to
                     javaClass.getResourceAsStream("/FactorySettings\$Mode.class")!!.use { it.readBytes() },
                 "fabric.mod.json" to """{"depends":{"minecraft":"1.20.x"}}""".toByteArray(),
-                "assets/demo/lang/en_us.json" to """{"demo.rule.speed.desc":"Speed"}""".toByteArray(),
+                "assets/demo/lang/en_us.json" to
+                    """{"demo.rule.speed.desc":"Speed","demo.rule.speed.extra.10":"ten","demo.rule.speed.extra.2":"two","demo.rule.mode.additional.1":"Check"}"""
+                        .toByteArray(),
             )
-        val file = createTempFile().toFile()
-        try {
+        withTempFile { file ->
             file.writeBytes(inner)
             val ext = CarpetExtension("demo", PublicationSource.MODRINTH, parser = "rulefactory")
             assertTrue(parseJar(ext.copy(parser = "annotations"), file).rules.isEmpty())
@@ -43,6 +43,7 @@ class FactoryTest {
             assertEquals("second", mode.value)
             assertTrue(mode.strict)
             assertEquals(listOf("first", "second"), mode.options)
+            assertEquals(listOf("Check"), mode.validators)
             val enabled = rules.single { it.name == "enabled" }
             assertEquals("boolean", enabled.type)
             assertEquals("false", enabled.value)
@@ -52,6 +53,7 @@ class FactoryTest {
             assertEquals("A", rules.single { it.name == "letter" }.value)
             val row = rules.single { it.name == "speed" }
             assertEquals("Speed", row.description)
+            assertEquals(listOf("two", "ten"), row.extras)
             assertEquals("42", row.value)
             assertEquals(listOf("test"), row.categories)
             assertEquals(listOf("Must be positive"), row.validators)
@@ -66,8 +68,6 @@ class FactoryTest {
             val result = parseRelease(ext, release, file)
             assertEquals(listOf("1.20.1"), result.keys.single().minecraft)
             assertEquals(rules, result.values.single())
-        } finally {
-            file.delete()
         }
     }
 }

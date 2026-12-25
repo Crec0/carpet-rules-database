@@ -31,15 +31,7 @@ internal fun parseSourceArchive(
         for ((module, files) in modules) {
             val resources = module + "src/main/resources/"
             val relative = files.associateBy { it.removePrefix(module + java) }
-            if (
-                relative.keys.none {
-                    it.endsWith(
-                        "Settings.java",
-                        true,
-                    ) || it.removeSuffix(".java") in project.settingsFiles
-                }
-            )
-                continue
+            if (relative.keys.none { project.isSettings(it.removeSuffix(".java")) }) continue
             val props = Properties()
             val root = module.substringBefore('/').takeIf { module.isNotEmpty() }?.plus("/").orEmpty()
             for (dir in listOf(root, module).distinct()) {

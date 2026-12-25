@@ -95,6 +95,23 @@ data class RuleTranslation(
     val validators: List<String>? = null,
 )
 
+internal fun Map<String, String>.ruleRoot(configured: String?, name: String): String? {
+    val roots = listOfNotNull(configured, "carpet.rule", "rule").map { "$it.$name" }
+    return roots.firstOrNull { "$it.desc" in this }
+        ?: keys.firstOrNull { it.endsWith(".rule.$name.desc") }?.removeSuffix(".desc")
+        ?: roots.firstOrNull { root -> keys.any { it.startsWith("$root.") } }
+        ?: keys
+            .firstOrNull { ".rule.$name." in it }
+            ?.substringBefore(".rule.$name.")
+            ?.let { "$it.rule.$name" }
+}
+
+internal fun Map<String, String>.numbered(prefix: String) =
+    keys
+        .filter { it.startsWith("$prefix.") }
+        .sortedBy { it.substringAfterLast('.').toIntOrNull() }
+        .map { getValue(it) }
+
 private fun Map<String, String>.extraKeys() =
     keys
         .asSequence()
@@ -112,11 +129,9 @@ private fun extraLines(
     // Some mods also switch between zero- and one-based lists across locales.
     val keys =
         when {
-            englishKeys.isEmpty() ||
-                englishKeys.size == localizedKeys.size ||
-                localizedKeys.any { it.endsWith(".extra") } -> localizedKeys
-
-            englishKeys.any { it.endsWith(".extra") } -> localizedKeys
+            englishKeys.size == localizedKeys.size ||
+                localizedKeys.any { it.endsWith(".extra") } ||
+                englishKeys.any { it.endsWith(".extra") } -> localizedKeys
             else -> englishKeys union localizedKeys
         }
     return keys.sortedBy { it.substringAfterLast('.').toIntOrNull() }.map { lang[it] ?: english.getValue(it) }

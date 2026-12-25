@@ -82,11 +82,7 @@ internal fun factoryRules(
                         value.name().stringValue()
                     else -> null
                 }
-            val prefix =
-                listOfNotNull(root, "carpet.rule", "rule")
-                    .map { "$it.$id" }
-                    .firstOrNull { "$it.desc" in lang }
-                    ?: lang.keys.firstOrNull { it.endsWith(".rule.$id.desc") }?.removeSuffix(".desc")
+            val prefix = lang.ruleRoot(root, id)
             rule =
                 Rule(
                     id,
@@ -96,8 +92,8 @@ internal fun factoryRules(
                     true,
                     emptyList(),
                     if (type == "boolean") listOf("true", "false") else emptyList(),
-                    lang.filterKeys { it.startsWith("$prefix.extra.") }.values.toList(),
-                    emptyList(),
+                    listOfNotNull(lang["$prefix.extra"]) + lang.numbered("$prefix.extra"),
+                    listOfNotNull(lang["$prefix.additional"]) + lang.numbered("$prefix.additional"),
                     emptyList(),
                 )
         }

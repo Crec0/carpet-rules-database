@@ -173,11 +173,7 @@ fun parseJar(
         val rules = mutableListOf<Rule>()
         for (entry in zip.entries()) {
             val path = entry.name.removeSuffix(".class")
-            if (
-                !entry.name.endsWith(".class") ||
-                    !(path.endsWith("Settings", true) || path in project.settingsFiles)
-            )
-                continue
+            if (!entry.name.endsWith(".class") || !project.isSettings(path)) continue
             val model = ClassFile.of().parse(zip.getInputStream(entry).use { it.readBytes() })
             if (
                 project.parser == "rulefactory" &&
@@ -206,20 +202,11 @@ fun parseJar(
                 fun attr(key: String) = attrs[key].orEmpty()
                 val id = field.fieldName().stringValue()
                 val name = attr("name").firstOrNull()?.ifBlank { id } ?: id
-                val root =
-                    listOfNotNull(project.rulesRoot, "carpet.rule", "rule")
-                        .map { "$it.$name" }
-                        .firstOrNull { "$it.desc" in lang }
-                        ?: lang.keys.firstOrNull { it.endsWith(".rule.$name.desc") }?.removeSuffix(".desc")
+                val root = lang.ruleRoot(project.rulesRoot, name)
+                // Keep existing scalar notes in extras so their share IDs remain stable.
                 val extras =
-                    lang.keys
-                        .filter { it.startsWith("$root.extra.") }
-                        .sortedBy { it.substringAfterLast('.').toIntOrNull() }
-                        .map { lang.getValue(it) } +
-                        listOfNotNull(
-                            lang["$root.additional"],
-                            lang["$root.extra"],
-                        )
+                    lang.numbered("$root.extra") +
+                        listOfNotNull(lang["$root.additional"], lang["$root.extra"])
                 val declared = field.fieldTypeSymbol()
                 val type = ruleType(declared.displayName())
                 val choices = enums[declared]
@@ -245,7 +232,8 @@ fun parseJar(
                             extras.ifEmpty { attr("extra") },
                             ann.elements()
                                 .filter { it.name().stringValue() in setOf("validate", "validators") }
-                                .flatMap { validators.describe(it.value()) },
+                                .flatMap { validators.describe(it.value()) } +
+                                lang.numbered("$root.additional"),
                             attr("conditions"),
                         )
                         .withEnumOptions(choices)
