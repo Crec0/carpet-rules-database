@@ -63,7 +63,8 @@ fun main(args: Array<String>) {
             CompatibilityIndex(options["--scans"]?.let(::File) ?: File(output.parentFile, "scans.json"))
         val report =
             VersionReport(options["--report"]?.let(::File) ?: File(output.parentFile, "versions.json"))
-        val scanner = ReleaseScanner(database, index, report, limit, scanLimit)
+        val base = catalog.firstOrNull { it.isBaseMod && it !in projects }
+        val scanner = ReleaseScanner(database, index, report, limit, scanLimit, base)
         var failures = 0
         for (project in projects) {
             try {

@@ -3,14 +3,19 @@ package dev.crec.generator.processor
 import dev.crec.generator.config.CarpetExtension
 import dev.crec.generator.moshi
 import dev.crec.generator.providers.ReleaseAsset
+import dev.crec.generator.providers.TemporaryJars
 import dev.crec.generator.providers.cacheKey
+import dev.crec.generator.writeIfChanged
 import java.io.File
 import java.lang.classfile.ClassFile
 import java.util.zip.ZipFile
 
 /** Share base mod validators and enum constants only when they agree across target games. */
-class ValidatorLibraries {
-    private val byGame = mutableMapOf<String, Map<String, Entry>>()
+class ValidatorLibraries(
+    private val directory: File = File("build/metadata/validators"),
+    private val openJars: () -> TemporaryJars = { TemporaryJars() },
+) {
+    private val byGame = mutableMapOf<String, Lazy<Map<String, Entry>>>()
     private val adapter = moshi.adapter(Array<Entry>::class.java)
 
     private data class Entry(
@@ -21,19 +26,20 @@ class ValidatorLibraries {
 
     fun register(project: CarpetExtension, release: ReleaseAsset, file: File? = null) {
         val key = (release.publicationUrl + "#" + release.revision).cacheKey()
-        val cache = File("build/metadata/validators", "$key.json")
-        val entries =
-            when {
-                file != null ->
-                    extract(project, file).also {
-                        cache.parentFile.mkdirs()
-                        cache.writeText(adapter.toJson(it))
-                    }
+        val cache = File(directory, "$key.json")
+        fun rebuild(jar: File): Array<Entry> =
+            extract(project, jar).also { cache.writeIfChanged(adapter.toJson(it)) }
 
-                cache.exists() -> requireNotNull(adapter.fromJson(cache.readText()))
-                else -> return
-            }
-        val index = entries.associateBy { it.path }
+        // A cache eviction must not silently strip validators from newly scanned extensions.
+        val index = lazy {
+            val entries =
+                if (file != null) rebuild(file)
+                else
+                    runCatching { adapter.fromJson(cache.readText()) }.getOrNull()
+                        ?: openJars().use { rebuild(it.get(release)) }
+            entries.associateBy { it.path }
+        }
+        if (file != null) index.value
         for (game in release.minecraft) byGame[game] = index
     }
 
@@ -42,11 +48,11 @@ class ValidatorLibraries {
     fun commonEnums(games: List<String>) = shared(games) { it.constants.ifEmpty { null } }
 
     private fun <T : Any> shared(games: List<String>, select: (Entry) -> T?): Map<String, T> {
-        val first = byGame[games.firstOrNull()] ?: return emptyMap()
+        val first = byGame[games.firstOrNull()]?.value ?: return emptyMap()
         return buildMap {
             for ((path, entry) in first) {
                 val value = select(entry) ?: continue
-                if (games.all { byGame[it]?.get(path)?.let(select) == value }) put(path, value)
+                if (games.all { byGame[it]?.value?.get(path)?.let(select) == value }) put(path, value)
             }
         }
     }

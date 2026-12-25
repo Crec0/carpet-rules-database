@@ -13,8 +13,30 @@ class ReleaseScanner(
     private val report: VersionReport,
     private val limit: Int,
     private val scanLimit: Int,
+    private val dependency: CarpetExtension? = null,
 ) {
-    private val libraries = ValidatorLibraries()
+    private val libraries by lazy {
+        val result = ValidatorLibraries()
+        // A single-project run still needs the matching base mod for new rules.
+        if (dependency != null)
+            TemporaryJars().use { jars ->
+                val selected = select(dependency, dependency.releases().toList(), jars)
+                for (release in selected) result.register(dependency, release)
+            }
+        result
+    }
+
+    private fun select(
+        project: CarpetExtension,
+        published: List<ReleaseAsset>,
+        jars: TemporaryJars,
+    ): List<ReleaseAsset> {
+        val candidates =
+            if (project.source.gitHost)
+                index.resolve(published.filter { it.isStable() }, scanLimit, stableGames, jars)
+            else published
+        return latest(candidates, stableGames)
+    }
 
     fun scan(project: CarpetExtension) =
         TemporaryJars().use { jars ->
@@ -29,10 +51,7 @@ class ReleaseScanner(
                 }
                 return@use
             }
-            val assets = published.filter { it.isStable() }
-            val candidates =
-                if (project.source.gitHost) index.resolve(assets, scanLimit, stableGames, jars) else assets
-            val selected = latest(candidates, stableGames)
+            val selected = select(project, published, jars)
             if (selected.isEmpty()) {
                 report.unavailable(project.repo)
                 println("${project.repo} has no compatible stable publications")

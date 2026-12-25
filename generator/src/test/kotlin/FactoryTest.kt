@@ -1,5 +1,6 @@
 import dev.crec.generator.config.CarpetExtension
 import dev.crec.generator.config.PublicationSource
+import dev.crec.generator.processor.ValidatorLibraries
 import dev.crec.generator.processor.parseJar
 import dev.crec.generator.processor.parseRelease
 import dev.crec.generator.providers.CompatibilityIndex
@@ -20,6 +21,34 @@ class FactoryTest {
             }
         }
         return output.toByteArray()
+    }
+
+    @Test
+    fun missingBaseLibraryIsRebuiltOnceWhenNeeded() {
+        withTempDirectory { dir ->
+            val base = CarpetExtension("Carpet", PublicationSource.MODRINTH, isBaseMod = true)
+            val jar = ReleaseAsset("base.jar", "base", "1", listOf("1.20"))
+            var downloads = 0
+            fun library() =
+                ValidatorLibraries(dir) {
+                        TemporaryJars { _, file ->
+                            downloads++
+                            val name = "FactorySettings\$Mode.class"
+                            file.writeBytes(
+                                archive(
+                                    name to javaClass.getResourceAsStream("/$name")!!.use { it.readBytes() }
+                                )
+                            )
+                        }
+                    }
+                    .also { it.register(base, jar) }
+            val cold = library()
+            assertEquals(0, downloads)
+            val constants = cold.commonEnums(jar.minecraft)
+            assertEquals(listOf("first", "second"), constants["FactorySettings\$Mode"])
+            assertEquals(constants, library().commonEnums(jar.minecraft))
+            assertEquals(1, downloads)
+        }
     }
 
     @Test

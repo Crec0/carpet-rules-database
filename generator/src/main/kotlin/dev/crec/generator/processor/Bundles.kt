@@ -15,7 +15,8 @@ fun parseRelease(
     libraries: ValidatorLibraries = ValidatorLibraries(),
 ): Map<ReleaseAsset, List<Rule>> {
     fun read(jar: File, games: List<String>) =
-        parseJar(project, jar, libraries.common(games), libraries.commonEnums(games)).rules
+        if (project.isBaseMod) parseJar(project, jar).rules
+        else parseJar(project, jar, libraries.common(games), libraries.commonEnums(games)).rules
     val direct = read(file, release.minecraft)
     if (direct.isNotEmpty()) return mapOf(release to direct)
     val remaining = release.minecraft.toMutableSet()

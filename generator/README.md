@@ -45,7 +45,7 @@ Each rule groups identical metadata and links to publication pages. The `publish
 
 Online runs resume the output automatically. `--resume=path` selects a different starting database. `--report=path` and `--scans=path` override the state files beside the output. `--limit=N` allows N new parses per project (default 5). `--scan-limit=N` separately bounds compatibility discovery for Git hosts and defaults to the same limit. Zero uses only known compatibility records. Git hosts are checked newest first. Each run also works through older unscanned assets within this budget, including files added to historical releases.
 
-Downloaded jars are temporary and removed after each project, including on parsing failure. The scanner caches HTTP metadata, base mod validator text and enum constants under `build/metadata`. To force a fresh parse after parser changes use a separate empty output directory.
+Downloaded jars are temporary and removed after each project, including on parsing failure. The scanner caches HTTP metadata, base mod validator text and enum constants under `build/metadata`. To force a fresh parse after parser changes use a separate empty output directory. Missing base libraries are rebuilt on demand when parsing an extension, including single-project scans.
 
 ### Types, defaults and options
 
