@@ -3,108 +3,83 @@ name: Update rules database
 on:
     workflow_dispatch:
     schedule:
-        -   cron: '0 0 * * *'
+        - cron: "17 4 * * *"
 
 permissions:
-    contents: read
+    contents: write
+    actions: write
 
 concurrency:
-    group: update-rules-database-main
+    group: carpet-rules-update
     cancel-in-progress: false
 
-env:
-    PYTHON_VERSION: '3.15.2'
-    UV_NO_PROGRESS: '1'
-    PYTHONUNBUFFERED: '1'
-
-defaults:
-    run:
-        shell: bash
-
 jobs:
-    update-and-upload:
+    update:
+        name: Scan published rules
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
-        timeout-minutes: 30
+        timeout-minutes: 45
+        defaults:
+            run:
+                working-directory: generator
+                shell: bash
 
         steps:
-            -   name: Checkout main
-                uses: actions/checkout@v7
-                with:
-                    ref: main
-                    token: ${{ secrets.PAT }}
-                    fetch-depth: 1
+            - uses: actions/checkout@v7
 
-            -   name: Set up uv
-                uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
-                with:
-                    python-version: ${{ env.PYTHON_VERSION }}
-                    enable-cache: true
-                    cache-dependency-glob: |
-                        uv.lock
-                        pyproject.toml
-                        .python-version
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: "26"
 
-            -   name: Install Python
-                run: uv python install "$PYTHON_VERSION"
+            - uses: gradle/actions/setup-gradle@v6
 
-            -   name: Install locked dependencies
-                run: uv sync --locked --no-dev
+            - name: Restore public metadata and validator libraries
+              uses: actions/cache/restore@v6
+              id: metadata
+              with:
+                  path: generator/build/metadata
+                  key: metadata-v3-${{ hashFiles('generator/src/main/kotlin/dev/crec/generator/processor/**') }}-
+                  restore-keys: metadata-v3-${{ hashFiles('generator/src/main/kotlin/dev/crec/generator/processor/**') }}-
 
-            -   name: Run generator
-                id: generator
-                run: |
-                    set -euo pipefail
-                    
-                    output_file="$RUNNER_TEMP/generator-output.txt"
-                    
-                    uv run --no-sync generator | tee "$output_file"
-                    
-                    delimiter="EOF_$(cat /proc/sys/kernel/random/uuid)"
-                    {
-                      echo "description<<${delimiter}"
-                      cat "$output_file"
-                      printf '\n%s\n' "$delimiter"
-                    } >> "$GITHUB_OUTPUT"
-                    
-                    {
-                      echo '## Generator output'
-                      cat "$output_file"
-                    } >> "$GITHUB_STEP_SUMMARY"
+            - name: Test and validate the catalog
+              run: bash gradlew --build-cache test run --args="--validate"
 
-            -   name: Commit and push changes
-                id: commit
-                run: |
-                    set -euo pipefail
-                    
-                    timestamp="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-                    echo "timestamp=$timestamp" >> "$GITHUB_OUTPUT"
-                    
-                    git config user.name 'Crec0'
-                    git config user.email 'crec0@pm.me'
-                    
-                    # Preserve tracked-files-only staging.
-                    git add --update
-                    
-                    if git diff --cached --quiet; then
-                      echo "changed=false" >> "$GITHUB_OUTPUT"
-                      echo "No database changes." >> "$GITHUB_STEP_SUMMARY"
-                      exit 0
-                    fi
-                    
-                    git commit -m "Update rules database '$timestamp'"
-                    git push origin HEAD:main
-                    
-                    echo "changed=true" >> "$GITHUB_OUTPUT"
-                    echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-                    echo "Database changes committed and pushed." >> "$GITHUB_STEP_SUMMARY"
+            - name: Scan the latest stable releases
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+              run: |
+                  bash gradlew --build-cache run --args="--limit=5" | tee "$RUNNER_TEMP/generator.log"
+                  tail -n 6 "$RUNNER_TEMP/generator.log" >> "$GITHUB_STEP_SUMMARY"
 
-            -   name: Send Discord webhook
-                uses: tsickert/discord-webhook@v7.0.0
-                with:
-                    webhook-url: ${{ secrets.CARPET_RULES_WEBHOOK_URL }}
-                    embed-title: "Carpet rules database stats"
-                    embed-description: ${{ steps.generator.outputs.description }}
-                    embed-color: 0xf0932b
-                    username: "Carpet Rules Generator"
-                    avatar-url: ${{ secrets.CARPET_RULES_AVATAR_URL }}
-                    content: ${{ steps.commit.outputs.timestamp }}
+            # OkHttp rewrites its journal even if response bodies are unchanged.
+            - name: Fingerprint response bodies and validator libraries
+              id: fingerprint
+              env:
+                  PREFIX: ${{ steps.metadata.outputs.cache-primary-key }}
+                  CONTENT: >-
+                      ${{ hashFiles('generator/build/metadata/http/**/*.1',
+                                   'generator/build/metadata/validators/**/*.json') }}
+              run: echo "key=$PREFIX$CONTENT" >> "$GITHUB_OUTPUT"
+
+            - name: Save changed metadata
+              if: >-
+                  steps.fingerprint.outputs.key != steps.metadata.outputs.cache-matched-key &&
+                  steps.fingerprint.outputs.key != steps.metadata.outputs.cache-primary-key
+              uses: actions/cache/save@v6
+              with:
+                  path: generator/build/metadata
+                  key: ${{ steps.fingerprint.outputs.key }}
+
+            - name: Publish changed data
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash ../.github/scripts/publish-data.sh
+
+            - name: Report update failure
+              if: failure()
+              env:
+                  UPDATE_RESULT: failure
+                  CARPET_RULES_WEBHOOK_URL: ${{ secrets.CARPET_RULES_WEBHOOK_URL }}
+                  CARPET_RULES_AVATAR_URL: ${{ secrets.CARPET_RULES_AVATAR_URL }}
+              run: node ../.github/scripts/notify.mjs

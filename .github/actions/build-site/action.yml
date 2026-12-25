@@ -1,0 +1,108 @@
+name: Build Carpet Rules
+description: Validate the frontend and upload the static GitHub Pages artifact.
+
+inputs:
+    base:
+        description: Previous successful Pages commit, if available.
+        required: false
+        default: ""
+
+outputs:
+    total:
+        description: Number of visible rule cards.
+        value: ${{ steps.rules.outputs.total }}
+    changes:
+        description: Rule changes since the previous deployment.
+        value: ${{ steps.rules.outputs.changes }}
+
+runs:
+    using: composite
+    steps:
+        - uses: actions/setup-node@v4
+          with:
+              node-version: 24
+
+        - uses: oven-sh/setup-bun@v2
+
+        - name: Restore Bun packages
+          uses: actions/cache@v6
+          with:
+              path: ~/.bun/install/cache
+              key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lockb', 'frontend/package.json') }}
+              restore-keys: bun-${{ runner.os }}-${{ runner.arch }}-
+
+        - name: Install locked dependencies
+          shell: bash
+          working-directory: frontend
+          run: bun install --frozen-lockfile
+
+        - name: Count visible rules and changes
+          id: rules
+          shell: bash
+          env:
+              BASE_SHA: ${{ inputs.base }}
+          run: bun .github/scripts/rule-changes.mjs
+
+        - name: Check frontend and automation
+          shell: bash
+          run: |
+              bun test ./.github/scripts/automation.test.mjs
+              cd frontend
+              bun run check
+              bun test tests/filters.test.mjs
+
+        - name: Cache CJK fonts
+          uses: actions/cache@v6
+          with:
+              path: ~/.local/share/fonts/carpet-cjk
+              key: fonts-noto-cjk-${{ runner.os }}-v1
+
+        - name: Provide fonts for Chinese and Japanese previews
+          shell: bash
+          working-directory: ${{ runner.temp }}
+          run: |
+              if [ -z "$(fc-list :lang=zh)" ]; then
+                sudo apt-get update -qq
+                apt-get download fonts-noto-cjk
+                dpkg-deb -x fonts-noto-cjk*.deb fonts
+                mkdir -p ~/.local/share/fonts/carpet-cjk
+                cp fonts/usr/share/fonts/opentype/noto/*.ttc ~/.local/share/fonts/carpet-cjk/
+                fc-cache ~/.local/share/fonts/carpet-cjk
+              fi
+
+        - name: Identify renderer and preview inputs
+          id: previews
+          shell: bash
+          env:
+              RENDERER: >-
+                  ${{ hashFiles('frontend/src/lib/server/preview-image.ts',
+                               'frontend/static/favicon.png', 'frontend/bun.lockb') }}
+              CONTENT: >-
+                  ${{ hashFiles('data/parsed_data.json', 'data/*.toml', 'frontend/src/lib/share.ts',
+                               'frontend/src/lib/i18n/en_US.json', 'frontend/src/lib/catalog.ts',
+                               'frontend/src/lib/server/rule-options.ts') }}
+          run: |
+              echo "prefix=previews-v1-$RENDERER-" >> "$GITHUB_OUTPUT"
+              echo "content=$CONTENT" >> "$GITHUB_OUTPUT"
+
+        - name: Reuse unchanged preview images
+          uses: actions/cache@v6
+          with:
+              path: ${{ runner.temp }}/rule-previews
+              key: ${{ steps.previews.outputs.prefix }}${{ steps.previews.outputs.content }}
+              restore-keys: ${{ steps.previews.outputs.prefix }}
+
+        - name: Prerender the site
+          shell: bash
+          working-directory: frontend
+          env:
+              RULE_PREVIEW_CACHE: ${{ runner.temp }}/rule-previews
+          run: |
+              bun run build
+              cp ../CNAME build/CNAME
+
+        - name: Upload Pages artifact
+          uses: actions/upload-pages-artifact@v5.0.0
+          with:
+              path: frontend/build
+              retention-days: 1

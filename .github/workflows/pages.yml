@@ -3,112 +3,101 @@ name: pages
 on:
     workflow_dispatch:
     push:
-        branches:
-            - main
+        branches: [main]
+        paths:
+            - "frontend/src/**"
+            - "frontend/static/**"
+            - "frontend/package.json"
+            - "frontend/bun.lockb"
+            - "frontend/tsconfig.json"
+            - "frontend/vite.config.ts"
+            - "data/parsed_data.json"
+            - "data/repos.toml"
+            - "data/rule-options.toml"
+            - "CNAME"
 
 permissions:
     contents: read
 
 concurrency:
-    group: github-pages
+    group: carpet-rules-pages
     cancel-in-progress: false
-
-defaults:
-    run:
-        shell: bash
 
 jobs:
     build:
-        name: Build site
+        name: Check site changes and build
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
         timeout-minutes: 15
+        permissions:
+            contents: read
+            actions: read
 
-        defaults:
-            run:
-                shell: bash
-                working-directory: ./frontend
+        outputs:
+            changed: ${{ steps.compare.outputs.changed }}
+            total: ${{ steps.site.outputs.total }}
+            changes: ${{ steps.site.outputs.changes }}
 
         steps:
-            -   name: Checkout
-                uses: actions/checkout@v7
-                with:
-                    fetch-depth: 1
-                    persist-credentials: false
+            - uses: actions/checkout@v7
+              with:
+                  # Read catalog history for the footer without pulling every old jar report.
+                  fetch-depth: 0
+                  filter: blob:none
 
-            -   name: Set up Bun
-                id: bun
-                uses: oven-sh/setup-bun@v2
-                with:
-                    bun-version: latest
+            - name: Compare with the last successful Pages run
+              id: compare
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash .github/scripts/check-site.sh
 
-            -   name: Get Bun version
-                id: bun-version
-                run: echo "version=$(bun --version)" >> "$GITHUB_OUTPUT"
-
-            -   name: Cache Bun packages
-                uses: actions/cache@v6
-                with:
-                    path: ~/.bun/install/cache
-                    key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ steps.bun-version.outputs.version }}-${{ hashFiles('frontend/bun.lock', 'frontend/bun.lockb', 'frontend/package.json') }}
-                    restore-keys: |
-                        ${{ runner.os }}-${{ runner.arch }}-bun-${{ steps.bun-version.outputs.version }}-
-
-            -   name: Install dependencies
-                run: bun install --frozen-lockfile
-
-            -   name: Prepare generated assets
-                env:
-                    SOURCE_SHA: ${{ github.sha }}
-                run: |
-                    set -euo pipefail
-                    
-                    mkdir -p ./src/lib/assets
-                    
-                    short_sha="$(git rev-parse --short "$SOURCE_SHA")"
-                    printf '{"sha":"%s"}\n' "$short_sha" \
-                      > ./src/lib/assets/sha.json
-                    
-                    cp ../data/parsed_data.json ./src/lib/assets/rules.json
-
-            -   name: Build
-                run: bun run build
-
-            -   name: Prepare Pages output
-                run: |
-                    set -euo pipefail
-                    
-                    test -f ./build/index.html
-                    printf '%s\n' 'carpet-rules.crec.dev' > ./build/CNAME
-
-            -   name: Upload Pages artifact
-                uses: actions/upload-pages-artifact@v5.0.0
-                with:
-                    path: ./frontend/build
-                    retention-days: 1
+            - name: Build and upload the site
+              id: site
+              if: steps.compare.outputs.changed == 'true'
+              uses: ./.github/actions/build-site
+              with:
+                  base: ${{ steps.compare.outputs.base }}
 
     deploy:
-        name: Deploy site
+        name: Deploy to GitHub Pages
+        needs: build
+        if: needs.build.outputs.changed == 'true'
         runs-on: ubuntu-latest
         timeout-minutes: 15
-        needs: build
-
         permissions:
-            pages: write
             id-token: write
+            pages: write
 
         environment:
             name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
+            url: ${{ steps.pages.outputs.page_url }}
 
         steps:
-            -   name: Deploy Pages
-                id: deployment
-                uses: actions/deploy-pages@v5.0.1
+            - uses: actions/deploy-pages@v5.0.1
+              id: pages
 
-            -   name: Send Discord webhook
-                uses: tsickert/discord-webhook@v7.0.0
-                with:
-                    webhook-url: ${{ secrets.CARPET_RULES_WEBHOOK_URL }}
-                    content: >-
-                        Successfully deployed ${{ github.sha }}:
-                        ${{ steps.deployment.outputs.page_url }}
+    summary:
+        name: Report deployment result
+        needs: [build, deploy]
+        if: >-
+            always() && github.ref == 'refs/heads/main' &&
+            (needs.build.outputs.changed == 'true' || needs.build.result == 'failure')
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      .github/scripts
+                      data
+
+            - name: Write the Actions summary and notify Discord
+              env:
+                  BUILD_RESULT: ${{ needs.build.result }}
+                  DEPLOY_RESULT: ${{ needs.deploy.result }}
+                  RULE_TOTAL: ${{ needs.build.outputs.total }}
+                  RULE_CHANGES: ${{ needs.build.outputs.changes }}
+                  CARPET_RULES_WEBHOOK_URL: ${{ secrets.CARPET_RULES_WEBHOOK_URL }}
+                  CARPET_RULES_AVATAR_URL: ${{ secrets.CARPET_RULES_AVATAR_URL }}
+              run: node .github/scripts/notify.mjs
