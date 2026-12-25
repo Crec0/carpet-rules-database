@@ -1,11 +1,10 @@
 import dev.crec.generator.Publication
 import dev.crec.generator.RuleDatabase
+import dev.crec.generator.moshi
 import dev.crec.generator.processor.Rule
 import dev.crec.generator.processor.RuleTranslation
 import dev.crec.generator.processor.interpolate
 import dev.crec.generator.providers.*
-import dev.crec.generator.publication
-import kotlin.io.path.createTempFile
 import kotlin.test.*
 
 class ReleaseTest {
@@ -28,74 +27,40 @@ class ReleaseTest {
         )
 
     @Test
-    fun mergesRenamedEnumOwnersOnlyWhenRuleDetailsMatch() {
-        val file = createTempFile().toFile()
-        try {
+    fun restoreNormalizesBoxedAndNestedTypesWithoutMergingDifferentDefinitions() {
+        withTempFile { file ->
             val mode = rule.copy(type = "Mode", value = "client", options = listOf("client", "server"))
-            val before = RuleDatabase()
-            before.add(
-                "demo",
-                mode.copy(type = "oldType"),
-                old.copy(minecraft = listOf("1.20")).publication(),
-            )
-            before.add(
-                "demo",
-                mode.copy(type = "newType"),
-                new.copy(minecraft = listOf("1.21")).publication(),
-            )
-            before.save(file)
-            // Simulate the stored names from before normalization.
-            file.writeText(
-                file
-                    .readText()
-                    .replace("oldType", "OldSettings\$Mode")
-                    .replace("newType", "Mod\$NewSettings\$Mode")
-            )
+            val previous =
+                listOf(
+                    rule,
+                    rule.copy(type = "Integer"),
+                    rule.copy(value = "2"),
+                    mode.copy(type = "OldSettings\$Mode"),
+                    mode.copy(type = "Mod\$NewSettings\$Mode"),
+                )
+            val adapter = moshi.adapter(Rule::class.java).serializeNulls()
+            val json = moshi.adapter(Any::class.java).serializeNulls()
+            fun publication(i: Int) = Publication(listOf("1.$i"), "release/$i", "$i")
+            val rows = previous.mapIndexed { i, definition ->
+                val fields = adapter.toJsonValue(definition) as Map<*, *>
+                fields + mapOf("repo" to "demo", "releases" to listOf(publication(i)))
+            }
+            file.writeText(json.toJson(rows))
             val db = RuleDatabase().also { it.restore(file) }
             assertTrue(db.save(file))
-            val current = mode.copy(type = "Settings\$Mode")
-            db.add("demo", current, Publication(listOf("1.22"), "third", "3"))
-            db.add("demo", current.copy(value = "server"), Publication(listOf("1.23"), "fourth", "4"))
-            db.add(
-                "demo",
-                current.copy(options = mode.options + "auto"),
-                Publication(listOf("1.24"), "fifth", "5"),
-            )
+            db.add("demo", mode.copy(type = "Settings\$Mode"), publication(5))
+            db.add("demo", mode.copy(value = "server"), publication(6))
+            db.add("demo", mode.copy(options = mode.options + "auto"), publication(7))
             db.save(file)
-            val rows = dev.crec.generator.moshi.adapter(Any::class.java).fromJson(file.readText()) as List<*>
-            assertEquals(3, rows.size)
-            val releases = rows.map { row ->
-                val item = row as Map<*, *>
-                assertEquals("Mode", item["type"])
-                item["releases"] as List<*>
-            }
-            assertEquals(listOf(1, 1, 3), releases.map { it.size }.sorted())
+            val restored = (json.fromJson(file.readText()) as List<*>).map { it as Map<*, *> }
+            val counts =
+                restored
+                    .groupBy { it["type"] as String }
+                    .mapValues { (_, definitions) ->
+                        definitions.map { (it["releases"] as List<*>).size }.sorted()
+                    }
+            assertEquals(mapOf("int" to listOf(1, 2), "Mode" to listOf(1, 1, 3)), counts)
             assertFalse(RuleDatabase().also { it.restore(file) }.save(file))
-        } finally {
-            file.delete()
-        }
-    }
-
-    @Test
-    fun resumeMergesBoxedAndPrimitiveReleasesWithoutLosingDifferentDefaults() {
-        val file = createTempFile().toFile()
-        try {
-            val before = RuleDatabase()
-            before.add("demo", rule, old.copy(minecraft = listOf("1.20")).publication())
-            before.add("demo", rule.copy(type = "legacy"), new.copy(minecraft = listOf("1.21")).publication())
-            before.add("demo", rule.copy(value = "2"), new.copy(minecraft = listOf("1.22")).publication())
-            before.save(file)
-            file.writeText(file.readText().replace("\"legacy\"", "\"Integer\""))
-            val restored = RuleDatabase().also { it.restore(file) }
-            assertTrue(restored.save(file))
-            val rows = dev.crec.generator.moshi.adapter(Any::class.java).fromJson(file.readText()) as List<*>
-            assertEquals(2, rows.size)
-            val merged = rows.map { it as Map<*, *> }.single { it["value"] == "1" }
-            assertEquals("int", merged["type"])
-            assertEquals(2, (merged["releases"] as List<*>).size)
-            assertFalse(RuleDatabase().also { it.restore(file) }.save(file))
-        } finally {
-            file.delete()
         }
     }
 
@@ -120,8 +85,7 @@ class ReleaseTest {
         assertTrue(db.has("demo", replacement))
         assertTrue(db.has("demo", prior.copy(minecraft = listOf("1.20"))))
         assertFalse(db.has("demo", prior))
-        val file = createTempFile().toFile()
-        try {
+        withTempFile { file ->
             db.save(file)
             val restored = RuleDatabase()
             restored.restore(file)
@@ -132,8 +96,6 @@ class ReleaseTest {
             )
             restored.save(file)
             assertFalse("\"example\"" in file.readText())
-        } finally {
-            file.delete()
         }
     }
 
@@ -148,8 +110,7 @@ class ReleaseTest {
 
     @Test
     fun changingTranslationKeepsOneRuleAndOnlyUpdatesTheAffectedGames() {
-        val file = createTempFile().toFile()
-        try {
+        withTempFile { file ->
             val original = old.copy(publicationUrl = "https://example.org/old")
             val replacement = new.copy(publicationUrl = "https://example.org/new", minecraft = listOf("1.21"))
             fun translated(text: String) =
@@ -160,16 +121,12 @@ class ReleaseTest {
             val restored = RuleDatabase().also { it.restore(file) }
             restored.replace("demo", mapOf(replacement to listOf(translated("Après"))))
             restored.save(file)
-            val saved =
-                (dev.crec.generator.moshi.adapter(Any::class.java).fromJson(file.readText()) as List<*>)
-                    .single()
-            val parsed = dev.crec.generator.moshi.adapter(Rule::class.java).fromJsonValue(saved)!!
+            val saved = (moshi.adapter(Any::class.java).fromJson(file.readText()) as List<*>).single()
+            val parsed = moshi.adapter(Rule::class.java).fromJsonValue(saved)!!
             assertEquals(
                 mapOf("Avant" to listOf("1.20"), "Après" to listOf("1.21")),
                 parsed.translations.associate { requireNotNull(it.description) to it.minecraft },
             )
-        } finally {
-            file.delete()
         }
     }
 
