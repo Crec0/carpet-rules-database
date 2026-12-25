@@ -2,60 +2,80 @@ package dev.crec.generator
 
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import dev.crec.generator.cache.CacheManager
-import dev.crec.generator.providers.curseforge.CurseforgeProvider
-import dev.crec.generator.repo.Repository
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.runBlocking
-import okhttp3.Interceptor
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.Response
-import java.io.IOException
-import java.util.concurrent.Executors
+import dev.crec.generator.config.Catalog
+import dev.crec.generator.processor.parseJar
+import dev.crec.generator.providers.CompatibilityIndex
+import java.io.File
 
-
-internal class LoggingInterceptor : Interceptor {
-    @Throws(IOException::class)
-    override fun intercept(chain: Interceptor.Chain): Response {
-        val request: Request = chain.request()
-        val t1 = System.nanoTime()
-        println(
-            String.format(
-                "Sending request %s on %s%n%s",
-                request.url, chain.connection(), request.headers
-            )
-        )
-        val response: Response = chain.proceed(request)
-        val t2 = System.nanoTime()
-        println(
-            String.format(
-                "Received response for %s in %.1fms%n%s",
-                response.request.url, (t2 - t1) / 1e6, response.headers
-            )
-        )
-        return response
-    }
-}
-
-val dispatcher = Executors.newVirtualThreadPerTaskExecutor().asCoroutineDispatcher()
-
-val client = OkHttpClient.Builder().build()
-
-val moshi: Moshi = Moshi.Builder()
-    .addLast(KotlinJsonAdapterFactory())
-    .build()
-
-val cacheManager = CacheManager(moshi)
+val moshi: Moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
 
 fun main(args: Array<String>) {
-    cacheManager.load()
-    val cf = CurseforgeProvider(client, moshi)
-    val repo = Repository.load()
-    runBlocking {
-        cf.processLocal("349239")
-//        cf.processLocal("carpet-tis-addition-v1.66.1-mc1.21.5.jar")
-//        cf.processLocal("carpet-tis-addition-mc1.15.2-v1.29.0.jar")
+    val keys =
+        setOf(
+            "--project",
+            "--limit",
+            "--output",
+            "--config",
+            "--resume",
+            "--scans",
+            "--report",
+            "--scan-limit",
+        )
+    val options =
+        args
+            .filter { it.startsWith("-") && it != "--validate" }
+            .associate {
+                require('=' in it && it.substringBefore('=') in keys && it.substringAfter('=').isNotBlank()) {
+                    "Invalid option $it"
+                }
+                it.substringBefore('=') to it.substringAfter('=')
+            }
+    val config = options["--config"] ?: "../data/repos.toml"
+    val catalog = Catalog.load(config)
+    if ("--validate" in args) {
+        println("$config contains ${catalog.size} valid projects")
+        return
     }
-    cacheManager.save()
+    val projects = catalog.filter {
+        options["--project"] == null || options["--project"] in listOf(it.projectId, it.repo)
+    }
+    val local = args.filterNot { it.startsWith("-") }.map(::File)
+    require(projects.isNotEmpty() && (local.isEmpty() || projects.size == 1)) {
+        "Select one configured project with --project=ID for local jars"
+    }
+    val limit = options["--limit"]?.toInt()?.also { require(it > 0) } ?: 5
+    val scanLimit = options["--scan-limit"]?.toInt()?.also { require(it >= 0) } ?: limit
+    val output =
+        File(options["--output"] ?: if (local.isEmpty()) "../data/parsed_data.json" else "build/local.json")
+    val database = RuleDatabase()
+    if (local.isNotEmpty()) {
+        val project = projects.single()
+        for (file in local) {
+            val parsed = parseJar(project, file)
+            check(parsed.rules.isNotEmpty()) { "No rules in $file" }
+            val publication = Publication(emptyList(), null, parsed.version.orEmpty())
+            for (rule in parsed.rules) database.add(project.repo, rule, publication)
+        }
+    } else {
+        val resume = options["--resume"]?.let(::File) ?: output.takeIf { it.exists() }
+        if (resume != null) database.restore(resume)
+        val index =
+            CompatibilityIndex(options["--scans"]?.let(::File) ?: File(output.parentFile, "scans.json"))
+        val report =
+            VersionReport(options["--report"]?.let(::File) ?: File(output.parentFile, "versions.json"))
+        val scanner = ReleaseScanner(database, index, report, limit, scanLimit)
+        var failures = 0
+        for (project in projects) {
+            try {
+                scanner.scan(project)
+            } catch (e: Exception) {
+                failures++
+                System.err.println("::warning::${project.repo} - ${e.message}")
+            }
+        }
+        check(failures < projects.size) { "All repository lookups failed" }
+        index.save()
+        report.save()
+    }
+    println(if (database.save(output)) "Updated $output" else "No changes to $output")
 }
