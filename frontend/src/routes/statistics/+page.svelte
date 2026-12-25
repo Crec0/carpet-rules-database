@@ -1,0 +1,633 @@
+<script lang="ts">
+    import { onMount } from "svelte";
+    import ArrowLeft from "lucide-svelte/icons/arrow-left";
+    import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
+    import ChevronDown from "lucide-svelte/icons/chevron-down";
+    import { displayValue } from "#lib/catalog.js";
+    import SiteTitle from "../(components)/SiteTitle.svelte";
+    import SiteFooter from "../(components)/SiteFooter.svelte";
+    import SiteTools from "../(components)/SiteTools.svelte";
+    import { browserLanguage, createUI, saveLanguage } from "#lib/i18n/index.js";
+    import { rulePath } from "#lib/share.js";
+    import { startAnalytics } from "#lib/analytics.js";
+    import type { PageData } from "./$types";
+
+    let { data }: { data: PageData } = $props();
+    let language = $state("en_US");
+    const ui = $derived(createUI(language));
+    const m = $derived(ui.m);
+    $effect(() => {
+        document.documentElement.lang = ui.tag;
+    });
+    onMount(() => {
+        language = browserLanguage(data.languages.map((item) => item.code));
+        startAnalytics();
+    });
+
+    let project = $state("");
+    let version = $state("");
+    let type = $state("");
+    const optionColumns = ["required", "suggested"] as const;
+    type OptionColumn = (typeof optionColumns)[number];
+    let expanded = $state<string>();
+    let optionKind = $state<"" | OptionColumn | "missing">("");
+    const rows = $derived.by(() => {
+        const key = optionKind;
+        if (!key) return data.types;
+        const count = (row: PageData["types"][number]) => (key === "missing" ? row.missing : row[key].length);
+        return data.types.filter((row) => count(row) > 0).sort((a, b) => count(b) - count(a));
+    });
+    const totals = $derived(
+        rows.reduce(
+            (sum, row) => ({
+                required: sum.required + row.required.length,
+                suggested: sum.suggested + row.suggested.length,
+                missing: sum.missing + row.missing
+            }),
+            { required: 0, suggested: 0, missing: 0 }
+        )
+    );
+    let showFolded = $state(false);
+    const games = $derived(data.projects.find((row) => row.name === project)?.games ?? data.games);
+    const byVersion = $derived(
+        data.versions
+            .map((game) => ({
+                label: game,
+                count: games[game] ?? 0,
+                href: browse({ minecraft: game, project })
+            }))
+            .filter((row) => row.count)
+    );
+    const byProject = $derived(
+        data.projects
+            .map((row) => ({
+                label: row.name,
+                count: version ? (row.games[version] ?? 0) : row.count,
+                href: browse({ project: row.name, minecraft: version })
+            }))
+            .filter((row) => row.count)
+            .sort((a, b) => b.count - a.count)
+    );
+    const missing = $derived(data.missing.filter((item) => !type || item.type === type));
+
+    function browse(filters: Record<string, string>) {
+        const params = new URLSearchParams();
+        for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+        return "/?" + params;
+    }
+</script>
+
+<svelte:head>
+    <title>{m.statistics} | {m.title}</title>
+    <meta name="description" content={m.statsHelp} />
+</svelte:head>
+
+{#snippet bars(rows: { label: string; count: number; href: string }[])}
+    {const max = $derived(Math.max(1, ...rows.map((row) => row.count)))}
+    <div class="scroll bars">
+        {#each rows as row (row.label)}
+            <a href={row.href} data-sveltekit-reload>
+                <span>{row.label}</span><strong>{ui.number(row.count)}</strong>
+                <i aria-hidden="true" style:width={(100 * row.count) / max + "%"}></i>
+            </a>
+        {/each}
+    </div>
+{/snippet}
+
+<header class="topbar">
+    <div class="frame top-inner">
+        <SiteTitle label={m.home} />
+        <SiteTools
+            {ui}
+            {language}
+            languages={data.languages}
+            select={(code) => {
+                language = code;
+                saveLanguage(code);
+            }}
+        />
+    </div>
+</header>
+
+<main class="frame">
+    <a class="back" href="/" data-sveltekit-reload><ArrowLeft size={16} />{m.browseRules}</a>
+    <h1>{m.statistics}</h1>
+    <p>{m.statsHelp}</p>
+    <dl class="summary">
+        {#each [[m.rules, data.total], [m.projectsTotal, data.projects.length], [m.definitions, data.definitions], [m.duplicates, data.duplicates.length]] as item}
+            <div>
+                <dt>{item[0]}</dt>
+                <dd>{ui.number(Number(item[1]))}</dd>
+            </div>
+        {/each}
+    </dl>
+    <div class="panels">
+        <section>
+            <h2>{m.byProject}</h2>
+            <select aria-label={m.byProject} bind:value={version}>
+                <option value="">{m.allVersions}</option>
+                {#each data.versions as game}<option value={game}>Minecraft {game}</option>{/each}
+            </select>
+            {@render bars(byProject)}
+        </section>
+        <section>
+            <h2>{m.byVersion}</h2>
+            <select aria-label={m.byVersion} bind:value={project}>
+                <option value="">{m.allProjects}</option>
+                {#each data.projects as row}<option value={row.name}>{row.name}</option>{/each}
+            </select>
+            {@render bars(byVersion)}
+        </section>
+        <section class="wide">
+            <h2>{m.byType}</h2>
+            <p>{m.statsOptionsHelp}</p>
+            <select aria-label={m.byType} bind:value={optionKind} onchange={() => (expanded = undefined)}>
+                <option value="">{m.allTypes}</option>
+                <option value="required">{m.required}</option>
+                <option value="suggested">{m.suggested}</option>
+                <option value="missing">{m.missingOptions}</option>
+            </select>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{m.type}</th>
+                            {#each [[m.required, m.requiredShort], [m.suggested, m.suggestedShort], [m.missingOptions, m.missingShort]] as labels}
+                                <th scope="col" aria-label={labels[0]} title={labels[0]}>
+                                    <span class="full-label">{labels[0]}</span><span class="short-label">
+                                        {labels[1]}
+                                    </span>
+                                </th>
+                            {/each}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {#each rows as row (row.type)}
+                            {const open = $derived(expanded === row.type)}
+                            <tr>
+                                <th scope="row">
+                                    <div class="type-name">
+                                        {#if row.required.length || row.suggested.length}
+                                            <button
+                                                class="expand-type"
+                                                aria-expanded={open}
+                                                aria-label={m.byType + " · " + row.type}
+                                                onclick={() => (expanded = open ? undefined : row.type)}
+                                            >
+                                                <ChevronDown size={16} />
+                                            </button>
+                                        {/if}
+                                        <a data-sveltekit-reload href={browse({ type: row.type })}>
+                                            <code>{row.type}</code>
+                                        </a>
+                                    </div>
+                                </th>
+                                {#each optionColumns as kind}
+                                    <td>{ui.number(row[kind].length)}</td>
+                                {/each}
+                                <td>
+                                    {#if row.missing}
+                                        <a href="#missing" onclick={() => (type = row.type)}>
+                                            {ui.number(row.missing)}
+                                        </a>
+                                    {:else}
+                                        {ui.number(0)}
+                                    {/if}
+                                </td>
+                            </tr>
+                            {#if open}
+                                <tr class="option-values">
+                                    <td colspan="4">
+                                        {#each optionColumns as kind}
+                                            {#if row[kind].length}
+                                                <strong>{m[kind]}</strong>
+                                                <ul aria-label={m[kind]}>
+                                                    {#each row[kind] as value}
+                                                        <li><code>{displayValue(value, m.unknown)}</code></li>
+                                                    {/each}
+                                                </ul>
+                                            {/if}
+                                        {/each}
+                                    </td>
+                                </tr>
+                            {/if}
+                        {/each}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row">{m.total}</th><td>{ui.number(totals.required)}</td>
+                            <td>{ui.number(totals.suggested)}</td><td>{ui.number(totals.missing)}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+        <section>
+            <h2>
+                {m.duplicates}
+                <span class="count">
+                    {ui.number(showFolded ? data.folded.length : data.duplicates.length)}
+                </span>
+            </h2>
+            <select aria-label={m.duplicates} bind:value={showFolded}>
+                <option value={false}>{m.acrossProjects}</option>
+                <option value={true}>{m.foldedRules}</option>
+            </select>
+            <div class="scroll links">
+                {#if showFolded}
+                    {#each data.folded as row}
+                        <a
+                            data-sveltekit-reload
+                            href={browse({ name: row.name, strict: "1", project: row.project })}
+                        >
+                            <span>{row.name}<small>{row.project}</small></span>
+                            <strong>{ui.number(row.count)}</strong>
+                        </a>
+                    {/each}
+                {:else}
+                    {#each data.duplicates as row}
+                        <a data-sveltekit-reload href={browse({ name: row.name, strict: "1" })}>
+                            <span>{row.name}<small>{row.owners.join(" · ")}</small></span>
+                            <strong>{ui.number(row.owners.length)}</strong>
+                        </a>
+                    {/each}
+                {/if}
+            </div>
+        </section>
+        <section id="missing">
+            <h2>{m.missingOptions} <span class="count">{ui.number(missing.length)}</span></h2>
+            <select aria-label={m.missingOptions} bind:value={type}>
+                <option value="">{m.allTypes}</option>
+                {#each data.types.filter((row) => row.missing) as row}<option value={row.type}>
+                        {row.type}
+                    </option>{/each}
+            </select>
+            <div class="scroll links">
+                {#each missing as rule}
+                    <a data-sveltekit-reload href={rulePath(rule.id)}>
+                        <span>
+                            {rule.name}<small>
+                                {rule.project} · {rule.type}{rule.games ? " · " + rule.games : ""}
+                            </small>
+                        </span>
+                        <ArrowUpRight size={16} />
+                    </a>
+                {/each}
+            </div>
+        </section>
+    </div>
+</main>
+<SiteFooter {ui} />
+
+<style>
+    .top-inner,
+    .back,
+    .scroll a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    main {
+        max-width: 1120px;
+        margin-block: 24px 40px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .back {
+        width: fit-content;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--muted);
+    }
+
+    .back:hover {
+        color: var(--ink);
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 18px;
+        letter-spacing: -0.025em;
+        font-weight: 700;
+    }
+
+    .count {
+        vertical-align: middle;
+        margin-left: 4px;
+    }
+
+    p,
+    dt,
+    small {
+        color: var(--muted);
+    }
+
+    p {
+        margin-top: 6px;
+        font-size: 14px;
+    }
+
+    .summary,
+    .panels {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-block: 22px 16px;
+    }
+
+    section,
+    .summary div {
+        padding: 18px 20px;
+        border-radius: var(--radius-panel);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        background: var(--surface);
+        scroll-margin-top: calc(var(--bar) + 16px);
+    }
+
+    .wide {
+        grid-column: 1 / -1;
+    }
+
+    dt {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    dd {
+        font-size: 28px;
+        font-weight: 730;
+        letter-spacing: -0.045em;
+    }
+
+    select,
+    .scroll {
+        margin-top: 12px;
+    }
+
+    .scroll {
+        max-height: 360px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+    }
+
+    .scroll a {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .scroll a:hover,
+    .scroll a:focus-visible {
+        background: var(--wash);
+    }
+
+    .scroll a:focus-visible {
+        outline-offset: -3px;
+    }
+
+    small {
+        display: block;
+        font-size: 13px;
+        font-weight: 450;
+        margin-top: 2px;
+    }
+
+    .bars a {
+        position: relative;
+        padding-block: 12px;
+    }
+
+    i {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        min-width: 3px;
+        background: var(--check);
+        border-radius: 2px;
+    }
+
+    /* Expanded value lists span all four columns and must not resize them. */
+    .wide .scroll {
+        scrollbar-gutter: stable;
+        isolation: isolate;
+    }
+
+    table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    th,
+    td {
+        text-align: right;
+        padding: 10px;
+    }
+
+    th:first-child {
+        text-align: left;
+        width: 40%;
+    }
+
+    .short-label {
+        display: none;
+    }
+
+    thead th,
+    tfoot th,
+    tfoot td {
+        z-index: 2;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        background: var(--field);
+    }
+
+    tfoot th,
+    tfoot td {
+        position: sticky;
+        bottom: 0;
+        background: var(--field);
+        font-weight: 700;
+    }
+
+    .wide select {
+        max-width: 320px;
+    }
+
+    .type-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .type-name a {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Extend the keyboard-accessible toggle over its row, below the two links. */
+    tbody tr {
+        position: relative;
+    }
+
+    tbody a {
+        position: relative;
+        z-index: 1;
+    }
+
+    .expand-type::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        cursor: pointer;
+    }
+
+    tbody tr:has(.expand-type:hover, .expand-type:focus-visible) {
+        background: var(--wash);
+    }
+
+    .expand-type {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 30px;
+        height: 32px;
+        margin: -6px 0 -6px -5px;
+        border-radius: var(--radius-small);
+        color: var(--muted);
+    }
+
+    .expand-type:hover,
+    .expand-type[aria-expanded="true"] {
+        background: var(--tint);
+        color: var(--ink);
+    }
+
+    .expand-type:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .expand-type[aria-expanded="true"] :global(svg) {
+        transform: rotate(180deg);
+    }
+
+    .option-values ul + strong {
+        display: block;
+        margin-top: 14px;
+    }
+
+    .option-values td {
+        text-align: left;
+        background: var(--wash);
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .option-values ul {
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .option-values li {
+        min-width: 0;
+        padding: 3px 7px;
+        border-radius: var(--radius-small);
+        background: var(--field);
+        border: 1px solid var(--line);
+    }
+
+    .option-values code {
+        white-space: pre-wrap;
+        font-size: 13px;
+    }
+
+    th code {
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .scroll table a {
+        display: inline;
+        padding: 4px 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    tr + tr,
+    .links a + a {
+        border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 760px) {
+        .summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .panels {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .summary div,
+        section {
+            padding: 14px;
+        }
+
+        .scroll {
+            max-height: 320px;
+        }
+
+        table {
+            font-size: 12px;
+        }
+
+        .type-name {
+            gap: 4px;
+        }
+
+        th,
+        td {
+            padding: 9px 4px;
+        }
+
+        th:first-child {
+            width: 35%;
+        }
+
+        th code {
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .full-label {
+            display: none;
+        }
+
+        .short-label {
+            display: inline;
+        }
+    }
+</style>
