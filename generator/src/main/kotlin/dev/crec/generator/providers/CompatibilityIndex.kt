@@ -32,13 +32,8 @@ class CompatibilityIndex(private val file: File) {
         }
 
         val ordered = assets.sortedByDescending { Instant.parse(it.published) }
-        val last = ordered.firstOrNull { key(it) in entries }?.let { Instant.parse(it.published) }
-        val unseen = ordered.filter {
-            key(it) !in entries && (last == null || !Instant.parse(it.published).isBefore(last))
-        }
-        // Process new uploads oldest first if a batch cannot fit, preserving the cursor.
-        val batch = if (last == null) unseen.take(limit) else unseen.takeLast(limit).asReversed()
-        for (asset in batch) {
+        // An old release may gain a new asset. Backfill unseen jars within the same per-run budget.
+        for (asset in ordered.asSequence().filter { key(it) !in entries }.take(limit)) {
             val scan = Scan(key(asset), fabricRequirements(jars.get(asset)))
             entries[scan.key] = scan
         }

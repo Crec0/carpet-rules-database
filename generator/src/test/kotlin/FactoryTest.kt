@@ -2,7 +2,9 @@ import dev.crec.generator.config.CarpetExtension
 import dev.crec.generator.config.PublicationSource
 import dev.crec.generator.processor.parseJar
 import dev.crec.generator.processor.parseRelease
+import dev.crec.generator.providers.CompatibilityIndex
 import dev.crec.generator.providers.ReleaseAsset
+import dev.crec.generator.providers.TemporaryJars
 import java.io.ByteArrayOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -18,6 +20,32 @@ class FactoryTest {
             }
         }
         return output.toByteArray()
+    }
+
+    @Test
+    fun discoveryBackfillsOlderJarsWithoutRepeatingDownloads() {
+        withTempDirectory { dir ->
+            val file = dir.resolve("scans.json")
+            val games = setOf("1.20", "1.21")
+            val assets = games.mapIndexed { i, game ->
+                ReleaseAsset("mod.jar", game, game, published = "2026-01-0${i+1}T00:00:00Z", id = game)
+            }
+            val fetched = mutableListOf<String>()
+            fun scan() = TemporaryJars { asset, jar ->
+                fetched += asset.id
+                val json = """{"depends":{"minecraft":"${asset.version}"}}"""
+                jar.writeBytes(archive("fabric.mod.json" to json.toByteArray()))
+            }
+                .use {
+                    val index = CompatibilityIndex(file)
+                    val result = index.resolve(assets, 1, games, it)
+                    index.save()
+                    result.flatMap { release -> release.minecraft }
+                }
+            assertEquals(listOf("1.21"), scan())
+            assertEquals(listOf("1.21", "1.20"), scan())
+            assertEquals(scan(), fetched)
+        }
     }
 
     @Test
