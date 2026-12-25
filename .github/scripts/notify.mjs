@@ -45,7 +45,10 @@ export function summary(env) {
                 color: env.DEPLOY_RESULT === "success" ? 0x52976d : 0xcc5544,
                 fields: [
                     { name: "Total rules", value: String(env.RULE_TOTAL || storedTotal()) },
-                    { name: "Changes since last deployment", value: env.RULE_CHANGES || "Unavailable" },
+                    {
+                        name: "Catalog changes since the previous commit",
+                        value: env.RULE_CHANGES || "Unavailable"
+                    },
                     { name: "GitHub Pages", value: deploymentStatus(env) }
                 ],
                 timestamp: new Date().toISOString()
@@ -60,6 +63,10 @@ export async function notify(env, send = fetch) {
     const lines = embed.fields.map((field) => "**" + field.name + "**  " + field.value);
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, lines.join("  \n") + "\n");
     if (!env.CARPET_RULES_WEBHOOK_URL) return;
+    // Discord limits each field to 1024 characters. Keep the full summary in Actions.
+    for (const field of embed.fields) {
+        if (field.value.length > 1024) field.value = field.value.slice(0, 1023) + "…";
+    }
     try {
         const response = await send(env.CARPET_RULES_WEBHOOK_URL, {
             method: "POST",

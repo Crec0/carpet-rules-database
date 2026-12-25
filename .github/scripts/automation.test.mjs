@@ -35,13 +35,42 @@ function rules(list, config = "") {
 test("the summary counts one rule per project and name, including release-only changes", () => {
     const older = { ...rule, value: "false" };
     const before = rules([rule, older, { ...rule, name: "removed" }]);
-    expect(before.size).toBe(2);
-    expect(changes(before, before)).toEqual({ added: 0, updated: 0, removed: 0 });
+    expect(before.definitions.size).toBe(2);
+    expect(changes(before, before)).toBe("No catalog changes.");
     const release = { minecraft: ["1.21"], url: null, version: "2" };
     const after = rules([{ ...rule, releases: [release] }, older, { ...rule, name: "added" }]);
-    expect(changes(before, after)).toEqual({ added: 1, updated: 1, removed: 1 });
+    expect(changes(before, after).split("\n")).toEqual([
+        "1 added, 1 updated, 1 removed",
+        "New Minecraft versions • 1.21",
+        "New mod releases • Sample 2",
+        "Added • Sample / added",
+        "Removed • Sample / removed",
+        "Updated • Sample / one"
+    ]);
     const manual = rules([rule, older], '[[options]]\ntype="String"\ncategory="command"\nrequired=["ops"]');
-    expect(changes(rules([rule, older]), manual).updated).toBe(1);
+    expect(changes(rules([rule, older]), manual)).toBe(
+        "0 added, 1 updated, 0 removed\nUpdated • Sample / one"
+    );
+});
+
+test("a project gaining an existing Minecraft version does not announce a new game or repeat its release", () => {
+    const source = {
+        ...rule,
+        repo: "other",
+        releases: [],
+        source: { url: "source", revision: "v1", minecraft: ["1.21"] }
+    };
+    const second = { ...rule, name: "two" };
+    const before = rules([rule, second, source]);
+    const releases = [{ minecraft: ["1.21"], url: "release", version: "2" }];
+    const after = rules([{ ...rule, releases }, { ...second, releases }, source]);
+    expect(changes(before, after).split("\n")).toEqual([
+        "0 added, 2 updated, 0 removed",
+        "Removed Minecraft versions • 1.20",
+        "New mod releases • Sample 2",
+        "Updated • Sample / one, Sample / two",
+        "Support added • Sample 1.21"
+    ]);
 });
 
 const env = {

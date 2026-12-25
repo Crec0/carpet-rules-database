@@ -55,8 +55,6 @@ jobs:
               id: site
               if: steps.compare.outputs.changed == 'true'
               uses: ./.github/actions/build-site
-              with:
-                  base: ${{ steps.compare.outputs.base }}
 
     deploy:
         name: Deploy to GitHub Pages

@@ -33,7 +33,9 @@ The [Pages workflow](../.github/workflows/pages.yml) runs for site inputs pushed
 
 The [build action](../.github/actions/build-site/action.yml) caches Bun packages, CJK fonts and preview images. Each image is keyed by its rendered content. Changes to the renderer, logo or locked dependencies start a new image cache.
 
-Set the repository secret `CARPET_RULES_WEBHOOK_URL` to enable Discord notifications. The optional `CARPET_RULES_AVATAR_URL` sets the webhook avatar. The Actions summary works without a webhook. Notifications report the total number of folded rules, additions, changes, removals and the Pages result. An update or build failure before deployment is reported separately. If the previous catalog is unavailable, the summary indicates that a rule comparison was unavailable.
+Set the repository secret `CARPET_RULES_WEBHOOK_URL` to enable Discord notifications. The optional `CARPET_RULES_AVATAR_URL` sets the webhook avatar. The Actions summary works without a webhook. Notifications report the total number of folded rules and the Pages result. An update or build failure before deployment is reported separately.
+
+The summary compares the catalog with the previous commit (the first parent for merges). It lists added, updated and removed rules, new mod releases, Minecraft versions that appeared or disappeared, and changes in project support for existing versions. Each rule counts once per project, including when only its releases changed. Each list shows up to three examples and the remaining count. If the previous catalog is unavailable or incompatible, the summary says so.
 
 Run `bun test ./.github/scripts/automation.test.mjs` from the repository root after installing frontend dependencies. The tests use a simulated webhook.
 

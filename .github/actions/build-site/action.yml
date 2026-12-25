@@ -1,18 +1,12 @@
 name: Build Carpet Rules
 description: Validate the frontend and upload the static GitHub Pages artifact.
 
-inputs:
-    base:
-        description: Previous successful Pages commit, if available.
-        required: false
-        default: ""
-
 outputs:
     total:
         description: Number of visible rule cards.
         value: ${{ steps.rules.outputs.total }}
     changes:
-        description: Rule changes since the previous deployment.
+        description: Catalog changes relative to the first parent of this commit.
         value: ${{ steps.rules.outputs.changes }}
 
 runs:
@@ -39,8 +33,6 @@ runs:
         - name: Count visible rules and changes
           id: rules
           shell: bash
-          env:
-              BASE_SHA: ${{ inputs.base }}
           run: bun .github/scripts/rule-changes.mjs
 
         - name: Check frontend and automation

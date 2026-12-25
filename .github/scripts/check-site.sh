@@ -33,5 +33,4 @@ if [[ -n "$base" ]] && git diff --quiet "$base" HEAD -- "${inputs[@]}"; then
     echo "changed=false" >>"$GITHUB_OUTPUT"
 else
     echo "changed=true" >>"$GITHUB_OUTPUT"
-    echo "base=$base" >>"$GITHUB_OUTPUT"
 fi
