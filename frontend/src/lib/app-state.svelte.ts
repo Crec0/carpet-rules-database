@@ -5,6 +5,8 @@ import { track, trackRule } from "./analytics";
 import { foldRules, localizeRules, pageSize, unpackRules, type BrowsePage } from "./catalog";
 import type { Rules } from "./types";
 
+export const filterKinds = ["minecraft", "project", "category", "type"] as const;
+
 export class AppState {
     constructor(readonly initial: BrowsePage) {
         this.currentPage = initial.number;
@@ -40,17 +42,8 @@ export class AppState {
         const rules = this.localized ?? (this.initial.sharedId ? this.initial.rules : null);
         return rules && filterRules(rules, this.filters, this.projectName);
     });
-    get versions() {
-        return this.results?.versions ?? this.initial.versions;
-    }
-    get projects() {
-        return this.results?.projects ?? this.initial.projects;
-    }
-    get categories() {
-        return this.results?.categories ?? this.initial.categories;
-    }
-    get types() {
-        return this.results?.types ?? this.initial.types;
+    get facets() {
+        return this.results ?? this.initial;
     }
     private readonly cards = $derived.by(() => {
         const matches = this.results?.rules ?? this.localized;
@@ -76,10 +69,6 @@ export class AppState {
         return this.cards!.slice(this.start, this.start + this.perPage);
     });
 
-    get indexUrl() {
-        return "/rules.json?v=" + this.initial.revision;
-    }
-
     loadLanguage() {
         this.language = browserLanguage(this.initial.languages.map((lang) => lang.code));
     }
@@ -93,7 +82,7 @@ export class AppState {
         if (this.status === "loading" || this.status === "ready") return;
         this.status = "loading";
         try {
-            const response = await fetch(this.indexUrl, { signal });
+            const response = await fetch("/rules.json?v=" + this.initial.revision, { signal });
             if (!response.ok) throw new Error("Cannot load rules");
             const rules = unpackRules(await response.json());
             if (rules.length !== this.initial.indexSize) throw new Error("Mismatched rule index");
@@ -103,13 +92,14 @@ export class AppState {
                 trackRule("shared", this.visible[0]);
         } catch {
             if (!signal.aborted) {
+                this.perPage = pageSize;
                 this.status = "failed";
                 track("catalog/load-error");
             }
         }
     }
 
-    toggle(kind: "category" | "project" | "minecraft" | "type", value: string) {
+    toggle(kind: (typeof filterKinds)[number], value: string) {
         const key = `${kind}Filter` as const;
         const selected = this.filters[key];
         this.filters[key] = selected.includes(value)

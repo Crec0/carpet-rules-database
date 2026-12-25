@@ -2,7 +2,7 @@
     import { onMount, tick, untrack } from "svelte";
     import { goto } from "$app/navigation";
     import { page } from "$app/state";
-    import { AppState } from "#lib/app-state.svelte.js";
+    import { AppState, filterKinds } from "#lib/app-state.svelte.js";
     import { readFilters } from "#lib/filters.js";
     import { startAnalytics, track, trackRule } from "#lib/analytics.js";
     import { searchTerms } from "#lib/rule-search.js";
@@ -103,8 +103,9 @@
     $effect(() => {
         if (!mounted) return;
         const key = app.query + "|" + app.perPage;
-        if (previous !== undefined && previous !== key) app.currentPage = 1;
-        previous = key;
+        if (app.status === "failed") app.currentPage = data.number;
+        else if (previous !== undefined && previous !== key) app.currentPage = 1;
+        previous = app.status === "failed" && app.query ? "" : key;
         const target = shared
             ? rulePath(app.filters.ruleId, new URLSearchParams(app.query))
             : defaultBrowse
@@ -308,29 +309,15 @@
                         <X size={14} />
                     </button>
                 {/if}
-                {#each app.filters.minecraftFilter as version}
-                    <button class="tag remove" onclick={() => app.toggle("minecraft", version)}>
-                        Minecraft {version}
-                        <X size={14} />
-                    </button>
-                {/each}
-                {#each app.filters.projectFilter as value}
-                    <button class="tag remove" onclick={() => app.toggle("project", value)}>
-                        {value}
-                        <X size={14} />
-                    </button>
-                {/each}
-                {#each app.filters.categoryFilter as value}
-                    <button class="tag remove" onclick={() => app.toggle("category", value)}>
-                        {value}
-                        <X size={14} />
-                    </button>
-                {/each}
-                {#each app.filters.typeFilter as value}
-                    <button class="tag remove" onclick={() => app.toggle("type", value)}>
-                        {m.type} · {value}
-                        <X size={14} />
-                    </button>
+                {#each filterKinds as filter}
+                    {#each app.filters[`${filter}Filter`] as value}
+                        <button class="tag remove" onclick={() => app.toggle(filter, value)}>
+                            {#if filter === "minecraft"}Minecraft
+                            {:else if filter === "type"}{m.type} ·
+                            {/if}{value}
+                            <X size={14} />
+                        </button>
+                    {/each}
                 {/each}
                 {#if app.filters.descriptionFilter}
                     <button class="tag remove" onclick={() => (app.filters.descriptionFilter = "")}>

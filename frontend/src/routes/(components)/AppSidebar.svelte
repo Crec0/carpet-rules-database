@@ -103,8 +103,8 @@
                 {/if}
             </div>
             <div class="version-choices" role="group" aria-labelledby={id + "-versions"}>
-                {@render unavailable("minecraft", filters.minecraftFilter, app.versions)}
-                {#each app.versions as version (version)}
+                {@render unavailable("minecraft", filters.minecraftFilter, app.facets.versions)}
+                {#each app.facets.versions as version (version)}
                     <button
                         aria-pressed={filters.minecraftFilter.includes(version)}
                         onclick={() => app.toggle("minecraft", version)}
@@ -118,7 +118,7 @@
         </div>
         {@render list(
             "project",
-            app.projects,
+            app.facets.projects,
             m.project,
             m.projects,
             m.searchProjects,
@@ -128,7 +128,7 @@
         )}
         {@render list(
             "category",
-            app.categories,
+            app.facets.categories,
             m.category,
             m.categories,
             m.searchCategories,
@@ -138,7 +138,7 @@
         )}
         {@render list(
             "type",
-            app.types,
+            app.facets.types,
             m.type,
             m.type,
             m.searchTypes,
