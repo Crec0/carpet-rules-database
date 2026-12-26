@@ -4,10 +4,13 @@ Run these commands from `frontend/` with Bun and Node.js installed.
 
 ```sh
 bun install --frozen-lockfile
+bun run lint
 bun run check
 bun test tests/filters.test.mjs
 bun run dev
 ```
+
+`bun run lint:js` runs ESLint on the TypeScript, Svelte components, tests and GitHub Actions scripts. `bun run lint:css` runs Stylelint on CSS files and component styles. The Pages build runs both with `bun run lint`.
 
 The SvelteKit app reads [the parsed rules](../data/parsed_data.json), [project settings](../data/repos.toml) and [manual options](../data/rule-options.toml) at build time. Run `bun run build` to generate the static site in `build/`, including paginated listings, individual rule pages and link preview images.
 

@@ -4,11 +4,13 @@ The generator reads published Fabric jars and can read Java source for unpublish
 
 ```powershell
 .\gradlew.bat run --args="--validate"
-.\gradlew.bat test
+.\gradlew.bat check
 .\gradlew.bat run
 .\gradlew.bat run --args="--project=jE0SjGuf --limit=2"
 .\gradlew.bat run --args="--project=jE0SjGuf old.jar new.jar"
 ```
+
+`check` runs ktlint and the generator tests. Use `.\gradlew.bat ktlintFormat` to apply automatic formatting and `.\gradlew.bat ktlintCheck` to check Kotlin files without running the tests.
 
 The default online run updates `../data/parsed_data.json`. To preview a scan separately, specify `--output=build/preview/parsed_data.json`. Local jars require one selected project, stay on disk, and write to `build/local.json` by default. Local results have no known publication URL or published Minecraft targets.
 

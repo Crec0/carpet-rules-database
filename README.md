@@ -42,13 +42,14 @@ Once you are good to go, follow the steps below to submit a pull request.
 - Run `bun i` to install required dependencies
 - Run `bun run dev` to start vite server
 - Add your modifications to the repo
+- Run `bun run lint`, `bun run check` and `bun test tests/filters.test.mjs`
 - Push
 - Open a PR :)
 
 #### Working on generator
 
 - Open `generator` with JDK 26.
-- Run `bash gradlew test` and `bash gradlew run --args="--validate"` or use `gradlew.bat` on Windows.
+- Run `bash gradlew check` for ktlint and the tests. Validate the catalog with `bash gradlew run --args="--validate"`. Use `gradlew.bat` on Windows.
 - See the [generator guide](generator/README.md) for local and incremental scans.
 
 Once you are finished, push the changes and make a PR
