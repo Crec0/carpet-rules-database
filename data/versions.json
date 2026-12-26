@@ -5516,6 +5516,78 @@
       "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
       "parsed": true,
       "status": "parsed"
+    },
+    "1.14.4": {
+      "selected": "v1.0",
+      "id": "16424707",
+      "revision": "16424707",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.14.3": {
+      "selected": "v1.0",
+      "id": "16424707",
+      "revision": "16424707",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.14.2": {
+      "selected": "v1.0",
+      "id": "16424707",
+      "revision": "16424707",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.14.1": {
+      "selected": "v1.0",
+      "id": "16424707",
+      "revision": "16424707",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.14": {
+      "selected": "v1.0",
+      "id": "16424707",
+      "revision": "16424707",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.15.2": {
+      "selected": "v1.0",
+      "id": "16748045",
+      "revision": "16748045",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.15.1": {
+      "selected": "v1.0",
+      "id": "16748045",
+      "revision": "16748045",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.15": {
+      "selected": "v1.0",
+      "id": "16748045",
+      "revision": "16748045",
+      "published": "2019-11-27T03:54:47Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.0",
+      "parsed": true,
+      "status": "parsed"
     }
   },
   "gnembon/carpet-extra": {
@@ -8314,6 +8386,33 @@
       "revision": "69818862",
       "published": "2022-06-27T19:33:10Z",
       "url": "https://github.com/imt314/carpet-addons/releases/tag/v1.0.10",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.15.2": {
+      "selected": "v1.0.4",
+      "id": "27774822",
+      "revision": "27774822",
+      "published": "2020-10-21T21:54:51Z",
+      "url": "https://github.com/imt314/carpet-addons/releases/tag/v1.0.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.15.1": {
+      "selected": "v1.0.4",
+      "id": "27774822",
+      "revision": "27774822",
+      "published": "2020-10-21T21:54:51Z",
+      "url": "https://github.com/imt314/carpet-addons/releases/tag/v1.0.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.15": {
+      "selected": "v1.0.4",
+      "id": "27774822",
+      "revision": "27774822",
+      "published": "2020-10-21T21:54:51Z",
+      "url": "https://github.com/imt314/carpet-addons/releases/tag/v1.0.4",
       "parsed": true,
       "status": "parsed"
     }
