@@ -7,7 +7,7 @@ body:
       id: link
       attributes:
           label: Affected page, rule or project
-          description: Use Copy Link on a rule card to share the exact definition.
+          description: For a rule, select **Copy Link** on its card and paste the link here.
 
     - type: textarea
       id: problem
@@ -22,5 +22,5 @@ body:
       attributes:
           label: Steps and relevant versions
           description: |
-              Include steps to reproduce the issue and any relevant Minecraft, mod or browser versions.
-              Links to the release, source code or screenshots are welcome. Remove any private information.
+              Describe how to reproduce the issue. Include the relevant Minecraft, mod, or browser versions.
+              Remove private information before sharing screenshots or links to releases and source code.
