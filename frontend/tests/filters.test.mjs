@@ -40,6 +40,15 @@ test("site settings reject invalid hosts, missing page sizes and incomplete anal
     expect(() => validateSite({ ...site, umami: { ...disabled, enabled: true } })).toThrow("umami");
 });
 
+test("each language displays the configured site name and home label", () => {
+    for (const code of Object.keys(dictionaries)) {
+        const { m } = createUI(code);
+        expect(m.title).toBe(site.name);
+        expect(m.home).toContain(site.shortName);
+        expect(m.aboutIntro).toContain(site.name);
+    }
+});
+
 test("last rule addition ignores edits, removals and new variants of the same project rule", () => {
     const first = { repo: "A", name: "rule" };
     const second = { repo: "B", name: "rule" };
@@ -371,6 +380,7 @@ test("chat preview includes card details and preserves gaps in supported version
     };
     const card = rulePreview(rule, "Test Project", ["1.21", "1.20", "1.19", "1.18"]);
     expect(card.title).toBe("example · Test Project");
+    expect(card.brand).toBe(site.shortName);
     expect(card.notes).toEqual([rule.description, "Extra note"]);
     expect(card.details).toEqual([
         ["Type", "int"],
@@ -447,7 +457,7 @@ test("language preferences match by region and script with an English fallback",
     expect(preferredLanguage(available, ["zh-HK"])).toBe("zh_TW");
     expect(preferredLanguage(available, ["zh-Hans"])).toBe("zh_CN");
     expect(preferredLanguage(available, ["de-DE"])).toBe("en_US");
-    expect(createUI("de_DE").m).toEqual(dictionaries.en_US);
+    expect(createUI("de_DE").m).toEqual(createUI("en_US").m);
 });
 
 test("rule counts and release ages use the selected language", () => {

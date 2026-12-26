@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { repository } from "#lib/site.js";
     import { onMount } from "svelte";
     import { localTime, relativeTime } from "#lib/publication-time.js";
     import type { UI } from "#lib/i18n/index.js";
@@ -22,7 +23,7 @@
     <div class="links">
         <a href="/about/">{ui.m.about}</a>
         {#if commit}
-            <a href={"https://github.com/Crec0/carpet-rules-database/commit/" + commit}>
+            <a href={repository + "/commit/" + commit}>
                 {ui.format("build", { sha: commit.slice(0, 7) })}
             </a>
         {/if}

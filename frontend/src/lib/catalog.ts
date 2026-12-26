@@ -1,7 +1,8 @@
 import type { Rule, Rules } from "./types";
 import { normalizeCategories } from "./filters";
+import { site } from "./site";
 
-export const pageSize = 50;
+export const pageSize = site.pageSize;
 
 export function parsePageNumber(value: string, pages: number): number | null {
     if (!/^[1-9]\d*$/.test(value)) {

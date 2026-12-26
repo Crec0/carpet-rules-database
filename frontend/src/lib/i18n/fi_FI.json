@@ -1,7 +1,6 @@
 {
-    "title": "Carpet-sääntötietokanta",
     "meta": "Selaa Carpet-sääntöjä Minecraft-version, projektin ja luokan mukaan. Tarkista oletusarvot, vaihtoehdot, tarkistukset ja yhteensopivat julkaisut.",
-    "home": "Carpet Rulesin etusivu",
+    "home": "{shortName}, etusivu",
     "language": "Kieli",
     "theme": "Vaihda teemaa",
     "search": "Hae sääntöjä ja kuvauksia",
@@ -86,7 +85,7 @@
     "now": "juuri nyt",
     "lastAdded": "Viimeisin sääntö lisätty",
     "about": "Tietoa palvelusta",
-    "aboutIntro": "Carpet Rules Database kokoaa Fabric Carpetin ja sen laajennusten säännöt. Uudet julkaisut tarkistetaan päivittäin. Jokaiselle Minecraft-versiolle valitaan uusin yhteensopiva modin julkaisu.",
+    "aboutIntro": "{name} kokoaa Fabric Carpetin ja sen laajennusten säännöt. Uudet julkaisut tarkistetaan päivittäin. Jokaiselle Minecraft-versiolle valitaan uusin yhteensopiva modin julkaisu.",
     "searchIssues": "Hae aiempia ilmoituksia GitHubista",
     "addMod": "Lisää modisi",
     "modSource": "Avaa GitHub-lomake ja anna modin nimi ja sen GitHub-, GitLab- tai Codeberg-lähdekoodin osoite.",

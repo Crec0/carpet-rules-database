@@ -7,7 +7,8 @@
     import { startAnalytics, track, trackRule } from "#lib/analytics.js";
     import { searchTerms } from "#lib/rule-search.js";
     import { pageSize, type BrowsePage } from "#lib/catalog.js";
-    import { site, rulePath } from "#lib/share.js";
+    import { rulePath } from "#lib/share.js";
+    import { origin, site } from "#lib/site.js";
     import Search from "lucide-svelte/icons/search";
     import TriangleAlert from "lucide-svelte/icons/triangle-alert";
     import Sliders from "lucide-svelte/icons/sliders-horizontal";
@@ -40,7 +41,7 @@
     const defaultBrowse = $derived(!app.query && app.perPage === pageSize);
     const path = (number: number) => (number === 1 ? "/" : `/page/${number}/`);
     const shared = $derived(app.filters.ruleId === data.sharedId ? sharedTitle : undefined);
-    const canonical = $derived(site + (shared ? rulePath(app.filters.ruleId) : path(app.currentPage)));
+    const canonical = $derived(origin + (shared ? rulePath(app.filters.ruleId) : path(app.currentPage)));
 
     onMount(() => {
         app.filters = readFilters(page.url.searchParams, app.projectName);
@@ -191,7 +192,7 @@
     <meta property="og:url" content={canonical} />
     <meta
         property="og:image"
-        content={shared ? canonical + "card.png" : site + "/android-chrome-512x512.png"}
+        content={shared ? canonical + "card.png" : origin + "/android-chrome-512x512.png"}
     />
     <meta property="og:image:alt" content={shared ?? m.title} />
     {#if shared}
@@ -239,7 +240,7 @@
         bind:value={app.perPage}
         disabled={app.status === "loading" || app.status === "failed"}
     >
-        {#each [10, 25, 50, 75, 100] as n (n)}
+        {#each site.pageSizes as n (n)}
             <option value={n}>{ui.format("perPage", { count: n })}</option>
         {/each}
     </select>

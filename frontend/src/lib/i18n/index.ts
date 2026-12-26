@@ -1,3 +1,4 @@
+import { site } from "../site";
 import en_US from "./en_US.json";
 import es_AR from "./es_AR.json";
 import fi_FI from "./fi_FI.json";
@@ -69,7 +70,13 @@ export function saveLanguage(code: string) {
 
 export function createUI(code: string) {
     const tag = dictionaries[code] ? code.replace("_", "-") : "en-US";
-    const m = dictionaries[code] ?? en_US;
+    const messages = dictionaries[code] ?? en_US;
+    const m = {
+        ...messages,
+        title: site.name,
+        home: messages.home.replace("{shortName}", () => site.shortName),
+        aboutIntro: messages.aboutIntro.replace("{name}", () => site.name)
+    };
     const number = new Intl.NumberFormat(tag).format;
     const plural = new Intl.PluralRules(tag);
     const relative = new Intl.RelativeTimeFormat(tag, { numeric: "always" });

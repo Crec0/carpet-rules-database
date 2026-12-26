@@ -1,7 +1,6 @@
 {
-    "title": "Carpet 规则数据库",
     "meta": "按 Minecraft 版本、项目和类别浏览 Carpet 规则，查看默认值、选项、验证器和兼容版本。",
-    "home": "Carpet 规则首页",
+    "home": "{shortName} 首页",
     "language": "语言",
     "theme": "切换主题",
     "search": "搜索规则及描述",
@@ -86,7 +85,7 @@
     "now": "刚刚",
     "lastAdded": "最近添加规则",
     "about": "关于",
-    "aboutIntro": "Carpet Rules Database 收录 Fabric Carpet 及其扩展的规则。网站每天检查新版本，并为每个 Minecraft 版本选用最新的兼容模组正式版。",
+    "aboutIntro": "{name} 收录 Fabric Carpet 及其扩展的规则。网站每天检查新版本，并为每个 Minecraft 版本选用最新的兼容模组正式版。",
     "searchIssues": "搜索已有的 GitHub 议题",
     "addMod": "添加你的模组",
     "modSource": "打开下方的 GitHub 表单，填写模组名称及其在 GitHub、GitLab 或 Codeberg 上的仓库链接。",

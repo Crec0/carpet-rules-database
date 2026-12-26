@@ -1,7 +1,6 @@
 {
-    "title": "Carpet Rules Database",
     "meta": "Explore Minecraft Carpet rules by version, project and category. Find default values, options, validators and compatible releases.",
-    "home": "Carpet Rules home",
+    "home": "{shortName} home",
     "language": "Language",
     "theme": "Toggle Theme",
     "search": "Search Rules and Descriptions",
@@ -86,7 +85,7 @@
     "now": "just now",
     "lastAdded": "Last rule added",
     "about": "About",
-    "aboutIntro": "Carpet Rules Database lists rules from Fabric Carpet and its extensions. It checks for new releases daily and uses the latest compatible mod release for each Minecraft version.",
+    "aboutIntro": "{name} lists rules from Fabric Carpet and its extensions. It checks for new releases daily and uses the latest compatible mod release for each Minecraft version.",
     "searchIssues": "Search existing GitHub issues",
     "addMod": "Add your mod",
     "modSource": "Open the GitHub form below and enter your mod’s name and its GitHub, GitLab or Codeberg repository URL.",

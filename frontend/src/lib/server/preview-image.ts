@@ -76,7 +76,7 @@ export async function previewImage(card: Preview) {
     ctx.textAlign = "right";
     ctx.font = font(25, true);
     ctx.fillStyle = "#b0b4c2";
-    ctx.fillText("Carpet Rules  /  " + card.publication, width - margin, 45, 360);
+    ctx.fillText(card.brand + "  /  " + card.publication, width - margin, 45, 360);
     ctx.textAlign = "left";
     ctx.fillStyle = "#f4f5f8";
     ctx.font = font(54, true);

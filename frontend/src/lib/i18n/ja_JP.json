@@ -1,7 +1,6 @@
 {
-    "title": "Carpet ルールデータベース",
     "meta": "Minecraft のバージョン、プロジェクト、カテゴリ別に Carpet のルールを検索し、初期値、選択肢、検証条件、対応リリースを確認できます。",
-    "home": "Carpet ルールのホーム",
+    "home": "{shortName}のホーム",
     "language": "言語",
     "theme": "テーマを切り替え",
     "search": "ルールと説明を検索",
@@ -86,7 +85,7 @@
     "now": "たった今",
     "lastAdded": "最後のルール追加",
     "about": "このサイトについて",
-    "aboutIntro": "Carpet Rules Database は Fabric Carpet とその拡張機能のルールを掲載しています。毎日リリースを確認し、Minecraft の各バージョンに対応する最新の Mod を使用します。",
+    "aboutIntro": "{name} は Fabric Carpet とその拡張機能のルールを掲載しています。毎日リリースを確認し、Minecraft の各バージョンに対応する最新の Mod を使用します。",
     "searchIssues": "GitHub で既存の Issue を検索",
     "addMod": "Mod を追加する",
     "modSource": "下の GitHub フォームを開き、Mod 名と GitHub、GitLab または Codeberg のリポジトリ URL を入力します。",

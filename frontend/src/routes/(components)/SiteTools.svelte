@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { repository } from "#lib/site.js";
     import Languages from "lucide-svelte/icons/languages";
     import ThemeSwitcher from "#lib/components/ThemeSwitcher.svelte";
     import type { BrowsePage } from "#lib/catalog.js";
@@ -31,7 +32,7 @@
             {/each}
         </select>
     </div>
-    <a class="icon" href="https://github.com/Crec0/carpet-rules-database" title="GitHub" aria-label="GitHub">
+    <a class="icon" href={repository} title="GitHub" aria-label="GitHub">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <use href="/providers.svg#github" />
         </svg>

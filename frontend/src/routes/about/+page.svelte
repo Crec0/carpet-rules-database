@@ -3,11 +3,11 @@
     import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
     import PackagePlus from "lucide-svelte/icons/package-plus";
     import MessageSquareWarning from "lucide-svelte/icons/message-square-warning";
+    import { repository, site } from "#lib/site.js";
     import InfoPage from "../(components)/InfoPage.svelte";
     import type { PageData } from "./$types";
 
     let { data }: { data: PageData } = $props();
-    const repository = "https://github.com/Crec0/carpet-rules-database";
     const issues = repository + "/issues";
 </script>
 
@@ -31,7 +31,7 @@
                     <a class="primary" href={issues + "/new?template=add-mod.yml"}>
                         {m.requestMod}<ArrowUpRight size={16} />
                     </a>
-                    <a href={repository + "/blob/main/README.md#catalog"}>
+                    <a href={repository + "/blob/" + site.branch + "/README.md#catalog"}>
                         {m.catalogGuide}<ArrowUpRight size={16} />
                     </a>
                 </div>

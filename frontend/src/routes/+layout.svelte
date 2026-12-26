@@ -1,12 +1,13 @@
 <script lang="ts">
     import "../app.css";
+    import { site } from "#lib/site.js";
     import { page } from "$app/state";
     let { children } = $props();
 </script>
 
 <svelte:head>
     {#if page.route.id !== "/rule/[id]"}
-        <meta content="Carpet Rules Database" property="og:site_name" />
+        <meta content={site.name} property="og:site_name" />
     {/if}
 </svelte:head>
 

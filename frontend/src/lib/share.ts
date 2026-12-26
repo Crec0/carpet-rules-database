@@ -1,8 +1,7 @@
 import { displayType, displayValue, supportedVersions, versionRanges } from "./catalog";
 import type { Rule } from "./types";
 import en from "./i18n/en_US.json";
-
-export const site = "https://carpet-rules.crec.dev";
+import { site } from "./site";
 
 export function rulePath(id: string, params = new URLSearchParams()) {
     const query = new URLSearchParams(params);
@@ -33,5 +32,5 @@ export function rulePreview(rule: Rule, project: string, versions: string[]) {
         ? en.sourceOnly
         : en.releases.replace("{count}", String(rule.releases.length));
     const title = `${rule.name} · ${project}`;
-    return { title, name: rule.name, project, notes, details, publication };
+    return { title, name: rule.name, project, notes, details, publication, brand: site.shortName };
 }

@@ -1,7 +1,6 @@
 {
-    "title": "Carpet 規則資料庫",
     "meta": "依 Minecraft 版本、專案和類別瀏覽 Carpet 規則，查看預設值、選項、驗證器與相容版本。",
-    "home": "Carpet 規則首頁",
+    "home": "{shortName} 首頁",
     "language": "語言",
     "theme": "切換主題",
     "search": "搜尋規則與說明",
@@ -86,7 +85,7 @@
     "now": "剛剛",
     "lastAdded": "最近新增規則",
     "about": "關於",
-    "aboutIntro": "Carpet Rules Database 收錄 Fabric Carpet 及其擴充套件的規則。網站每天檢查新版本，並為每個 Minecraft 版本選用最新的相容模組正式版。",
+    "aboutIntro": "{name} 收錄 Fabric Carpet 及其擴充套件的規則。網站每天檢查新版本，並為每個 Minecraft 版本選用最新的相容模組正式版。",
     "searchIssues": "搜尋現有的 GitHub 議題",
     "addMod": "新增你的模組",
     "modSource": "開啟下方的 GitHub 表單，填寫模組名稱及其在 GitHub、GitLab 或 Codeberg 上的儲存庫網址。",

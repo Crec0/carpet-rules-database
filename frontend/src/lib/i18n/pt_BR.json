@@ -1,7 +1,6 @@
 {
-    "title": "Banco de regras do Carpet",
     "meta": "Explore as regras do Carpet por versão do Minecraft, projeto e categoria. Confira valores padrão, opções, validadores e versões compatíveis.",
-    "home": "Início do Carpet Rules",
+    "home": "Início do {shortName}",
     "language": "Idioma",
     "theme": "Alternar tema",
     "search": "Pesquisar regras e descrições",
@@ -86,7 +85,7 @@
     "now": "agora mesmo",
     "lastAdded": "Última regra adicionada",
     "about": "Sobre",
-    "aboutIntro": "Carpet Rules Database reúne as regras do Fabric Carpet e de suas extensões. O site verifica as publicações diariamente e usa a versão mais recente do mod compatível com cada versão do Minecraft.",
+    "aboutIntro": "{name} reúne as regras do Fabric Carpet e de suas extensões. O site verifica as publicações diariamente e usa a versão mais recente do mod compatível com cada versão do Minecraft.",
     "searchIssues": "Pesquisar relatos no GitHub",
     "addMod": "Adicione seu mod",
     "modSource": "Abra o formulário do GitHub abaixo e informe o nome do mod e o endereço do repositório no GitHub, GitLab ou Codeberg.",
