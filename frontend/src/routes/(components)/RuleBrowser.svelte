@@ -44,16 +44,24 @@
 
     onMount(() => {
         app.filters = readFilters(page.url.searchParams, app.projectName);
-        if (data.sharedId) app.filters.ruleId = data.sharedId;
+        if (data.sharedId) {
+            app.filters.ruleId = data.sharedId;
+        }
         app.loadLanguage();
-        if (app.query) app.currentPage = 1;
+        if (app.query) {
+            app.currentPage = 1;
+        }
         // Let SvelteKit finish hydration before rewriting legacy filter URLs.
         tick().then(() => (mounted = true));
         startAnalytics();
-        if (data.sharedId) trackRule("shared", data.rules[0]);
+        if (data.sharedId) {
+            trackRule("shared", data.rules[0]);
+        }
         const desktop = matchMedia("(min-width: 901px)");
         const close = () => {
-            if (desktop.matches) dialog.close();
+            if (desktop.matches) {
+                dialog.close();
+            }
         };
         desktop.addEventListener("change", close);
         // Some mobile keyboards shrink only the visual viewport, leaving fixed
@@ -80,37 +88,60 @@
     // The prerendered page already contains the visible cards and their releases.
     // Keep the full search index off the critical path for ordinary visits.
     function prepareSearch() {
-        if (app.status === "idle") void app.load(controller.signal);
+        if (app.status === "idle") {
+            void app.load(controller.signal);
+        }
     }
 
     $effect(() => {
-        if (!mounted) return;
+        if (!mounted) {
+            return;
+        }
         // A shared page can filter its single card until the visitor clears it.
-        if (app.language !== "en_US" || (!shared && (data.sharedId || !defaultBrowse))) prepareSearch();
+        const needsBrowseIndex = !shared && (data.sharedId || !defaultBrowse);
+        if (app.language !== "en_US" || needsBrowseIndex) {
+            prepareSearch();
+        }
     });
 
     // Count a settled search once, even when filters or the page change afterwards.
-    const searchQuery = $derived(searchTerms(app.filters.nameFilter).join("|").toLowerCase());
+    const searchQuery = $derived.by(() => {
+        const terms = searchTerms(app.filters.nameFilter);
+        return terms.join("|").toLowerCase();
+    });
     $effect(() => {
-        if (app.status !== "ready" || !searchQuery) return;
+        if (app.status !== "ready" || !searchQuery) {
+            return;
+        }
         const timer = setTimeout(() => {
             track("search/rules", { results: app.total, empty: app.total === 0 });
         }, 750);
         return () => clearTimeout(timer);
     });
 
+    function browseTarget() {
+        if (shared) {
+            return rulePath(app.filters.ruleId, new URLSearchParams(app.query));
+        }
+        if (defaultBrowse) {
+            return path(app.currentPage);
+        }
+        return app.query ? "/?" + app.query : "/";
+    }
+
     let previous: string | undefined;
     $effect(() => {
-        if (!mounted) return;
+        if (!mounted) {
+            return;
+        }
         const key = app.query + "|" + app.perPage;
-        if (app.status === "failed") app.currentPage = data.number;
-        else if (previous !== undefined && previous !== key) app.currentPage = 1;
+        if (app.status === "failed") {
+            app.currentPage = data.number;
+        } else if (previous !== undefined && previous !== key) {
+            app.currentPage = 1;
+        }
         previous = app.status === "failed" && app.query ? "" : key;
-        const target = shared
-            ? rulePath(app.filters.ruleId, new URLSearchParams(app.query))
-            : defaultBrowse
-              ? path(app.currentPage)
-              : "/" + (app.query ? "?" + app.query : "");
+        const target = browseTarget();
         // A shared page only contains one prerendered card. Load a saved browse
         // page if the visitor clears that selection while the index is offline.
         if (data.sharedId && !shared && app.status === "failed") {
@@ -126,8 +157,9 @@
     });
 
     function turnPage(event: MouseEvent, number: number) {
-        if (app.status !== "ready" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        if (app.status !== "ready" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
             return;
+        }
         event.preventDefault();
         jumpToPage(number);
     }
@@ -143,17 +175,16 @@
     }
 
     function shortcut(event: KeyboardEvent) {
-        if (
-            event.key === "/" &&
-            !event.ctrlKey &&
-            !event.metaKey &&
-            !event.altKey &&
-            !dialog.open &&
-            !(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)
-        ) {
-            event.preventDefault();
-            search.focus();
+        if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) {
+            return;
         }
+        const editing = event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement;
+        if (dialog.open || editing) {
+            return;
+        }
+
+        event.preventDefault();
+        search.focus();
     }
 </script>
 
@@ -210,7 +241,7 @@
         bind:value={app.perPage}
         disabled={app.status === "loading" || app.status === "failed"}
     >
-        {#each [10, 25, 50, 75, 100] as n}
+        {#each [10, 25, 50, 75, 100] as n (n)}
             <option value={n}>{ui.format("perPage", { count: n })}</option>
         {/each}
     </select>
@@ -310,8 +341,8 @@
                         <X size={14} />
                     </button>
                 {/if}
-                {#each filterKinds as filter}
-                    {#each app.filters[`${filter}Filter`] as value}
+                {#each filterKinds as filter (filter)}
+                    {#each app.filters[`${filter}Filter`] as value (value)}
                         <button class="tag remove" onclick={() => app.toggle(filter, value)}>
                             {#if filter === "minecraft"}Minecraft
                             {:else if filter === "type"}{m.type} ·

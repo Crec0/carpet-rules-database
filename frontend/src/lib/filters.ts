@@ -16,14 +16,16 @@ const versionOrder = new Intl.Collator("en", { numeric: true });
 const labelOrder = new Intl.Collator("en", { sensitivity: "base" });
 
 export function normalizeCategories(values: string[] | null) {
-    return [
-        ...new Set(
-            (values ?? [])
-                .flatMap((value) => value.split(","))
-                .map((value) => value.trim().toUpperCase())
-                .filter(Boolean)
-        )
-    ];
+    const categories = new Set<string>();
+    for (const value of values ?? []) {
+        for (const part of value.split(",")) {
+            const category = part.trim().toUpperCase();
+            if (category) {
+                categories.add(category);
+            }
+        }
+    }
+    return [...categories];
 }
 
 export function matchingLabels(labels: string[], query: string) {
@@ -47,13 +49,19 @@ export function filterRules(rules: Rules, filters: Filters, projectName: (repo: 
     const types = new Set<string>();
 
     for (const rule of rules) {
-        if (filters.ruleId && rule.id !== filters.ruleId && rule.legacyId !== filters.ruleId) continue;
+        if (filters.ruleId && rule.id !== filters.ruleId && rule.legacyId !== filters.ruleId) {
+            continue;
+        }
         const rank = search?.(rule) ?? 0;
-        if (rank === Infinity) continue;
+        if (rank === Infinity) {
+            continue;
+        }
         // Existing shared URLs can still narrow results with a description-only filter.
         if (filters.descriptionFilter) {
             const text = descriptionText(rule);
-            if (!descriptions.some((term) => text.includes(term))) continue;
+            if (!descriptions.some((term) => text.includes(term))) {
+                continue;
+            }
         }
 
         const project = projectName(rule.repo);
@@ -65,25 +73,41 @@ export function filterRules(rules: Rules, filters: Filters, projectName: (repo: 
             rule.source?.minecraft.some(matchesVersion) ||
             rule.releases.some((release) => release.minecraft.some(matchesVersion));
 
+        const inType = !selectedTypes.size || selectedTypes.has(rule.type);
+
         // Each list ignores its own selection so users can switch or add choices.
-        if (inProject && inCategory && inVersion) types.add(rule.type);
-        if (selectedTypes.size && !selectedTypes.has(rule.type)) continue;
-        if (inProject && inCategory) {
+        if (inProject && inCategory && inVersion) {
+            types.add(rule.type);
+        }
+        if (inProject && inCategory && inType) {
             for (const release of rule.releases) {
-                for (const version of release.minecraft) versions.add(version);
+                for (const version of release.minecraft) {
+                    versions.add(version);
+                }
             }
-            for (const version of rule.source?.minecraft ?? []) versions.add(version);
-            if (inVersion) {
-                matches.push(rule);
-                if (search) ranks.set(rule, rank);
+            for (const version of rule.source?.minecraft ?? []) {
+                versions.add(version);
             }
         }
-        if (inVersion && inCategory) projects.add(project);
-        if (inVersion && inProject) {
-            for (const category of rule.categories ?? []) categories.add(category);
+        if (inVersion && inCategory && inType) {
+            projects.add(project);
+        }
+        if (inVersion && inProject && inType) {
+            for (const category of rule.categories ?? []) {
+                categories.add(category);
+            }
+        }
+
+        if (inProject && inCategory && inVersion && inType) {
+            matches.push(rule);
+            if (search) {
+                ranks.set(rule, rank);
+            }
         }
     }
-    if (search) matches.sort((a, b) => ranks.get(a)! - ranks.get(b)!);
+    if (search) {
+        matches.sort((a, b) => ranks.get(a)! - ranks.get(b)!);
+    }
     return {
         rules: matches,
         versions: [...versions].sort((a, b) => versionOrder.compare(b, a)),
@@ -93,10 +117,16 @@ export function filterRules(rules: Rules, filters: Filters, projectName: (repo: 
     };
 }
 
+export function emptyFilters() {
+    return readFilters(new URLSearchParams(), (repo) => repo);
+}
+
 export function readFilters(
     params: Pick<URLSearchParams, "get" | "getAll">,
     projectName: (repo: string) => string
 ): Filters {
+    const projects = params.getAll("project");
+    const repositories = params.getAll("repo").map(projectName);
     return {
         ruleId: params.get("rule") ?? "",
         nameFilter: params.getAll("name").join("|"),
@@ -104,20 +134,30 @@ export function readFilters(
         descriptionFilter: params.getAll("description").join("|"),
         minecraftFilter: [...new Set(params.getAll("minecraft").filter(Boolean))],
         typeFilter: [...new Set(params.getAll("type").filter(Boolean))],
-        projectFilter: [...new Set([...params.getAll("project"), ...params.getAll("repo").map(projectName)])],
+        projectFilter: [...new Set([...projects, ...repositories])],
         categoryFilter: normalizeCategories(params.getAll("category"))
     };
 }
 
 export function filterParams(filters: Filters) {
     const params = new URLSearchParams();
-    if (filters.ruleId) params.set("rule", filters.ruleId);
-    for (const term of searchTerms(filters.nameFilter)) params.append("name", term);
-    if (filters.strictMatch && params.has("name")) params.set("strict", "1");
-    for (const term of filters.descriptionFilter.split("|")) if (term) params.append("description", term);
-    for (const version of filters.minecraftFilter) params.append("minecraft", version);
-    for (const project of filters.projectFilter) params.append("project", project);
-    for (const category of filters.categoryFilter) params.append("category", category);
-    for (const type of filters.typeFilter) params.append("type", type);
+    function appendAll(key: string, values: string[]) {
+        for (const value of values) {
+            params.append(key, value);
+        }
+    }
+
+    if (filters.ruleId) {
+        params.set("rule", filters.ruleId);
+    }
+    appendAll("name", searchTerms(filters.nameFilter));
+    if (filters.strictMatch && params.has("name")) {
+        params.set("strict", "1");
+    }
+    appendAll("description", filters.descriptionFilter.split("|").filter(Boolean));
+    appendAll("minecraft", filters.minecraftFilter);
+    appendAll("project", filters.projectFilter);
+    appendAll("category", filters.categoryFilter);
+    appendAll("type", filters.typeFilter);
     return params;
 }

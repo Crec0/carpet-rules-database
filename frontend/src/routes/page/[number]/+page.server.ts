@@ -8,6 +8,8 @@ export const entries: EntryGenerator = () =>
 
 export const load: PageServerLoad = ({ params }) => {
     const number = parsePageNumber(params.number, pageCount);
-    if (number === null || number === 1) error(404, "Page not found");
+    if (number === null || number === 1) {
+        error(404, "Page not found");
+    }
     return browsePage(number);
 };

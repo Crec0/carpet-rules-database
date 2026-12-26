@@ -4,7 +4,9 @@ type Properties = Record<string, string | number | boolean>;
 let tracker: Promise<Umami | undefined> | undefined;
 
 export function startAnalytics() {
-    if (tracker || location.hostname !== "carpet-rules.crec.dev" || navigator.doNotTrack === "1") return;
+    if (tracker || location.hostname !== "carpet-rules.crec.dev" || navigator.doNotTrack === "1") {
+        return;
+    }
     tracker = new Promise((resolve) => {
         const script = document.createElement("script");
         script.src = "https://umami.crec.dev/script.js";
@@ -22,7 +24,9 @@ export function startAnalytics() {
 }
 
 export function track(name?: string, data?: Properties) {
-    if (!tracker) return;
+    if (!tracker) {
+        return;
+    }
     const url = location.pathname;
     const referrer = document.referrer ? new URL(document.referrer).origin : "";
     // Queue early actions until the script loads. A blocked tracker must never interrupt browsing.

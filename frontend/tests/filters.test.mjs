@@ -50,7 +50,9 @@ test("the shared data directory contains a valid website options file that prese
     const configured = applyOptions(rules, text, Object.fromEntries(projects));
     expect(configured.map((rule) => rule.id)).toEqual(rules.map((rule) => rule.id));
     for (const [i, rule] of rules.entries()) {
-        if (rule.options?.length) expect(configured[i]).toBe(rule);
+        if (rule.options?.length) {
+            expect(configured[i]).toBe(rule);
+        }
     }
 });
 
@@ -99,11 +101,15 @@ test("folding before pagination preserves every matching definition and its shar
     ).toEqual(rules.map((rule) => rule.id).sort());
     const { versions } = filterRules(rules, empty, projectName);
     for (const card of cards) {
-        if (!card.variants) continue;
+        if (!card.variants) {
+            continue;
+        }
         const first = versions.find((game) =>
             [card, ...card.variants].some((item) => supportedVersions(item).includes(game))
         );
-        if (first) expect(supportedVersions(card)).toContain(first);
+        if (first) {
+            expect(supportedVersions(card)).toContain(first);
+        }
     }
 });
 
@@ -410,11 +416,16 @@ test("every interface translation has the English keys and interpolation paramet
     const params = (value) => (value.match(/\{\w+\}/g) ?? []).sort();
     const english = dictionaries.en_US;
     for (const messages of new Set(Object.values(dictionaries))) {
-        for (const value of Object.values(messages)) expect(value.trim()).not.toBe("");
-        if (messages === english) continue;
+        for (const value of Object.values(messages)) {
+            expect(value.trim()).not.toBe("");
+        }
+        if (messages === english) {
+            continue;
+        }
         expect(Object.keys(messages).sort()).toEqual(Object.keys(english).sort());
-        for (const [key, value] of Object.entries(messages))
+        for (const [key, value] of Object.entries(messages)) {
             expect(params(value)).toEqual(params(english[key]));
+        }
     }
 });
 
@@ -627,11 +638,15 @@ test("compact ranges reproduce each rule's exact supported versions", () => {
 test("each declared game links to its publication or source", () => {
     for (const rule of rules) {
         const record = report[rule.repo];
-        if (rule.source) expect(rule.source.url).toBe(record.source.url);
+        if (rule.source) {
+            expect(rule.source.url).toBe(record.source.url);
+        }
         for (const release of rule.releases) {
             for (const game of release.minecraft) {
                 expect(publicationFor(rule, [game])?.url).toBe(release.url);
-                if (record[game].parsed) expect(release.url).toBe(record[game].url);
+                if (record[game].parsed) {
+                    expect(release.url).toBe(record[game].url);
+                }
             }
         }
     }
@@ -650,7 +665,9 @@ test("each Minecraft version shows exactly its explicitly supported rules", () =
         const targets = rule.source ? [rule.source] : rule.releases;
         for (const { minecraft } of targets) {
             for (const version of minecraft) {
-                if (!expected.has(version)) expected.set(version, new Set());
+                if (!expected.has(version)) {
+                    expected.set(version, new Set());
+                }
                 expected.get(version).add(index);
             }
         }
@@ -669,7 +686,9 @@ test("each Minecraft version shows exactly its explicitly supported rules", () =
         expect(new Set(projects)).toEqual(new Set(actual.map((rule) => projectName(rule.repo))));
         expect(new Set(categories)).toEqual(new Set(actual.flatMap((rule) => rule.categories ?? [])));
         let i = 0;
-        for (const index of expected.get(version)) expect(actual[i++]).toBe(rules[index]);
+        for (const index of expected.get(version)) {
+            expect(actual[i++]).toBe(rules[index]);
+        }
     }
     expect(filterRules(rules, empty, projectName).rules).toHaveLength(rules.length);
     expect(filterRules(rules, { ...empty, minecraftFilter: ["missing"] }, projectName).rules).toHaveLength(0);

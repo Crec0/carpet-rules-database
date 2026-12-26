@@ -45,7 +45,9 @@
     class="page-jump"
     onsubmit={submit}
     onfocusout={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) reset();
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            reset();
+        }
     }}
 >
     <input
@@ -61,7 +63,9 @@
         oninput={() => input.setCustomValidity("")}
         onfocus={() => input.select()}
         onkeydown={(event) => {
-            if (event.key === "Escape") input.blur();
+            if (event.key === "Escape") {
+                input.blur();
+            }
         }}
     />
     <span class="muted">/ {ui.number(pages)}</span>
