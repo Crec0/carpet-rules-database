@@ -1,10 +1,21 @@
-import dev.crec.generator.*
-import dev.crec.generator.config.*
-import dev.crec.generator.providers.*
+import dev.crec.generator.ReleaseScanner
+import dev.crec.generator.RuleDatabase
+import dev.crec.generator.VersionReport
+import dev.crec.generator.config.Catalog
+import dev.crec.generator.config.PublicationSource
+import dev.crec.generator.providers.CompatibilityIndex
+import dev.crec.generator.providers.GitRepository
+import dev.crec.generator.providers.ReleaseAsset
+import dev.crec.generator.providers.TemporaryJars
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.test.*
+import kotlin.test.Test
+import kotlin.test.assertContains
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class DatabaseTest {
     private val config =
@@ -14,8 +25,7 @@ class DatabaseTest {
         repository = "owner/example"
         jar-publisher = "modrinth"
         project-id = "example"
-        """
-            .trimIndent()
+        """.trimIndent()
 
     @Test
     fun validatesCatalogAndKeepsHistoricPaths() {
@@ -34,26 +44,28 @@ class DatabaseTest {
             projects
                 .single { it.repo == "fxmorin/carpet-fixes" }
                 .settingsFiles
-                .containsAll(listOf("carpetfixes/CFSettings", "carpetfixes/CarpetFixesSettings"))
+                .containsAll(listOf("carpetfixes/CFSettings", "carpetfixes/CarpetFixesSettings")),
         )
-        for (bad in
-            listOf(
-                "branches = []",
-                "parser = 'invalid'",
-                "settings-files = [3]",
-                "settings-files = ['../bad']",
-                "lang-file-path = '/abc.txt'",
-                "lang-file-path = 'json'",
-                "source-fallback = true",
-                "source-fallback = 'yes'",
-                "repository-host = 'modrinth'",
-                "rules-root = 'a..b'",
-                "layout = []",
-                "layouts = []",
-                "settingsFiles = ['Example']",
-                "rules-annotation-overrides = ['Example']",
-                "lang-file-paths = ['en_us.json']",
-            )) {
+        for (
+        bad in
+        listOf(
+            "branches = []",
+            "parser = 'invalid'",
+            "settings-files = [3]",
+            "settings-files = ['../bad']",
+            "lang-file-path = '/abc.txt'",
+            "lang-file-path = 'json'",
+            "source-fallback = true",
+            "source-fallback = 'yes'",
+            "repository-host = 'modrinth'",
+            "rules-root = 'a..b'",
+            "layout = []",
+            "layouts = []",
+            "settingsFiles = ['Example']",
+            "rules-annotation-overrides = ['Example']",
+            "lang-file-paths = ['en_us.json']",
+        )
+        ) {
             assertFailsWith<IllegalArgumentException>(bad) { Catalog.parse("$config\n$bad") }
         }
         assertFailsWith<IllegalArgumentException> { Catalog.parse("$config\n$config") }
@@ -63,11 +75,11 @@ class DatabaseTest {
     @Test
     fun sourceHostsAreIndependentOfPublicationProviders() {
         val gitlab =
-            Catalog.parse(
+            Catalog
+                .parse(
                     config.replace("owner/example", "owner/group/example") +
-                        "\nrepository-host = 'gitlab'\nsource-fallback = true"
-                )
-                .single()
+                        "\nrepository-host = 'gitlab'\nsource-fallback = true",
+                ).single()
         assertEquals(PublicationSource.MODRINTH, gitlab.source)
         assertEquals("example", gitlab.projectId)
         assertTrue(gitlab.sourceFallback)
@@ -131,15 +143,15 @@ class DatabaseTest {
             val file = File(dir, "rules.json")
             val state = File(dir, "versions.json")
             val project =
-                Catalog.parse(
+                Catalog
+                    .parse(
                         config +
                             """
 
                 parser = "rulefactory"
                 settings-files = ["FactorySettings"]
-            """
-                    )
-                    .single()
+            """,
+                    ).single()
             val asset =
                 ReleaseAsset(
                     "mod.jar",
@@ -152,7 +164,11 @@ class DatabaseTest {
                 )
             var downloads = 0
             var temp: File? = null
-            fun scan(database: RuleDatabase, release: ReleaseAsset) {
+
+            fun scan(
+                database: RuleDatabase,
+                release: ReleaseAsset,
+            ) {
                 val report = VersionReport(state)
                 val scanner = ReleaseScanner(database, CompatibilityIndex(File(dir, "scans")), report, 1, 1)
                 try {
@@ -165,8 +181,7 @@ class DatabaseTest {
                             zip.putNextEntry(ZipEntry("FactorySettings.class"))
                             javaClass.getResourceAsStream("/FactorySettings.class")!!.use { it.copyTo(zip) }
                         }
-                    }
-                        .use { scanner.update(project, listOf(release), it) }
+                    }.use { scanner.update(project, listOf(release), it) }
                 } finally {
                     assertFalse(temp!!.exists())
                     report.save()

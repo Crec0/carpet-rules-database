@@ -1,11 +1,26 @@
-import dev.crec.generator.*
-import dev.crec.generator.config.*
-import dev.crec.generator.processor.*
-import dev.crec.generator.providers.*
+import dev.crec.generator.ReleaseScanner
+import dev.crec.generator.RuleDatabase
+import dev.crec.generator.VersionReport
+import dev.crec.generator.config.CarpetExtension
+import dev.crec.generator.config.PublicationSource
+import dev.crec.generator.processor.Rule
+import dev.crec.generator.processor.SourceRules
+import dev.crec.generator.processor.localize
+import dev.crec.generator.processor.parseJavaSources
+import dev.crec.generator.processor.parseSourceArchive
+import dev.crec.generator.processor.translations
+import dev.crec.generator.providers.CompatibilityIndex
+import dev.crec.generator.providers.ReleaseAsset
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.test.*
+import kotlin.test.Test
+import kotlin.test.assertContains
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class SourceParserTest {
     private val project =
@@ -42,14 +57,12 @@ class SourceParserTest {
                             String description() { return "At most " + Limits.MAX; }
                         }
                     }
-                    """
-                        .trimIndent(),
+                    """.trimIndent(),
                 "demo/Limits.java" to
                     """
                     class Limits { static final int MAX = 42; }
                     class Translated { String description() { return tr("range", 1, 3); } }
-                    """
-                        .trimIndent(),
+                    """.trimIndent(),
             )
         val rules =
             parseJavaSources(
@@ -96,8 +109,7 @@ class SourceParserTest {
                             @Rule public static double factor;
                             @Rule(strict = false) public static Base.Mode mode = Base.Mode.SAFE;
                         }
-                        """
-                            .trimIndent()
+                        """.trimIndent(),
                 ),
                 emptyMap(),
                 externalEnums = mapOf("example/Base\$Mode" to listOf("safe", "all")),
@@ -124,8 +136,7 @@ class SourceParserTest {
                             @Rule public static int truncated = (int) 1.9;
                             @Rule public static byte wrapped = (byte) 130;
                         }
-                        """
-                            .trimIndent()
+                        """.trimIndent(),
                 ),
                 emptyMap(),
             )
@@ -141,7 +152,10 @@ class SourceParserTest {
     fun localizedNotesReplaceAnnotationTextAndRespectNumberedKeys() {
         withTempFile { file ->
             ZipOutputStream(file.outputStream()).use { zip ->
-                fun language(code: String, text: String) {
+                fun language(
+                    code: String,
+                    text: String,
+                ) {
                     zip.putNextEntry(ZipEntry("assets/demo/lang/$code.json"))
                     zip.write(text.toByteArray())
                 }
@@ -162,19 +176,22 @@ class SourceParserTest {
                 }""",
                 )
             }
-            fun rule(name: String, vararg lines: String) =
-                Rule(
-                    name,
-                    null,
-                    "boolean",
-                    "false",
-                    true,
-                    emptyList(),
-                    emptyList(),
-                    lines.toList(),
-                    emptyList(),
-                    emptyList(),
-                )
+
+            fun rule(
+                name: String,
+                vararg lines: String,
+            ) = Rule(
+                name,
+                null,
+                "boolean",
+                "false",
+                true,
+                emptyList(),
+                emptyList(),
+                lines.toList(),
+                emptyList(),
+                emptyList(),
+            )
             val rules =
                 listOf(
                     rule("hoppers", "First", "Second"),
@@ -201,7 +218,10 @@ class SourceParserTest {
     fun sourceArchiveUsesModuleMetadataAndTranslatedNames() {
         withTempFile { file ->
             ZipOutputStream(file.outputStream()).use { zip ->
-                fun add(path: String, content: String) {
+                fun add(
+                    path: String,
+                    content: String,
+                ) {
                     zip.putNextEntry(ZipEntry("demo-commit/$path"))
                     zip.write(content.toByteArray())
                 }
@@ -219,15 +239,13 @@ class SourceParserTest {
                           name: Enabled
                           desc: Toggle
                           extra: [First, Second]
-                    """
-                        .trimIndent(),
+                    """.trimIndent(),
                 )
                 add(
                     "src/main/resources/assets/demo/lang/fr_FR.json",
                     """
                     {"root.rule.enabled.desc":"Activer","root.rule.enabled.extra.1":"Deuxième"}
-                    """
-                        .trimIndent(),
+                    """.trimIndent(),
                 )
                 add(
                     "src/main/java/demo/OldConfig.java",
@@ -254,13 +272,13 @@ class SourceParserTest {
             val file = File(dir, "rules.json")
             val rule =
                 parseJavaSources(
-                        project,
-                        mapOf("Settings.java" to "class Settings { @Rule public static int amount = 1; }"),
-                        emptyMap(),
-                    )
-                    .single()
+                    project,
+                    mapOf("Settings.java" to "class Settings { @Rule public static int amount = 1; }"),
+                    emptyMap(),
+                ).single()
             val source = SourceRules(listOf("1.20"), listOf(rule))
             val db = RuleDatabase()
+
             fun scanner(database: RuleDatabase) =
                 ReleaseScanner(
                     database,

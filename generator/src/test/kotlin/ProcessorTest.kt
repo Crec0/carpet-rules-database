@@ -3,7 +3,11 @@ import dev.crec.generator.config.PublicationSource
 import dev.crec.generator.processor.parseJar
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.test.*
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ProcessorTest {
     @Test
@@ -39,14 +43,19 @@ class ProcessorTest {
                 zip.putNextEntry(ZipEntry("assets/demo/lang/en_us.yml"))
                 zip.write(
                     "custom.range: Between %1\$s and %2\$s\ndemo:\n  rule:\n    amount:\n      desc: Count\n      extra: [one, two]\n      additional: [Check]"
-                        .toByteArray()
+                        .toByteArray(),
                 )
             }
             val rules = parseJar(ext, file).rules
             val (enabled, amount, dynamic) = rules
             val fields = rules.associateBy { it.name }
             assertEquals(rules.size, fields.size)
-            fun checkField(name: String, type: String, value: String?) {
+
+            fun checkField(
+                name: String,
+                type: String,
+                value: String?,
+            ) {
                 val field = fields.getValue(name)
                 assertEquals(type, field.type, name)
                 assertEquals(value, field.value, name)
@@ -63,17 +72,19 @@ class ProcessorTest {
             checkField("computed", "int", null)
             checkField("unknown", "boolean", null)
             assertEquals(listOf("true", "false"), fields.getValue("boxed").options)
-            for ((suffix, expected) in
-                mapOf(
-                    "" to "false",
-                    "Byte" to "0",
-                    "Short" to "0",
-                    "Int" to "0",
-                    "Long" to "0",
-                    "Float" to "0.0",
-                    "Double" to "0.0",
-                    "Char" to "\u0000",
-                )) {
+            for (
+            (suffix, expected) in
+            mapOf(
+                "" to "false",
+                "Byte" to "0",
+                "Short" to "0",
+                "Int" to "0",
+                "Long" to "0",
+                "Float" to "0.0",
+                "Double" to "0.0",
+                "Char" to "\u0000",
+            )
+            ) {
                 assertEquals(expected, fields.getValue("implicit$suffix").value, suffix)
             }
             assertNull(fields.getValue("unassignedWrapper").value)

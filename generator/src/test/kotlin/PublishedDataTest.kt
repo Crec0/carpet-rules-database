@@ -3,7 +3,11 @@ import dev.crec.generator.VersionReport
 import dev.crec.generator.moshi
 import dev.crec.generator.providers.ReleaseAsset
 import java.io.File
-import kotlin.test.*
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 class PublishedDataTest {
     @Test

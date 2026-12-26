@@ -9,7 +9,10 @@ import dev.crec.generator.providers.TemporaryJars
 import java.io.ByteArrayOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.test.*
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class FactoryTest {
     private fun archive(vararg contents: Pair<String, ByteArray>): ByteArray {
@@ -29,19 +32,19 @@ class FactoryTest {
             val base = CarpetExtension("Carpet", PublicationSource.MODRINTH, isBaseMod = true)
             val jar = ReleaseAsset("base.jar", "base", "1", listOf("1.20"))
             var downloads = 0
+
             fun library() =
                 ValidatorLibraries(dir) {
-                        TemporaryJars { _, file ->
-                            downloads++
-                            val name = "FactorySettings\$Mode.class"
-                            file.writeBytes(
-                                archive(
-                                    name to javaClass.getResourceAsStream("/$name")!!.use { it.readBytes() }
-                                )
-                            )
-                        }
+                    TemporaryJars { _, file ->
+                        downloads++
+                        val name = "FactorySettings\$Mode.class"
+                        file.writeBytes(
+                            archive(
+                                name to javaClass.getResourceAsStream("/$name")!!.use { it.readBytes() },
+                            ),
+                        )
                     }
-                    .also { it.register(base, jar) }
+                }.also { it.register(base, jar) }
             val cold = library()
             assertEquals(0, downloads)
             val constants = cold.commonEnums(jar.minecraft)
@@ -56,16 +59,18 @@ class FactoryTest {
         withTempDirectory { dir ->
             val file = dir.resolve("scans.json")
             val games = setOf("1.20", "1.21")
-            val assets = games.mapIndexed { i, game ->
-                ReleaseAsset("mod.jar", game, game, published = "2026-01-0${i+1}T00:00:00Z", id = game)
-            }
+            val assets =
+                games.mapIndexed { i, game ->
+                    ReleaseAsset("mod.jar", game, game, published = "2026-01-0${i + 1}T00:00:00Z", id = game)
+                }
             val fetched = mutableListOf<String>()
-            fun scan() = TemporaryJars { asset, jar ->
-                fetched += asset.id
-                val json = """{"depends":{"minecraft":"${asset.version}"}}"""
-                jar.writeBytes(archive("fabric.mod.json" to json.toByteArray()))
-            }
-                .use {
+
+            fun scan() =
+                TemporaryJars { asset, jar ->
+                    fetched += asset.id
+                    val json = """{"depends":{"minecraft":"${asset.version}"}}"""
+                    jar.writeBytes(archive("fabric.mod.json" to json.toByteArray()))
+                }.use {
                     val index = CompatibilityIndex(file)
                     val result = index.resolve(assets, 1, games, it)
                     index.save()
@@ -119,7 +124,7 @@ class FactoryTest {
                 archive(
                     "fabric.mod.json" to """{"jars":[{"file":"inner.jar"}]}""".toByteArray(),
                     "inner.jar" to inner,
-                )
+                ),
             )
             val release = ReleaseAsset("all.jar", "test", "1", listOf("1.20.1", "1.21"))
             val result = parseRelease(ext, release, file)

@@ -6,7 +6,10 @@ internal fun withTempFile(test: (File) -> Unit) = withScratch(createTempFile().t
 
 internal fun withTempDirectory(test: (File) -> Unit) = withScratch(createTempDirectory().toFile(), test)
 
-private fun withScratch(path: File, test: (File) -> Unit) {
+private fun withScratch(
+    path: File,
+    test: (File) -> Unit,
+) {
     try {
         test(path)
     } finally {

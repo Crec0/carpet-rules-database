@@ -4,8 +4,14 @@ import dev.crec.generator.moshi
 import dev.crec.generator.processor.Rule
 import dev.crec.generator.processor.RuleTranslation
 import dev.crec.generator.processor.interpolate
-import dev.crec.generator.providers.*
-import kotlin.test.*
+import dev.crec.generator.providers.ReleaseAsset
+import dev.crec.generator.providers.compatible
+import dev.crec.generator.providers.latest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ReleaseTest {
     private val old = ReleaseAsset("old.jar", "old", "1", listOf("1.20", "1.21"), "2025-01-01T00:00:00Z", "a")
@@ -40,11 +46,13 @@ class ReleaseTest {
                 )
             val adapter = moshi.adapter(Rule::class.java).serializeNulls()
             val json = moshi.adapter(Any::class.java).serializeNulls()
+
             fun publication(i: Int) = Publication(listOf("1.$i"), "release/$i", "$i")
-            val rows = previous.mapIndexed { i, definition ->
-                val fields = adapter.toJsonValue(definition) as Map<*, *>
-                fields + mapOf("repo" to "demo", "releases" to listOf(publication(i)))
-            }
+            val rows =
+                previous.mapIndexed { i, definition ->
+                    val fields = adapter.toJsonValue(definition) as Map<*, *>
+                    fields + mapOf("repo" to "demo", "releases" to listOf(publication(i)))
+                }
             file.writeText(json.toJson(rows))
             val db = RuleDatabase().also { it.restore(file) }
             assertTrue(db.save(file))
@@ -103,7 +111,7 @@ class ReleaseTest {
     fun languageCommentsCanRepeat() {
         val result =
             dev.crec.generator.processor.readTranslations(
-                """{"// note":"first", "rule.demo.desc":"Demo", "// note":"second"}"""
+                """{"// note":"first", "rule.demo.desc":"Demo", "// note":"second"}""",
             )
         assertEquals("Demo", result["rule.demo.desc"])
     }
@@ -113,6 +121,7 @@ class ReleaseTest {
         withTempFile { file ->
             val original = old.copy(publicationUrl = "https://example.org/old")
             val replacement = new.copy(publicationUrl = "https://example.org/new", minecraft = listOf("1.21"))
+
             fun translated(text: String) =
                 rule.copy(translations = listOf(RuleTranslation("fr_FR", description = text)))
             val db = RuleDatabase()
