@@ -10,17 +10,26 @@ export const entries = ruleEntries;
 // Actions scopes the cache to the renderer, fonts and logo. A rule ID can
 // stay the same while its release count and compatible versions change.
 const cache = process.env.RULE_PREVIEW_CACHE;
-if (cache) mkdirSync(cache, { recursive: true });
+if (cache) {
+    mkdirSync(cache, { recursive: true });
+}
 
 async function imageFor(preview: ReturnType<typeof sharedRule>["preview"]) {
-    const path =
-        cache && join(cache, createHash("sha256").update(JSON.stringify(preview)).digest("hex") + ".png");
-    if (path && existsSync(path)) return readFileSync(path);
+    let path: string | undefined;
+    if (cache) {
+        const hash = createHash("sha256").update(JSON.stringify(preview));
+        path = join(cache, hash.digest("hex") + ".png");
+        if (existsSync(path)) {
+            return readFileSync(path);
+        }
+    }
 
     // Avoid loading the native canvas and fonts on cache hits.
     const { previewImage } = await import("#lib/server/preview-image.js");
     const image = await previewImage(preview);
-    if (path) writeFileSync(path, image);
+    if (path) {
+        writeFileSync(path, image);
+    }
     return image;
 }
 

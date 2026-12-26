@@ -40,7 +40,9 @@ export function identifyRules(input: unknown): Rules {
                 .digest("hex")
                 .slice(0, 20);
         const id = idFor(type);
-        if (ids.has(id)) throw new Error(`Duplicate rule ID for ${rule.repo}/${rule.name}`);
+        if (ids.has(id)) {
+            throw new Error(`Duplicate rule ID for ${rule.repo}/${rule.name}`);
+        }
         ids.add(id);
         // Links copied before the generator normalized Java wrappers still resolve.
         const boxed = boxedNames.get(type);

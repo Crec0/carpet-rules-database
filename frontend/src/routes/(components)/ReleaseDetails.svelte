@@ -40,7 +40,9 @@
 
     const active = $derived(now !== null);
     $effect(() => {
-        if (!active) return;
+        if (!active) {
+            return;
+        }
         const timer = setInterval(() => (now = Date.now()), 60_000);
         return () => clearInterval(timer);
     });
@@ -106,7 +108,7 @@
                     onchange={() => (expanded = null)}
                 >
                     <option value="">{m.allVersions}</option>
-                    {#each games as game}<option value={game}>Minecraft {game}</option>{/each}
+                    {#each games as game (game)}<option value={game}>Minecraft {game}</option>{/each}
                 </select>
             {/if}
         </div>

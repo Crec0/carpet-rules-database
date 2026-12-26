@@ -6,12 +6,24 @@
 
     let { href, version, rule, ui }: { ui: UI; href: string; version?: string; rule: Rule } = $props();
     const host = $derived(new URL(href).hostname.replace(/^www\./, ""));
-    const source = $derived(
-        host === "gitlab.com" ? "GitLab" : host === "codeberg.org" ? "Codeberg" : "GitHub"
-    );
-    const publication = $derived(
-        host === "modrinth.com" ? "Modrinth" : host === "curseforge.com" ? "CurseForge" : null
-    );
+    const source = $derived.by(() => {
+        if (host === "gitlab.com") {
+            return "GitLab";
+        }
+        if (host === "codeberg.org") {
+            return "Codeberg";
+        }
+        return "GitHub";
+    });
+    const publication = $derived.by(() => {
+        if (host === "modrinth.com") {
+            return "Modrinth";
+        }
+        if (host === "curseforge.com") {
+            return "CurseForge";
+        }
+        return null;
+    });
     const icon = $derived(version === undefined ? source : publication);
     const label = $derived(
         version === undefined

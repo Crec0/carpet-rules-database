@@ -32,7 +32,9 @@
 
     async function copyLink() {
         const url = new URL(rulePath(rule.id), location.origin);
-        for (const version of versions) url.searchParams.append("minecraft", version);
+        for (const version of versions) {
+            url.searchParams.append("minecraft", version);
+        }
         try {
             await navigator.clipboard.writeText(url.href);
             copyState = "copied";
@@ -76,20 +78,20 @@
     <h2>{rule.name}</h2>
     {#if rule.localizedName}<p><strong>{rule.localizedName}</strong></p>{/if}
     {#if rule.description}<p><OutboundUrl text={rule.description} /></p>{/if}
-    {#each rule.extras ?? [] as extra}
+    {#each rule.extras ?? [] as extra, index (index)}
         <p><OutboundUrl text={extra} /></p>
     {/each}
     {#if rule.validators?.length}
         <div class="validators">
             <h3>{rule.validators.length === 1 ? m.validator : m.validators}</h3>
-            {#each rule.validators as validator}
+            {#each rule.validators as validator, index (index)}
                 <p><OutboundUrl text={validator} /></p>
             {/each}
         </div>
     {/if}
     {#if rule.categories?.length}
         <div class="tags">
-            {#each rule.categories as category}
+            {#each rule.categories as category (category)}
                 <button
                     class="tag"
                     aria-pressed={app.filters.categoryFilter.includes(category)}
@@ -106,7 +108,9 @@
         {#if rule.options?.length}
             <dt>{rule.strict ? m.required : m.suggested}</dt>
             <dd class="rule-options">
-                {#each rule.options as option}<code>{displayValue(option, m.unknown)}</code>{/each}
+                {#each rule.options as option, index (index)}<code>
+                        {displayValue(option, m.unknown)}
+                    </code>{/each}
             </dd>
         {/if}
         <dt>{m.defaultValue}</dt>

@@ -23,7 +23,9 @@ const units = [
 export function relativeTime(timestamp: number, now: number, formatter = relative, justNow = "just now") {
     const delta = timestamp - now;
     for (const [unit, duration] of units) {
-        if (Math.abs(delta) >= duration) return formatter.format(Math.trunc(delta / duration), unit);
+        if (Math.abs(delta) >= duration) {
+            return formatter.format(Math.trunc(delta / duration), unit);
+        }
     }
     return justNow;
 }

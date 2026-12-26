@@ -27,7 +27,9 @@ function wrap(text: string, max: number) {
             line = next;
             continue;
         }
-        if (line) lines.push(line);
+        if (line) {
+            lines.push(line);
+        }
         line = "";
         // Long commands, URLs and scripts without spaces can span several lines.
         for (const char of word) {
@@ -38,7 +40,9 @@ function wrap(text: string, max: number) {
             line += char;
         }
     }
-    if (line) lines.push(line);
+    if (line) {
+        lines.push(line);
+    }
     return lines;
 }
 
@@ -91,7 +95,9 @@ export async function previewImage(card: Preview) {
     for (const [i, lines] of body.notes.entries()) {
         ctx.fillStyle = i === 0 ? "#e1e3eb" : "#bfc3ce";
         for (const [j, line] of lines.entries()) {
-            if (!remaining) break;
+            if (!remaining) {
+                break;
+            }
             const more = j + 1 < lines.length || i + 1 < body.notes.length;
             ctx.fillText(remaining === 1 && more ? line + "…" : line, margin, y, contentWidth);
             remaining--;
