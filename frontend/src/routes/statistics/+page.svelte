@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { SvelteURLSearchParams } from "svelte/reactivity";
     import ArrowLeft from "lucide-svelte/icons/arrow-left";
     import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
     import ChevronDown from "lucide-svelte/icons/chevron-down";
@@ -17,46 +18,58 @@
     let optionKind = $state<"" | OptionColumn | "missing">("");
     const rows = $derived.by(() => {
         const key = optionKind;
-        if (!key) return data.types;
+        if (!key) {
+            return data.types;
+        }
         const count = (row: PageData["types"][number]) => (key === "missing" ? row.missing : row[key].length);
-        return data.types.filter((row) => count(row) > 0).sort((a, b) => count(b) - count(a));
+        const matching = data.types.filter((row) => count(row) > 0);
+        return matching.sort((a, b) => count(b) - count(a));
     });
-    const totals = $derived(
-        rows.reduce(
-            (sum, row) => ({
-                required: sum.required + row.required.length,
-                suggested: sum.suggested + row.suggested.length,
-                missing: sum.missing + row.missing
-            }),
-            { required: 0, suggested: 0, missing: 0 }
-        )
-    );
+    const totals = $derived.by(() => {
+        const sum = { required: 0, suggested: 0, missing: 0 };
+        for (const row of rows) {
+            sum.required += row.required.length;
+            sum.suggested += row.suggested.length;
+            sum.missing += row.missing;
+        }
+        return sum;
+    });
+
     let showFolded = $state(false);
     const games = $derived(data.projects.find((row) => row.name === project)?.games ?? data.games);
-    const byVersion = $derived(
-        data.versions
-            .map((game) => ({
-                label: game,
-                count: games[game] ?? 0,
-                href: browse({ minecraft: game, project })
-            }))
-            .filter((row) => row.count)
-    );
-    const byProject = $derived(
-        data.projects
-            .map((row) => ({
-                label: row.name,
-                count: version ? (row.games[version] ?? 0) : row.count,
-                href: browse({ project: row.name, minecraft: version })
-            }))
-            .filter((row) => row.count)
-            .sort((a, b) => b.count - a.count)
-    );
+    const byVersion = $derived.by(() => {
+        const bars = [];
+        for (const game of data.versions) {
+            const count = games[game];
+            if (!count) {
+                continue;
+            }
+            const href = browse({ minecraft: game, project });
+            bars.push({ label: game, count, href });
+        }
+        return bars;
+    });
+    const byProject = $derived.by(() => {
+        const bars = [];
+        for (const row of data.projects) {
+            const count = version ? row.games[version] : row.count;
+            if (!count) {
+                continue;
+            }
+            const href = browse({ project: row.name, minecraft: version });
+            bars.push({ label: row.name, count, href });
+        }
+        return bars.sort((a, b) => b.count - a.count);
+    });
     const missing = $derived(data.missing.filter((item) => !type || item.type === type));
 
     function browse(filters: Record<string, string>) {
-        const params = new URLSearchParams();
-        for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+        const params = new SvelteURLSearchParams();
+        for (const [key, value] of Object.entries(filters)) {
+            if (value) {
+                params.set(key, value);
+            }
+        }
         return "/?" + params;
     }
 </script>
@@ -64,6 +77,20 @@
 <InfoPage page="statistics" languages={data.languages}>
     {#snippet children(ui)}
         {const m = $derived(ui.m)}
+        {#snippet metric(label: string, count: number)}
+            <div>
+                <dt>{label}</dt>
+                <dd>{ui.number(count)}</dd>
+            </div>
+        {/snippet}
+
+        {#snippet columnHeading(label: string, shortLabel: string)}
+            <th scope="col" aria-label={label} title={label}>
+                <span class="full-label">{label}</span>
+                <span class="short-label">{shortLabel}</span>
+            </th>
+        {/snippet}
+
         {#snippet bars(rows: { label: string; count: number; href: string }[])}
             {const max = $derived(Math.max(1, ...rows.map((row) => row.count)))}
             <div class="scroll bars">
@@ -81,19 +108,19 @@
             <h1>{m.statistics}</h1>
             <p>{m.statsHelp}</p>
             <dl class="summary">
-                {#each [[m.rules, data.total], [m.projectsTotal, data.projects.length], [m.definitions, data.definitions], [m.duplicates, data.duplicates.length]] as item}
-                    <div>
-                        <dt>{item[0]}</dt>
-                        <dd>{ui.number(Number(item[1]))}</dd>
-                    </div>
-                {/each}
+                {@render metric(m.rules, data.total)}
+                {@render metric(m.projectsTotal, data.projects.length)}
+                {@render metric(m.definitions, data.definitions)}
+                {@render metric(m.duplicates, data.duplicates.length)}
             </dl>
             <div class="panels">
                 <section>
                     <h2>{m.byProject}</h2>
                     <select aria-label={m.byProject} bind:value={version}>
                         <option value="">{m.allVersions}</option>
-                        {#each data.versions as game}<option value={game}>Minecraft {game}</option>{/each}
+                        {#each data.versions as game (game)}<option value={game}>
+                                Minecraft {game}
+                            </option>{/each}
                     </select>
                     {@render bars(byProject)}
                 </section>
@@ -101,7 +128,9 @@
                     <h2>{m.byVersion}</h2>
                     <select aria-label={m.byVersion} bind:value={project}>
                         <option value="">{m.allProjects}</option>
-                        {#each data.projects as row}<option value={row.name}>{row.name}</option>{/each}
+                        {#each data.projects as row (row.name)}<option value={row.name}>
+                                {row.name}
+                            </option>{/each}
                     </select>
                     {@render bars(byVersion)}
                 </section>
@@ -123,15 +152,9 @@
                             <thead>
                                 <tr>
                                     <th scope="col">{m.type}</th>
-                                    {#each [[m.required, m.requiredShort], [m.suggested, m.suggestedShort], [m.missingOptions, m.missingShort]] as labels}
-                                        <th scope="col" aria-label={labels[0]} title={labels[0]}>
-                                            <span class="full-label">{labels[0]}</span><span
-                                                class="short-label"
-                                            >
-                                                {labels[1]}
-                                            </span>
-                                        </th>
-                                    {/each}
+                                    {@render columnHeading(m.required, m.requiredShort)}
+                                    {@render columnHeading(m.suggested, m.suggestedShort)}
+                                    {@render columnHeading(m.missingOptions, m.missingShort)}
                                 </tr>
                             </thead>
                             <tbody>
@@ -156,7 +179,7 @@
                                                 </a>
                                             </div>
                                         </th>
-                                        {#each optionColumns as kind}
+                                        {#each optionColumns as kind (kind)}
                                             <td>{ui.number(row[kind].length)}</td>
                                         {/each}
                                         <td>
@@ -172,11 +195,11 @@
                                     {#if open}
                                         <tr class="option-values">
                                             <td colspan="4">
-                                                {#each optionColumns as kind}
+                                                {#each optionColumns as kind (kind)}
                                                     {#if row[kind].length}
                                                         <strong>{m[kind]}</strong>
                                                         <ul aria-label={m[kind]}>
-                                                            {#each row[kind] as value}
+                                                            {#each row[kind] as value (value)}
                                                                 <li>
                                                                     <code>
                                                                         {displayValue(value, m.unknown)}
@@ -213,7 +236,7 @@
                     </select>
                     <div class="scroll links">
                         {#if showFolded}
-                            {#each data.folded as row}
+                            {#each data.folded as row (row)}
                                 <a
                                     data-sveltekit-reload
                                     href={browse({ name: row.name, strict: "1", project: row.project })}
@@ -223,7 +246,7 @@
                                 </a>
                             {/each}
                         {:else}
-                            {#each data.duplicates as row}
+                            {#each data.duplicates as row (row.name)}
                                 <a data-sveltekit-reload href={browse({ name: row.name, strict: "1" })}>
                                     <span>{row.name}<small>{row.owners.join(" · ")}</small></span>
                                     <strong>{ui.number(row.owners.length)}</strong>
@@ -236,12 +259,14 @@
                     <h2>{m.missingOptions} <span class="count">{ui.number(missing.length)}</span></h2>
                     <select aria-label={m.missingOptions} bind:value={type}>
                         <option value="">{m.allTypes}</option>
-                        {#each data.types.filter((row) => row.missing) as row}<option value={row.type}>
+                        {#each data.types.filter((row) => row.missing) as row (row.type)}<option
+                                value={row.type}
+                            >
                                 {row.type}
                             </option>{/each}
                     </select>
                     <div class="scroll links">
-                        {#each missing as rule}
+                        {#each missing as rule (rule.id)}
                             <a data-sveltekit-reload href={rulePath(rule.id)}>
                                 <span>
                                     {rule.name}<small>
@@ -259,6 +284,11 @@
 </InfoPage>
 
 <style>
+    tbody a {
+        position: relative;
+        z-index: 1;
+    }
+
     .back,
     .scroll a {
         display: flex;
@@ -366,15 +396,6 @@
         overflow-wrap: anywhere;
     }
 
-    .scroll a:hover,
-    .scroll a:focus-visible {
-        background: var(--wash);
-    }
-
-    .scroll a:focus-visible {
-        outline-offset: -3px;
-    }
-
     small {
         display: block;
         font-size: 13px;
@@ -417,11 +438,6 @@
         padding: 10px;
     }
 
-    th:first-child {
-        text-align: left;
-        width: 40%;
-    }
-
     .short-label {
         display: none;
     }
@@ -446,6 +462,11 @@
         font-weight: 700;
     }
 
+    th:first-child {
+        text-align: left;
+        width: 40%;
+    }
+
     .wide select {
         max-width: 320px;
     }
@@ -466,20 +487,11 @@
         position: relative;
     }
 
-    tbody a {
-        position: relative;
-        z-index: 1;
-    }
-
     .expand-type::after {
         content: "";
         position: absolute;
         inset: 0;
         cursor: pointer;
-    }
-
-    tbody tr:has(.expand-type:hover, .expand-type:focus-visible) {
-        background: var(--wash);
     }
 
     .expand-type {
@@ -536,14 +548,14 @@
         border: 1px solid var(--line);
     }
 
-    .option-values code {
-        white-space: pre-wrap;
-        font-size: 13px;
-    }
-
     th code {
         font-size: 13px;
         font-weight: 500;
+    }
+
+    .option-values code {
+        white-space: pre-wrap;
+        font-size: 13px;
     }
 
     .scroll table a {
@@ -556,6 +568,19 @@
     tr + tr,
     .links a + a {
         border-top: 1px solid var(--line);
+    }
+
+    .scroll a:hover,
+    .scroll a:focus-visible {
+        background: var(--wash);
+    }
+
+    .scroll a:focus-visible {
+        outline-offset: -3px;
+    }
+
+    tbody tr:has(.expand-type:hover, .expand-type:focus-visible) {
+        background: var(--wash);
     }
 
     @media (max-width: 760px) {

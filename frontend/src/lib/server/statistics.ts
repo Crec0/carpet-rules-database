@@ -3,9 +3,27 @@ import { supportedVersions, versionRanges, type RuleCard } from "../catalog";
 const order = new Intl.Collator("en", { numeric: true });
 function choices(values: Set<string>) {
     const list = [...values];
-    return list.every((value) => value.trim() && Number.isFinite(Number(value)))
-        ? list.sort((a, b) => Number(a) - Number(b))
-        : list.sort(order.compare);
+    const numeric = list.every((value) => value.trim() && Number.isFinite(Number(value)));
+    if (numeric) {
+        return list.sort((a, b) => Number(a) - Number(b));
+    }
+    return list.sort(order.compare);
+}
+
+// Equivalent decimal spellings (1 and 1.0) describe one numeric choice.
+function optionLabel(type: string, value: string) {
+    if (type !== "float" && type !== "double") {
+        return value;
+    }
+    if (!value.trim()) {
+        return value;
+    }
+
+    const number = Number(value);
+    if (!Number.isFinite(number)) {
+        return value;
+    }
+    return Object.is(number, -0) ? "-0" : String(number);
 }
 
 // Count each project/name once per game, even when two definitions overlap.
@@ -27,12 +45,16 @@ export function statistics(cards: RuleCard[], projectName: (repo: string) => str
         owners.push(project);
         names.set(card.name, owners);
         const variants = [card, ...(card.variants ?? [])];
-        if (variants.length > 1) folded.push({ name: card.name, project, count: variants.length });
+        if (variants.length > 1) {
+            folded.push({ name: card.name, project, count: variants.length });
+        }
         definitions += variants.length;
         const supported = new Set<string>();
         for (const rule of variants) {
             const compatible = supportedVersions(rule);
-            for (const version of compatible) supported.add(version);
+            for (const version of compatible) {
+                supported.add(version);
+            }
             const { type } = rule;
             const counts = types.get(type) ?? {
                 required: new Set<string>(),
@@ -41,11 +63,8 @@ export function statistics(cards: RuleCard[], projectName: (repo: string) => str
             };
             if (rule.options?.length) {
                 const choices = rule.strict ? counts.required : counts.suggested;
-                const numeric = rule.type === "float" || rule.type === "double";
                 for (const option of rule.options) {
-                    // Equivalent decimal spellings (1 and 1.0) describe one numeric choice.
-                    const n = numeric && option.trim() ? Number(option) : NaN;
-                    choices.add(Number.isFinite(n) ? (Object.is(n, -0) ? "-0" : String(n)) : option);
+                    choices.add(optionLabel(type, option));
                 }
             } else {
                 counts.missing++;
@@ -64,14 +83,30 @@ export function statistics(cards: RuleCard[], projectName: (repo: string) => str
             games[game] = (games[game] ?? 0) + 1;
         }
     }
-    const duplicates = Array.from(names, ([name, owners]) => ({ name, owners }))
-        .filter((item) => item.owners.length > 1)
-        .sort((a, b) => b.owners.length - a.owners.length || order.compare(a.name, b.name));
+    const duplicates = [];
+    for (const [name, owners] of names) {
+        if (owners.length > 1) {
+            duplicates.push({ name, owners });
+        }
+    }
+    duplicates.sort((a, b) => b.owners.length - a.owners.length || order.compare(a.name, b.name));
     folded.sort(
         (a, b) => b.count - a.count || order.compare(a.name, b.name) || order.compare(a.project, b.project)
     );
-    const total = (item: { required: string[]; suggested: string[]; missing: number }) =>
-        item.required.length + item.suggested.length + item.missing;
+    const projectRows = [...projects.values()];
+    projectRows.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+    const typeRows = Array.from(types, ([type, row]) => ({
+        type,
+        required: choices(row.required),
+        suggested: choices(row.suggested),
+        missing: row.missing
+    }));
+    function total(row: (typeof typeRows)[number]) {
+        return row.required.length + row.suggested.length + row.missing;
+    }
+    typeRows.sort((a, b) => total(b) - total(a) || a.type.localeCompare(b.type));
+
     return {
         total: cards.length,
         definitions,
@@ -79,12 +114,7 @@ export function statistics(cards: RuleCard[], projectName: (repo: string) => str
         folded,
         duplicates,
         missing,
-        projects: [...projects.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
-        types: Array.from(types, ([type, row]) => ({
-            type,
-            required: choices(row.required),
-            suggested: choices(row.suggested),
-            missing: row.missing
-        })).sort((a, b) => total(b) - total(a) || a.type.localeCompare(b.type))
+        projects: projectRows,
+        types: typeRows
     };
 }
