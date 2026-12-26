@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     kotlin("jvm") version "2.4.21"
     id("com.gradleup.shadow") version "9.6.1"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     application
 }
 
@@ -17,6 +18,10 @@ repositories {
 
 application {
     mainClass.set("dev.crec.generator.MainKt")
+}
+
+ktlint {
+    version.set("1.8.0")
 }
 
 kotlin {

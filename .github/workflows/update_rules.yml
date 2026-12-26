@@ -42,8 +42,8 @@ jobs:
                   key: metadata-v3-${{ hashFiles('generator/src/main/kotlin/dev/crec/generator/processor/**') }}-
                   restore-keys: metadata-v3-${{ hashFiles('generator/src/main/kotlin/dev/crec/generator/processor/**') }}-
 
-            - name: Test and validate the catalog
-              run: bash gradlew --build-cache test run --args="--validate"
+            - name: Lint and test the generator and validate the catalog
+              run: bash gradlew --build-cache check run --args="--validate"
 
             - name: Scan the latest stable releases
               env:
