@@ -9,7 +9,7 @@ class TemporaryJars(
         request(asset.downloadUrl).use { response ->
             file.outputStream().use { response.body.byteStream().copyTo(it) }
         }
-    }
+    },
 ) : AutoCloseable {
     private val jars = mutableMapOf<String, File>()
 
@@ -27,7 +27,9 @@ class TemporaryJars(
         }
 
     override fun close() {
-        for (file in jars.values) if (!file.delete()) file.deleteOnExit()
+        for (file in jars.values) {
+            if (!file.delete()) file.deleteOnExit()
+        }
         jars.clear()
     }
 }

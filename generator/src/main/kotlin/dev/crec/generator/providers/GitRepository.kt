@@ -1,13 +1,21 @@
 package dev.crec.generator.providers
 
 import dev.crec.generator.config.CarpetExtension
-import dev.crec.generator.config.PublicationSource.*
+import dev.crec.generator.config.PublicationSource.CODEBERG
+import dev.crec.generator.config.PublicationSource.GITHUB
+import dev.crec.generator.config.PublicationSource.GITLAB
 import java.io.File
 import java.net.URLEncoder
 
-private data class Commit(val sha: String? = null, val id: String? = null)
+private data class Commit(
+    val sha: String? = null,
+    val id: String? = null,
+)
 
-internal class GitRepository(project: CarpetExtension, private val repo: String = project.repo) {
+internal class GitRepository(
+    project: CarpetExtension,
+    private val repo: String = project.repo,
+) {
     private val host = requireNotNull(project.repositoryHost)
     val api =
         when (host) {
@@ -45,7 +53,10 @@ internal class GitRepository(project: CarpetExtension, private val repo: String 
         }
 }
 
-internal fun <T> withSourceArchive(url: String, parse: (File) -> T): T {
+internal fun <T> withSourceArchive(
+    url: String,
+    parse: (File) -> T,
+): T {
     val file = File.createTempFile("carpet-source-", ".zip")
     try {
         request(url).use { response ->
@@ -64,6 +75,8 @@ internal fun <T> withSourceArchive(url: String, parse: (File) -> T): T {
         }
         return parse(file)
     } finally {
-        if (!file.delete()) file.deleteOnExit()
+        if (!file.delete()) {
+            file.deleteOnExit()
+        }
     }
 }

@@ -7,17 +7,26 @@ import java.security.MessageDigest
 import java.time.Instant
 
 internal fun String.cacheKey(): String =
-    java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(toByteArray()))
+    java.util.HexFormat
+        .of()
+        .formatHex(MessageDigest.getInstance("SHA-256").digest(toByteArray()))
 
 /** Git hosting APIs lack game tags. Retain predicates and opaque asset keys only. */
-class CompatibilityIndex(private val file: File) {
-    data class Scan(val key: String, val requirements: List<String>)
+class CompatibilityIndex(
+    private val file: File,
+) {
+    data class Scan(
+        val key: String,
+        val requirements: List<String>,
+    )
 
     private val adapter = moshi.adapter(Array<Scan>::class.java)
     private val entries =
-        if (file.exists())
+        if (file.exists()) {
             requireNotNull(adapter.fromJson(file.readText())).associateByTo(linkedMapOf()) { it.key }
-        else linkedMapOf()
+        } else {
+            linkedMapOf()
+        }
 
     fun resolve(
         assets: List<ReleaseAsset>,
@@ -33,7 +42,8 @@ class CompatibilityIndex(private val file: File) {
 
         val ordered = assets.sortedByDescending { Instant.parse(it.published) }
         // An old release may gain a new asset. Backfill unseen jars within the same per-run budget.
-        for (asset in ordered.asSequence().filter { key(it) !in entries }.take(limit)) {
+        val unseen = ordered.asSequence().filter { key(it) !in entries }
+        for (asset in unseen.take(limit)) {
             val scan = Scan(key(asset), fabricRequirements(jars.get(asset)))
             entries[scan.key] = scan
         }

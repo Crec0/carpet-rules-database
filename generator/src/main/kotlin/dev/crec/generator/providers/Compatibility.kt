@@ -1,20 +1,23 @@
 package dev.crec.generator.providers
 
 import dev.crec.generator.processor.json
+import net.fabricmc.loader.api.Version
+import net.fabricmc.loader.api.metadata.version.VersionPredicate
 import java.io.File
 import java.time.Instant
 import java.util.zip.ZipFile
-import net.fabricmc.loader.api.Version
-import net.fabricmc.loader.api.metadata.version.VersionPredicate
 
-private data class Game(val version: String, val version_type: String)
+private data class Game(
+    val version: String,
+    val version_type: String,
+)
 
 val stableGames by lazy {
-    fetch<Array<Game>>("https://api.modrinth.com/v2/tag/game_version")
-        .filter { it.version_type == "release" }
-        .map { it.version }
-        .toSet()
-        .also { check(it.isNotEmpty()) }
+    val games = fetch<Array<Game>>("https://api.modrinth.com/v2/tag/game_version")
+    val releases = games.filter { it.version_type == "release" }
+    val versions = releases.mapTo(linkedSetOf()) { it.version }
+    check(versions.isNotEmpty())
+    versions
 }
 
 private val preview =
@@ -22,17 +25,23 @@ private val preview =
 
 fun ReleaseAsset.isStable() = !preview.containsMatchIn(version) && !preview.containsMatchIn(file)
 
-fun latest(releases: List<ReleaseAsset>, stable: Set<String>): List<ReleaseAsset> {
+fun latest(
+    releases: List<ReleaseAsset>,
+    stable: Set<String>,
+): List<ReleaseAsset> {
+    val newestFirst =
+        compareByDescending<ReleaseAsset> { Instant.parse(it.published) }
+            .thenBy { it.downloadUrl }
+    val candidates = releases.filter { it.isStable() }.sortedWith(newestFirst)
     val claimed = hashSetOf<String>()
-    return releases
-        .filter { it.isStable() }
-        .sortedWith(
-            compareByDescending<ReleaseAsset> { Instant.parse(it.published) }.thenBy { it.downloadUrl }
-        )
-        .mapNotNull { release ->
-            val games = release.minecraft.filter { it in stable && claimed.add(it) }
-            if (games.isEmpty()) null else release.copy(minecraft = games)
+    val selected = mutableListOf<ReleaseAsset>()
+    for (release in candidates) {
+        val games = release.minecraft.filter { it in stable && claimed.add(it) }
+        if (games.isNotEmpty()) {
+            selected.add(release.copy(minecraft = games))
         }
+    }
+    return selected
 }
 
 fun fabricRequirements(file: File): List<String> =
@@ -43,14 +52,18 @@ fun fabricRequirements(file: File): List<String> =
 
 internal fun fabricRequirements(text: String): List<String> {
     val mod = json.fromJson(text) as? Map<*, *>
-    return when (val mc = (mod?.get("depends") as? Map<*, *>)?.get("minecraft")) {
+    val dependencies = mod?.get("depends") as? Map<*, *>
+    return when (val mc = dependencies?.get("minecraft")) {
         is String -> listOf(mc)
         is List<*> -> mc.filterIsInstance<String>()
         else -> emptyList()
     }
 }
 
-fun compatible(requirements: List<String>, games: Set<String>): List<String> {
+fun compatible(
+    requirements: List<String>,
+    games: Set<String>,
+): List<String> {
     val predicates = requirements.mapNotNull { runCatching { VersionPredicate.parse(it) }.getOrNull() }
     return games.filter { game -> predicates.any { it.test(Version.parse(game)) } }
 }
