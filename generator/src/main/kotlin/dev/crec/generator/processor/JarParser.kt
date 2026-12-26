@@ -2,7 +2,13 @@ package dev.crec.generator.processor
 
 import dev.crec.generator.config.CarpetExtension
 import java.io.File
-import java.lang.classfile.*
+import java.lang.classfile.AnnotationValue
+import java.lang.classfile.Attributes
+import java.lang.classfile.ClassFile
+import java.lang.classfile.ClassModel
+import java.lang.classfile.CodeModel
+import java.lang.classfile.Instruction
+import java.lang.classfile.Opcode
 import java.lang.classfile.instruction.ConstantInstruction
 import java.lang.classfile.instruction.FieldInstruction
 import java.lang.classfile.instruction.InvokeInstruction
@@ -23,7 +29,13 @@ data class Rule(
     val translations: List<RuleTranslation> = emptyList(),
 )
 
-data class Parsed(val version: String?, val rules: List<Rule>)
+data class Parsed(
+    val version: String?,
+    val rules: List<Rule>,
+)
+
+internal fun defaultOptions(type: String): List<String> =
+    if (type == "boolean") listOf("true", "false") else emptyList()
 
 // An enum can only accept its declared constants, even with lenient string validation.
 internal fun Rule.withEnumOptions(constants: List<String>): Rule =
@@ -40,16 +52,15 @@ private fun AnnotationValue.strings(): List<String> =
 
 internal val boxedTypes =
     listOf(
-            Boolean::class,
-            Byte::class,
-            Short::class,
-            Int::class,
-            Long::class,
-            Float::class,
-            Double::class,
-            Char::class,
-        )
-        .associate { it.javaObjectType.simpleName to requireNotNull(it.javaPrimitiveType) }
+        Boolean::class,
+        Byte::class,
+        Short::class,
+        Int::class,
+        Long::class,
+        Float::class,
+        Double::class,
+        Char::class,
+    ).associate { it.javaObjectType.simpleName to requireNotNull(it.javaPrimitiveType) }
 
 // The enclosing settings class can change between releases. Keep the full JVM
 // descriptor for class lookup, but use the same simple name as the source parser.
@@ -62,13 +73,19 @@ internal fun ruleType(type: String): String {
 internal fun primitiveDefault(type: String): String? =
     when (type) {
         "boolean" -> "false"
+
         "byte",
         "short",
         "int",
-        "long" -> "0"
+        "long",
+        -> "0"
+
         "float",
-        "double" -> "0.0"
+        "double",
+        -> "0.0"
+
         "char" -> "\u0000"
+
         else -> null
     }
 
@@ -77,12 +94,17 @@ internal fun ClassModel.enumOptions(): List<String> =
         .filter { it.flags().flagsMask() and ClassFile.ACC_ENUM != 0 }
         .map { it.fieldName().stringValue().lowercase() }
 
-internal class EnumOptions(private val zip: ZipFile, private val external: Map<String, List<String>>) {
+internal class EnumOptions(
+    private val zip: ZipFile,
+    private val external: Map<String, List<String>>,
+) {
     private val cache = mutableMapOf<ClassDesc, List<String>>()
 
     operator fun get(type: ClassDesc): List<String> =
         cache.getOrPut(type) {
-            if (!type.isClassOrInterface || type.packageName() == "java.lang") return@getOrPut emptyList()
+            if (!type.isClassOrInterface || type.packageName() == "java.lang") {
+                return@getOrPut emptyList()
+            }
             val path = type.descriptorString().removePrefix("L").removeSuffix(";")
             val entry = zip.getEntry("$path.class") ?: return@getOrPut external[path].orEmpty()
             val model = ClassFile.of().parse(zip.getInputStream(entry).use { it.readBytes() })
@@ -90,7 +112,11 @@ internal class EnumOptions(private val zip: ZipFile, private val external: Map<S
         }
 }
 
-internal fun fieldLiteral(type: String, literal: String?, choices: List<String> = emptyList()): String? =
+internal fun fieldLiteral(
+    type: String,
+    literal: String?,
+    choices: List<String> = emptyList(),
+): String? =
     when {
         choices.isNotEmpty() -> literal?.lowercase()?.takeIf { it in choices }
         type == "boolean" -> booleanLiteral(literal)
@@ -99,7 +125,7 @@ internal fun fieldLiteral(type: String, literal: String?, choices: List<String> 
     }
 
 internal fun InvokeInstruction.boxes(
-    fieldType: String = typeSymbol().returnType().descriptorString()
+    fieldType: String = typeSymbol().returnType().descriptorString(),
 ): Boolean {
     val owner = owner().asInternalName()
     if (!owner.startsWith("java/lang/")) return false
@@ -113,46 +139,61 @@ internal fun InvokeInstruction.boxes(
 internal fun booleanLiteral(value: String?) =
     when (value) {
         "0",
-        "FALSE" -> "false"
+        "FALSE",
+        -> "false"
+
         "1",
-        "TRUE" -> "true"
+        "TRUE",
+        -> "true"
+
         else -> null
     }
 
+internal fun ClassModel.staticInitializer(): CodeModel? {
+    val method = methods().firstOrNull { it.methodName().equalsString("<clinit>") }
+    return method?.code()?.orElse(null)
+}
+
+private fun assignedLiteral(instruction: Instruction?): String? {
+    if (instruction is ConstantInstruction) {
+        return instruction.constantValue()?.toString()
+    }
+    if (instruction !is FieldInstruction || instruction.opcode() != Opcode.GETSTATIC) return null
+
+    // Enum constants are static fields whose declared type is the enclosing enum.
+    val ownerType = "L" + instruction.owner().asInternalName() + ";"
+    if (instruction.type().stringValue() != ownerType) return null
+    return instruction.name().stringValue()
+}
+
 // Read only direct assignments. Never load mod classes or invoke their initializers.
-private fun defaults(model: ClassModel): Map<String, String?> = buildMap {
+private fun defaults(model: ClassModel): Map<String, String?> {
+    val code = model.staticInitializer() ?: return emptyMap()
+    val owner = model.thisClass().asInternalName()
+    val values = mutableMapOf<String, String?>()
     var beforePrevious: Instruction? = null
     var previous: Instruction? = null
-    model
-        .methods()
-        .firstOrNull { it.methodName().equalsString("<clinit>") }
-        ?.code()
-        ?.orElse(null)
-        ?.forEach { ins ->
-            if (ins !is Instruction) return@forEach
-            if (
-                ins is FieldInstruction &&
-                    ins.opcode() == Opcode.PUTSTATIC &&
-                    ins.owner().asInternalName() == model.thisClass().asInternalName()
-            ) {
-                val type = ins.type().stringValue()
-                val call = previous
-                val prior = if (call is InvokeInstruction && call.boxes(type)) beforePrevious else call
-                val literal =
-                    when {
-                        prior is ConstantInstruction -> prior.constantValue()?.toString()
-                        prior is FieldInstruction &&
-                            prior.opcode() == Opcode.GETSTATIC &&
-                            prior.type().stringValue() == "L" + prior.owner().asInternalName() + ";" ->
-                            prior.name().stringValue()
-
-                        else -> null
-                    }
-                put(ins.name().stringValue(), literal)
-            }
-            beforePrevious = previous
-            previous = ins
+    for (instruction in code) {
+        if (instruction !is Instruction) continue
+        if (
+            instruction is FieldInstruction &&
+            instruction.opcode() == Opcode.PUTSTATIC &&
+            instruction.owner().asInternalName() == owner
+        ) {
+            val boxed = previous is InvokeInstruction && previous.boxes(instruction.type().stringValue())
+            val literal = if (boxed) beforePrevious else previous
+            values[instruction.name().stringValue()] = assignedLiteral(literal)
         }
+        beforePrevious = previous
+        previous = instruction
+    }
+    return values
+}
+
+private fun CarpetExtension.usesFactory(path: String): Boolean {
+    if (parser != "rulefactory") return false
+    val className = path.substringAfterLast('/')
+    return settingsFiles.isEmpty() || settingsFiles.any { it.substringAfterLast('/') == className }
 }
 
 fun parseJar(
@@ -175,13 +216,7 @@ fun parseJar(
             val path = entry.name.removeSuffix(".class")
             if (!entry.name.endsWith(".class") || !project.isSettings(path)) continue
             val model = ClassFile.of().parse(zip.getInputStream(entry).use { it.readBytes() })
-            if (
-                project.parser == "rulefactory" &&
-                    (project.settingsFiles.isEmpty() ||
-                        project.settingsFiles.any {
-                            it.substringAfterLast('/') == path.substringAfterLast('/')
-                        })
-            ) {
+            if (project.usesFactory(path)) {
                 rules += factoryRules(model, lang, validators, project.rulesRoot, enums)
             }
             val values = defaults(model)
@@ -190,15 +225,12 @@ fun parseJar(
                     field.findAttribute(Attributes.runtimeVisibleAnnotations()).orElse(null)?.annotations()
                         ?: continue
 
-                fun java.lang.classfile.Annotation.simpleName() =
-                    classSymbol().displayName().substringAfterLast('$')
-
                 val ann =
-                    annotations.firstOrNull { it.simpleName() in project.annotations }
-                        ?: annotations.firstOrNull { it.simpleName() == "Rule" }
-                        ?: annotations.firstOrNull { it.simpleName().endsWith("Rule") }
-                        ?: continue
+                    project.ruleAnnotation(annotations) {
+                        it.classSymbol().displayName().substringAfterLast('$')
+                    } ?: continue
                 val attrs = ann.elements().associate { it.name().stringValue() to it.value().strings() }
+
                 fun attr(key: String) = attrs[key].orEmpty()
                 val id = field.fieldName().stringValue()
                 val name = attr("name").firstOrNull()?.ifBlank { id } ?: id
@@ -215,28 +247,35 @@ fun parseJar(
                     when {
                         // A recorded null means an assignment exists but could not be evaluated.
                         id in values -> fieldLiteral(type, values[id], choices)
+
                         constant != null -> fieldLiteral(type, constant.constant().constantValue().toString())
+
                         else -> primitiveDefault(declared.displayName())
                     }
-                rules +=
+                val validation = mutableListOf<String>()
+                for (element in ann.elements()) {
+                    val key = element.name().stringValue()
+                    if (key == "validate" || key == "validators") {
+                        validation += validators.describe(element.value())
+                    }
+                }
+                validation += lang.numbered("$root.additional")
+
+                val rule =
                     Rule(
-                            name,
+                        name = name,
+                        description =
                             lang["$root.desc"]?.takeIf { it.isNotBlank() } ?: attr("desc").firstOrNull(),
-                            type,
-                            default,
-                            attr("strict").firstOrNull() != "false",
-                            attr("categories").ifEmpty { attr("category") },
-                            attr("options").ifEmpty {
-                                if (type == "boolean") listOf("true", "false") else emptyList()
-                            },
-                            extras.ifEmpty { attr("extra") },
-                            ann.elements()
-                                .filter { it.name().stringValue() in setOf("validate", "validators") }
-                                .flatMap { validators.describe(it.value()) } +
-                                lang.numbered("$root.additional"),
-                            attr("conditions"),
-                        )
-                        .withEnumOptions(choices)
+                        type = type,
+                        value = default,
+                        strict = attr("strict").firstOrNull() != "false",
+                        categories = attr("categories").ifEmpty { attr("category") },
+                        options = attr("options").ifEmpty { defaultOptions(type) },
+                        extras = extras.ifEmpty { attr("extra") },
+                        validators = validation,
+                        conditions = attr("conditions"),
+                    )
+                rules += rule.withEnumOptions(choices)
             }
         }
         Parsed(metadata?.get("version")?.toString(), zip.localize(project, rules, lang))

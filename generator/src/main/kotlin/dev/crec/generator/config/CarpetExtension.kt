@@ -14,5 +14,17 @@ data class CarpetExtension(
     val sourceFallback: Boolean = false,
     val repositoryHost: PublicationSource? = source.takeIf { it.gitHost },
 ) {
+    internal fun <T> ruleAnnotation(
+        candidates: List<T>,
+        simpleName: (T) -> String,
+    ): T? {
+        // Explicit overrides take priority even when a standard annotation appears first.
+        val configured = candidates.firstOrNull { simpleName(it) in annotations }
+        if (configured != null) return configured
+
+        val standard = candidates.firstOrNull { simpleName(it) == "Rule" }
+        return standard ?: candidates.firstOrNull { simpleName(it).endsWith("Rule") }
+    }
+
     fun isSettings(path: String) = path.endsWith("Settings", true) || path in settingsFiles
 }

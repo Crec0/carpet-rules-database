@@ -1,14 +1,37 @@
 package dev.crec.generator.processor
 
-import com.sun.source.tree.*
+import com.sun.source.tree.AnnotationTree
+import com.sun.source.tree.AssignmentTree
+import com.sun.source.tree.BinaryTree
+import com.sun.source.tree.ClassTree
+import com.sun.source.tree.ExpressionTree
+import com.sun.source.tree.IdentifierTree
+import com.sun.source.tree.LiteralTree
+import com.sun.source.tree.MemberSelectTree
+import com.sun.source.tree.MethodInvocationTree
+import com.sun.source.tree.MethodTree
+import com.sun.source.tree.NewArrayTree
+import com.sun.source.tree.NewClassTree
+import com.sun.source.tree.ParenthesizedTree
+import com.sun.source.tree.ReturnTree
+import com.sun.source.tree.Tree
+import com.sun.source.tree.TypeCastTree
+import com.sun.source.tree.UnaryTree
+import com.sun.source.tree.VariableTree
 import com.sun.source.util.JavacTask
 import dev.crec.generator.config.CarpetExtension
 import java.net.URI
 import javax.lang.model.element.Modifier
-import javax.tools.*
+import javax.tools.Diagnostic
+import javax.tools.DiagnosticCollector
+import javax.tools.JavaFileObject
+import javax.tools.SimpleJavaFileObject
+import javax.tools.ToolProvider
 
-private class JavaText(index: Int, private val text: String) :
-    SimpleJavaFileObject(URI.create("string:///Source$index.java"), JavaFileObject.Kind.SOURCE) {
+private class JavaText(
+    index: Int,
+    private val text: String,
+) : SimpleJavaFileObject(URI.create("string:///Source$index.java"), JavaFileObject.Kind.SOURCE) {
     override fun getCharContent(ignoreEncodingErrors: Boolean) = text
 }
 
@@ -25,9 +48,15 @@ internal fun parseJavaSources(
     val sources = files.values.mapIndexed(::JavaText)
     val classes = mutableListOf<ClassTree>()
     val settings = mutableListOf<ClassTree>()
-    fun collect(tree: ClassTree, selected: Boolean) {
+
+    fun collect(
+        tree: ClassTree,
+        selected: Boolean,
+    ) {
         classes += tree
-        if (selected) settings += tree
+        if (selected) {
+            settings += tree
+        }
         tree.members.filterIsInstance<ClassTree>().forEach { collect(it, selected) }
     }
     if (sources.isEmpty()) return emptyList()
@@ -48,21 +77,23 @@ internal fun parseJavaSources(
         }
     }
     val index = SourceIndex(classes, lang, external, externalEnums)
-    return settings
-        .flatMap { owner ->
-            owner.members.filterIsInstance<VariableTree>().mapNotNull { field ->
-                val annotations = field.modifiers.annotations
-                fun AnnotationTree.name() = annotationType.toString().substringAfterLast('.')
-                val annotation =
-                    annotations.firstOrNull { it.name() in project.annotations }
-                        ?: annotations.firstOrNull { it.name() == "Rule" }
-                        ?: annotations.firstOrNull { it.name().endsWith("Rule") }
-                        ?: return@mapNotNull null
-                index.rule(project, owner, field, annotation)
-            }
+    val rules = linkedSetOf<Rule>()
+    for (owner in settings) {
+        for (field in owner.members.filterIsInstance<VariableTree>()) {
+            val annotation =
+                project.ruleAnnotation(field.modifiers.annotations) {
+                    it.annotationType.toString().substringAfterLast('.')
+                } ?: continue
+            rules += index.rule(project, owner, field, annotation)
         }
-        .distinct()
+    }
+    return rules.toList()
 }
+
+private data class Constant(
+    val owner: ClassTree,
+    val field: VariableTree,
+)
 
 private class SourceIndex(
     classes: List<ClassTree>,
@@ -72,28 +103,67 @@ private class SourceIndex(
 ) {
     private val types = classes.groupBy { it.simpleName.toString() }
     private val constants =
-        classes
-            .flatMap { owner ->
-                owner.members
-                    .filterIsInstance<VariableTree>()
-                    .filter { Modifier.FINAL in it.modifiers.flags && it.initializer != null }
-                    .map { owner to it }
+        buildList {
+            for (owner in classes) {
+                for (field in owner.members.filterIsInstance<VariableTree>()) {
+                    if (Modifier.FINAL in field.modifiers.flags && field.initializer != null) {
+                        add(Constant(owner, field))
+                    }
+                }
             }
-            .groupBy { it.second.name.toString() }
+        }.groupBy { it.field.name.toString() }
 
-    private fun value(expr: ExpressionTree?, owner: ClassTree, depth: Int = 0): String? {
+    private fun constant(
+        expr: ExpressionTree,
+        owner: ClassTree,
+        depth: Int,
+    ): String? {
+        val name = expr.toString().substringAfterLast('.')
+        val qualifier = (expr as? MemberSelectTree)?.expression?.toString()?.substringAfterLast('.')
+        if (qualifier == "Boolean" && "Boolean" !in types && name in setOf("TRUE", "FALSE")) {
+            return name.lowercase()
+        }
+
+        val candidates = constants[name].orEmpty()
+        val match =
+            if (qualifier != null) {
+                candidates.singleOrNull { it.owner.simpleName.toString() == qualifier }
+            } else {
+                candidates.singleOrNull { it.owner === owner } ?: candidates.singleOrNull()
+            }
+        if (match == null) return null
+        return value(match.field.initializer, match.owner, depth + 1)
+    }
+
+    private fun value(
+        expr: ExpressionTree?,
+        owner: ClassTree,
+        depth: Int = 0,
+    ): String? {
         if (depth > 12) return null
+
         fun resolve(arg: ExpressionTree) = value(arg, owner, depth + 1)
         return when (expr) {
-            is LiteralTree -> expr.value?.toString()
-            is ParenthesizedTree -> resolve(expr.expression)
+            is LiteralTree -> {
+                expr.value?.toString()
+            }
+
+            is ParenthesizedTree -> {
+                resolve(expr.expression)
+            }
+
             is TypeCastTree -> {
                 val raw = resolve(expr.expression) ?: return null
                 val target = expr.type.toString()
-                if (target == "boolean" || target == "String") return raw
+                if (target == "boolean" || target == "String") {
+                    return raw
+                }
                 val n: Number =
-                    if (expr.expression.kind == Tree.Kind.CHAR_LITERAL) raw.single().code
-                    else raw.toLongOrNull() ?: raw.toDoubleOrNull() ?: return null
+                    if (expr.expression.kind == Tree.Kind.CHAR_LITERAL) {
+                        raw.single().code
+                    } else {
+                        raw.toLongOrNull() ?: raw.toDoubleOrNull() ?: return null
+                    }
                 when (target) {
                     "byte" -> n.toInt().toByte()
                     "short" -> n.toInt().toShort()
@@ -105,6 +175,7 @@ private class SourceIndex(
                     else -> return null
                 }.toString()
             }
+
             is BinaryTree -> {
                 if (expr.kind != Tree.Kind.PLUS) return null
                 val left = resolve(expr.leftOperand) ?: return null
@@ -113,20 +184,14 @@ private class SourceIndex(
                 left + right
             }
 
-            is UnaryTree ->
+            is UnaryTree -> {
                 if (expr.kind == Tree.Kind.UNARY_MINUS) resolve(expr.expression)?.let { "-$it" } else null
+            }
+
             is IdentifierTree,
-            is MemberSelectTree -> {
-                val name = expr.toString().substringAfterLast('.')
-                val qualifier = (expr as? MemberSelectTree)?.expression?.toString()?.substringAfterLast('.')
-                if (qualifier == "Boolean" && "Boolean" !in types && name in setOf("TRUE", "FALSE"))
-                    return name.lowercase()
-                val candidates = constants[name].orEmpty()
-                val found =
-                    if (qualifier != null)
-                        candidates.singleOrNull { it.first.simpleName.toString() == qualifier }
-                    else candidates.singleOrNull { it.first === owner } ?: candidates.singleOrNull()
-                found?.let { value(it.second.initializer, it.first, depth + 1) }
+            is MemberSelectTree,
+            -> {
+                constant(expr, owner, depth)
             }
 
             is MethodInvocationTree -> {
@@ -143,7 +208,9 @@ private class SourceIndex(
                 interpolate(template, args.drop(1))
             }
 
-            else -> null
+            else -> {
+                null
+            }
         }
     }
 
@@ -169,67 +236,105 @@ private class SourceIndex(
             .singleOrNull() ?: translation(simple) ?: simple
     }
 
-    fun rule(project: CarpetExtension, owner: ClassTree, field: VariableTree, ann: AnnotationTree): Rule {
-        val attrs =
-            ann.arguments.filterIsInstance<AssignmentTree>().associate {
-                it.variable.toString() to it.expression
+    private fun enumChoices(
+        declaredType: String,
+        type: String,
+    ): List<String> {
+        if (declaredType !in types) {
+            val matches =
+                externalEnums.filterKeys {
+                    it.substringAfterLast('/').substringAfterLast('$') == declaredType
+                }
+            return matches.values.singleOrNull().orEmpty()
+        }
+
+        val declaration = types[declaredType]?.singleOrNull() ?: return emptyList()
+        if (declaration.kind != Tree.Kind.ENUM) {
+            return emptyList()
+        }
+        val choices = mutableListOf<String>()
+        for (field in declaration.members.filterIsInstance<VariableTree>()) {
+            if (field.initializer is NewClassTree && field.type.toString() == type) {
+                choices.add(field.name.toString().lowercase())
             }
+        }
+        return choices
+    }
+
+    private fun attributeValue(
+        expr: ExpressionTree,
+        owner: ClassTree,
+    ): String? {
+        if (expr is MemberSelectTree && expr.identifier.toString() == "class") {
+            return expr.expression.toString()
+        }
+        val resolved = value(expr, owner)
+        if (resolved != null) return resolved
+        return when (expr) {
+            is MemberSelectTree,
+            is IdentifierTree,
+            -> expr.toString().substringAfterLast('.')
+
+            else -> null
+        }
+    }
+
+    fun rule(
+        project: CarpetExtension,
+        owner: ClassTree,
+        field: VariableTree,
+        ann: AnnotationTree,
+    ): Rule {
+        val assignments = ann.arguments.filterIsInstance<AssignmentTree>()
+        val attrs = assignments.associate { it.variable.toString() to it.expression }
 
         fun attr(key: String): List<String> {
             val expr = attrs[key] ?: return emptyList()
-            return ((expr as? NewArrayTree)?.initializers ?: listOf(expr)).mapNotNull {
-                if (it is MemberSelectTree && it.identifier.toString() == "class") it.expression.toString()
-                else
-                    value(it, owner)
-                        ?: when (it) {
-                            is MemberSelectTree,
-                            is IdentifierTree -> it.toString().substringAfterLast('.')
-                            else -> null
-                        }
-            }
+            val items = (expr as? NewArrayTree)?.initializers ?: listOf(expr)
+            return items.mapNotNull { attributeValue(it, owner) }
         }
 
         val id = attr("name").firstOrNull()?.ifBlank { null } ?: field.name.toString()
         val root = lang.ruleRoot(project.rulesRoot, id)
+
         fun texts(key: String) = listOfNotNull(lang["$root.$key"]) + lang.numbered("$root.$key")
 
         val declaredType = field.type.toString().substringAfterLast('.')
         val type = ruleType(declaredType)
-        val enum = types[declaredType]?.singleOrNull()?.takeIf { it.kind == Tree.Kind.ENUM }
-        val choices =
-            enum
-                ?.members
-                ?.filterIsInstance<VariableTree>()
-                ?.filter { it.initializer is NewClassTree && it.type.toString() == type }
-                ?.map { it.name.toString().lowercase() }
-                ?: if (declaredType in types) emptyList()
-                else
-                    externalEnums
-                        .filterKeys {
-                            it.substringAfterLast('/').substringAfterLast('$') == declaredType
-                        }
-                        .values
-                        .singleOrNull()
-                        .orEmpty()
+        val choices = enumChoices(declaredType, type)
         val default =
             when {
-                field.initializer == null -> primitiveDefault(declaredType)
-                choices.isNotEmpty() ->
-                    field.initializer.toString().substringAfterLast('.').lowercase().takeIf { it in choices }
-                else -> value(field.initializer, owner)
+                field.initializer == null -> {
+                    primitiveDefault(declaredType)
+                }
+
+                choices.isNotEmpty() -> {
+                    field.initializer
+                        .toString()
+                        .substringAfterLast('.')
+                        .lowercase()
+                        .takeIf { it in choices }
+                }
+
+                else -> {
+                    value(field.initializer, owner)
+                }
             }
-        return Rule(
-                lang["$root.name"]?.takeIf { it.isNotBlank() } ?: id,
-                lang["$root.desc"]?.takeIf { it.isNotBlank() } ?: attr("desc").firstOrNull(),
-                type,
-                default,
-                attr("strict").firstOrNull() != "false",
-                attr("categories").ifEmpty { attr("category") }.map { it.lowercase() },
-                attr("options").ifEmpty { if (type == "boolean") listOf("true", "false") else emptyList() },
-                texts("extra").ifEmpty { attr("extra") },
-                ((attr("validate") + attr("validators")).map(::validator) + texts("additional")).distinct(),
-                attr("conditions"),
+        val categories = attr("categories").ifEmpty { attr("category") }
+        val validators = (attr("validate") + attr("validators")).map(::validator)
+        val rule =
+            Rule(
+                name = lang["$root.name"]?.takeIf { it.isNotBlank() } ?: id,
+                description = lang["$root.desc"]?.takeIf { it.isNotBlank() } ?: attr("desc").firstOrNull(),
+                type = type,
+                value = default,
+                strict = attr("strict").firstOrNull() != "false",
+                categories = categories.map { it.lowercase() },
+                options = attr("options").ifEmpty { defaultOptions(type) },
+                extras = texts("extra").ifEmpty { attr("extra") },
+                validators = (validators + texts("additional")).distinct(),
+                conditions = attr("conditions"),
             )
-            .withEnumOptions(choices)
+        return rule.withEnumOptions(choices)
     }
 }

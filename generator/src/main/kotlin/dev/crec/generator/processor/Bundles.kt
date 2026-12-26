@@ -14,11 +14,18 @@ fun parseRelease(
     file: File,
     libraries: ValidatorLibraries = ValidatorLibraries(),
 ): Map<ReleaseAsset, List<Rule>> {
-    fun read(jar: File, games: List<String>) =
-        if (project.isBaseMod) parseJar(project, jar).rules
-        else parseJar(project, jar, libraries.common(games), libraries.commonEnums(games)).rules
+    fun read(
+        jar: File,
+        games: List<String>,
+    ) = if (project.isBaseMod) {
+        parseJar(project, jar).rules
+    } else {
+        parseJar(project, jar, libraries.common(games), libraries.commonEnums(games)).rules
+    }
     val direct = read(file, release.minecraft)
-    if (direct.isNotEmpty()) return mapOf(release to direct)
+    if (direct.isNotEmpty()) {
+        return mapOf(release to direct)
+    }
     val remaining = release.minecraft.toMutableSet()
     val result = linkedMapOf<ReleaseAsset, List<Rule>>()
     ZipFile(file).use { zip ->
@@ -32,7 +39,11 @@ fun parseRelease(
             if (entry.size !in 1..64L * 1024 * 1024) continue
             val temp = File.createTempFile("nested", ".jar")
             try {
-                zip.getInputStream(entry).use { input -> temp.outputStream().use { input.copyTo(it) } }
+                zip.getInputStream(entry).use { input ->
+                    temp.outputStream().use { output ->
+                        input.copyTo(output)
+                    }
+                }
                 val versions = compatible(fabricRequirements(temp), remaining)
                 if (versions.isEmpty()) continue
                 val rules = read(temp, versions)
