@@ -20,7 +20,11 @@ export function lastAddition(history: string[], read: (sha: string) => string, s
         const rows: { repo: string; name: string }[] = JSON.parse(read(sha));
         const names = new Set(rows.map((row) => JSON.stringify([row.repo, row.name])));
         if (newer) {
-            for (const name of newer) if (!names.has(name)) return date;
+            for (const name of newer) {
+                if (!names.has(name)) {
+                    return date;
+                }
+            }
         }
         newer = names;
         date = timestamp;

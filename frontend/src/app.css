@@ -7,6 +7,7 @@
 }
 
 html {
+    scrollbar-gutter: stable;
     line-height: 1.5;
     -webkit-text-size-adjust: 100%;
 }
@@ -41,11 +42,6 @@ select {
     color: inherit;
     font: inherit;
     letter-spacing: inherit;
-}
-
-dialog {
-    padding: 0;
-    border: 0;
 }
 
 img,
@@ -104,10 +100,6 @@ body {
     background: var(--paper);
     color: var(--ink);
     font-size: 15px;
-}
-
-html {
-    scrollbar-gutter: stable;
 }
 
 body:has(dialog[open]) {
@@ -225,11 +217,6 @@ svg {
     pointer-events: none;
 }
 
-.language-picker select {
-    padding-left: 38px;
-    background-color: var(--surface);
-}
-
 .icon,
 .mobile-filter {
     height: 39px;
@@ -239,13 +226,6 @@ svg {
     background: var(--surface);
     color: var(--text);
     border-radius: var(--radius-control);
-}
-
-.icon:hover:not(:disabled),
-.mobile-filter:hover,
-.choice:hover {
-    background: var(--wash);
-    color: var(--brand);
 }
 
 .mobile-filter {
@@ -322,6 +302,11 @@ select {
 .search input::placeholder {
     color: var(--muted);
     opacity: 0.9;
+}
+
+footer select {
+    display: none;
+    width: auto;
 }
 
 .search:focus-within,
@@ -451,13 +436,13 @@ footer {
     padding: 3px;
 }
 
-.text-button:not(:disabled):hover {
-    text-decoration: underline;
-}
-
 .panel-title .text-button,
 .field-header .text-button {
     margin-left: auto;
+}
+
+.text-button:not(:disabled):hover {
+    text-decoration: underline;
 }
 
 .filter-body {
@@ -513,20 +498,6 @@ footer {
     font-variant-numeric: tabular-nums;
 }
 
-.version-choices button:hover {
-    background: var(--tint);
-}
-
-.version-choices button[aria-pressed="true"] {
-    background: var(--brand);
-    color: var(--surface);
-}
-
-.version-choices .empty-options,
-.version-choices .remove {
-    grid-column: 1 / -1;
-}
-
 @media (pointer: coarse) {
     .version-choices {
         height: 184px;
@@ -569,6 +540,10 @@ footer {
     box-shadow: none;
 }
 
+dialog .choice {
+    min-height: 42px;
+}
+
 .choice:focus-within {
     box-shadow: inset 0 0 0 2px var(--check);
 }
@@ -595,6 +570,11 @@ footer {
 .empty-options {
     font-size: 14px;
     padding: 10px 7px;
+}
+
+.version-choices .empty-options,
+.version-choices .remove {
+    grid-column: 1 / -1;
 }
 
 /* Results toolbar and pagination */
@@ -788,8 +768,8 @@ h1 {
     white-space: pre-line;
 }
 
-.rule-card p a,
-.release-dialog a {
+.release-dialog a,
+.rule-card p a {
     color: var(--brand);
     font-weight: 600;
     text-decoration: underline;
@@ -1007,12 +987,12 @@ dialog.release-dialog {
     font-weight: 700;
 }
 
-.release-list th:first-child {
-    width: 38%;
-}
-
 .release-list tbody th {
     font-weight: 600;
+}
+
+.release-list th:first-child {
+    width: 38%;
 }
 
 .release-list tr + tr > * {
@@ -1084,9 +1064,9 @@ footer {
     font-size: 14px;
 }
 
-footer select {
-    display: none;
-    width: auto;
+.language-picker select {
+    padding-left: 38px;
+    background-color: var(--surface);
 }
 
 .primary {
@@ -1131,10 +1111,6 @@ footer select {
     background: color-mix(in srgb, currentColor 11%, transparent);
 }
 
-.warning button:hover {
-    background: color-mix(in srgb, currentColor 20%, transparent);
-}
-
 @media (max-width: 540px) {
     .notice.warning {
         grid-template-columns: auto 1fr;
@@ -1164,6 +1140,8 @@ footer select {
 
 /* Mobile filter dialog */
 dialog {
+    padding: 0;
+    border: 0;
     background: var(--surface);
     color: var(--ink);
     margin: auto 0 0 auto;
@@ -1188,10 +1166,6 @@ dialog .filter-body {
     flex: 1;
 }
 
-dialog .choice {
-    min-height: 42px;
-}
-
 dialog .choices {
     height: 168px;
 }
@@ -1203,6 +1177,26 @@ dialog .choices {
 
 .apply button {
     width: 100%;
+}
+
+.warning button:hover {
+    background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.icon:hover:not(:disabled),
+.mobile-filter:hover,
+.choice:hover {
+    background: var(--wash);
+    color: var(--brand);
+}
+
+.version-choices button:hover {
+    background: var(--tint);
+}
+
+.version-choices button[aria-pressed="true"] {
+    background: var(--brand);
+    color: var(--surface);
 }
 
 /* Responsive layout */
@@ -1377,10 +1371,6 @@ dialog .choices {
 }
 
 @media (max-width: 470px) {
-    .page-options select {
-        display: none;
-    }
-
     footer > span {
         display: none;
     }
@@ -1396,6 +1386,10 @@ dialog .choices {
         flex: none;
         max-width: 100%;
         font-size: 14px;
+    }
+
+    .page-options select {
+        display: none;
     }
 
     .primary-search {

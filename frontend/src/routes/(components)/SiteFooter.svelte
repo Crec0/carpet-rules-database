@@ -9,7 +9,9 @@
     let now = $state<number | null>(null);
 
     onMount(() => {
-        if (!lastAdded) return;
+        if (!lastAdded) {
+            return;
+        }
         now = Date.now();
         const timer = setInterval(() => (now = Date.now()), 60_000);
         return () => clearInterval(timer);

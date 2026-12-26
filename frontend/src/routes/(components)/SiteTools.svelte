@@ -26,7 +26,7 @@
             value={language}
             onchange={(event) => select(event.currentTarget.value)}
         >
-            {#each languages as item}
+            {#each languages as item (item.code)}
                 <option value={item.code} lang={item.code.replace("_", "-")}>{item.label}</option>
             {/each}
         </select>
