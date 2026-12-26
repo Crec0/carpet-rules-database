@@ -2104,6 +2104,60 @@
       "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.57",
       "parsed": true,
       "status": "parsed"
+    },
+    "1.16.5": {
+      "selected": "1.4.34",
+      "id": "37043214",
+      "revision": "37043214",
+      "published": "2021-05-17T01:25:54Z",
+      "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.34",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.4": {
+      "selected": "1.4.34",
+      "id": "37043214",
+      "revision": "37043214",
+      "published": "2021-05-17T01:25:54Z",
+      "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.34",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.3": {
+      "selected": "1.4.34",
+      "id": "37043214",
+      "revision": "37043214",
+      "published": "2021-05-17T01:25:54Z",
+      "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.34",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.2": {
+      "selected": "1.4.34",
+      "id": "37043214",
+      "revision": "37043214",
+      "published": "2021-05-17T01:25:54Z",
+      "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.34",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.1": {
+      "selected": "1.4.34",
+      "id": "37043214",
+      "revision": "37043214",
+      "published": "2021-05-17T01:25:54Z",
+      "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.34",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16": {
+      "selected": "1.4.34",
+      "id": "37043214",
+      "revision": "37043214",
+      "published": "2021-05-17T01:25:54Z",
+      "url": "https://github.com/MultiCoreNetwork/carpet-redcraft-addons/releases/tag/1.4.34",
+      "parsed": true,
+      "status": "parsed"
     }
   },
   "RLLD576/Rober-Carpet": {
@@ -5363,6 +5417,105 @@
       "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/1.4.100",
       "parsed": true,
       "status": "parsed"
+    },
+    "1.18.2": {
+      "selected": "1.4.56",
+      "id": "50663682",
+      "revision": "50663682",
+      "published": "2021-11-30T18:30:27Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/1.4.56",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18.1": {
+      "selected": "1.4.56",
+      "id": "50663682",
+      "revision": "50663682",
+      "published": "2021-11-30T18:30:27Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/1.4.56",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18": {
+      "selected": "1.4.56",
+      "id": "50663682",
+      "revision": "50663682",
+      "published": "2021-11-30T18:30:27Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/1.4.56",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.17.1": {
+      "selected": "1.4.43",
+      "id": "39914757",
+      "revision": "39914757",
+      "published": "2021-07-08T04:22:50Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/1.4.43",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.17": {
+      "selected": "1.4.43",
+      "id": "39914757",
+      "revision": "39914757",
+      "published": "2021-07-08T04:22:50Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/1.4.43",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.5": {
+      "selected": "v1.4",
+      "id": "22004574",
+      "revision": "22004574",
+      "published": "2020-06-23T15:10:36Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.4": {
+      "selected": "v1.4",
+      "id": "22004574",
+      "revision": "22004574",
+      "published": "2020-06-23T15:10:36Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.3": {
+      "selected": "v1.4",
+      "id": "22004574",
+      "revision": "22004574",
+      "published": "2020-06-23T15:10:36Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.2": {
+      "selected": "v1.4",
+      "id": "22004574",
+      "revision": "22004574",
+      "published": "2020-06-23T15:10:36Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16.1": {
+      "selected": "v1.4",
+      "id": "22004574",
+      "revision": "22004574",
+      "published": "2020-06-23T15:10:36Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.16": {
+      "selected": "v1.4",
+      "id": "22004574",
+      "revision": "22004574",
+      "published": "2020-06-23T15:10:36Z",
+      "url": "https://github.com/gnembon/carpet-autoCraftingTable/releases/tag/v1.4",
+      "parsed": true,
+      "status": "parsed"
     }
   },
   "gnembon/carpet-extra": {
@@ -7100,6 +7253,51 @@
       "url": "https://github.com/luisch444/Hosting-luisch-Carpet/releases/tag/1.1.0",
       "parsed": true,
       "status": "parsed"
+    },
+    "1.17.1": {
+      "selected": "1.0.0",
+      "id": "56560764",
+      "revision": "56560764",
+      "published": "2022-02-11T23:54:38Z",
+      "url": "https://github.com/luisch444/Hosting-luisch-Carpet/releases/tag/1.0.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.17": {
+      "selected": "1.0.0",
+      "id": "56560764",
+      "revision": "56560764",
+      "published": "2022-02-11T23:54:38Z",
+      "url": "https://github.com/luisch444/Hosting-luisch-Carpet/releases/tag/1.0.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18.2": {
+      "selected": "1.0.0",
+      "id": "56560663",
+      "revision": "56560663",
+      "published": "2022-02-11T23:54:38Z",
+      "url": "https://github.com/luisch444/Hosting-luisch-Carpet/releases/tag/1.0.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18.1": {
+      "selected": "1.0.0",
+      "id": "56560663",
+      "revision": "56560663",
+      "published": "2022-02-11T23:54:38Z",
+      "url": "https://github.com/luisch444/Hosting-luisch-Carpet/releases/tag/1.0.0",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18": {
+      "selected": "1.0.0",
+      "id": "56560663",
+      "revision": "56560663",
+      "published": "2022-02-11T23:54:38Z",
+      "url": "https://github.com/luisch444/Hosting-luisch-Carpet/releases/tag/1.0.0",
+      "parsed": true,
+      "status": "parsed"
     }
   },
   "manyrandomthings/minitweaks": {
@@ -7444,6 +7642,96 @@
       "revision": "114259954",
       "published": "2023-06-25T12:06:38Z",
       "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v110.0-MC1.20.X",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.19.4": {
+      "selected": "v110.0-MC1.19.4",
+      "id": "114186276",
+      "revision": "114186276",
+      "published": "2023-06-24T19:55:06Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v110.0-MC1.19.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.19.3": {
+      "selected": "v110.0-MC1.19.4",
+      "id": "114186276",
+      "revision": "114186276",
+      "published": "2023-06-24T19:55:06Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v110.0-MC1.19.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.19.2": {
+      "selected": "v110.0-MC1.19.4",
+      "id": "114186276",
+      "revision": "114186276",
+      "published": "2023-06-24T19:55:06Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v110.0-MC1.19.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.19.1": {
+      "selected": "v110.0-MC1.19.4",
+      "id": "114186276",
+      "revision": "114186276",
+      "published": "2023-06-24T19:55:06Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v110.0-MC1.19.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.19": {
+      "selected": "v110.0-MC1.19.4",
+      "id": "114186276",
+      "revision": "114186276",
+      "published": "2023-06-24T19:55:06Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v110.0-MC1.19.4",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18.2": {
+      "selected": "v1.9.6-MC1.18.2",
+      "id": "72862149",
+      "revision": "72862149",
+      "published": "2022-07-27T16:24:48Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v1.9.6-MC1.18.2",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18.1": {
+      "selected": "v1.9.6-MC1.18.2",
+      "id": "72862149",
+      "revision": "72862149",
+      "published": "2022-07-27T16:24:48Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v1.9.6-MC1.18.2",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.18": {
+      "selected": "v1.9.6-MC1.18.2",
+      "id": "72862149",
+      "revision": "72862149",
+      "published": "2022-07-27T16:24:48Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v1.9.6-MC1.18.2",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.17.1": {
+      "selected": "v1.9.6",
+      "id": "68194767",
+      "revision": "68194767",
+      "published": "2022-06-11T15:38:22Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v1.9.6",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.17": {
+      "selected": "v1.9.6",
+      "id": "68194767",
+      "revision": "68194767",
+      "published": "2022-06-11T15:38:22Z",
+      "url": "https://github.com/mattymatty97/carpet-shadow/releases/tag/v1.9.6",
       "parsed": true,
       "status": "parsed"
     }
