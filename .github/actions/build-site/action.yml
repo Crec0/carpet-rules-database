@@ -1,4 +1,4 @@
-name: Build Carpet Rules
+name: Build the static site
 description: Validate the frontend and upload the static GitHub Pages artifact.
 
 outputs:
@@ -71,7 +71,8 @@ runs:
                   ${{ hashFiles('frontend/src/lib/server/preview-image.ts',
                                'frontend/static/favicon.png', 'frontend/bun.lockb') }}
               CONTENT: >-
-                  ${{ hashFiles('data/parsed_data.json', 'data/*.toml', 'frontend/src/lib/share.ts',
+                  ${{ hashFiles('data/parsed_data.json', 'data/*.toml', 'data/site.json',
+                               'frontend/src/lib/share.ts',
                                'frontend/src/lib/i18n/en_US.json', 'frontend/src/lib/catalog.ts',
                                'frontend/src/lib/server/rule-options.ts') }}
           run: |
@@ -90,9 +91,7 @@ runs:
           working-directory: frontend
           env:
               RULE_PREVIEW_CACHE: ${{ runner.temp }}/rule-previews
-          run: |
-              bun run build
-              cp ../CNAME build/CNAME
+          run: bun run build
 
         - name: Upload Pages artifact
           uses: actions/upload-pages-artifact@v5.0.0

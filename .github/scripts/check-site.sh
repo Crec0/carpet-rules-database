@@ -13,7 +13,7 @@ inputs=(
     data/parsed_data.json
     data/repos.toml
     data/rule-options.toml
-    CNAME
+    data/site.json
 )
 
 runs="repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs"

@@ -14,7 +14,7 @@ on:
             - "data/parsed_data.json"
             - "data/repos.toml"
             - "data/rule-options.toml"
-            - "CNAME"
+            - "data/site.json"
 
 permissions:
     contents: read
