@@ -11,7 +11,7 @@ internal fun String.cacheKey(): String =
         .of()
         .formatHex(MessageDigest.getInstance("SHA-256").digest(toByteArray()))
 
-/** Git hosting APIs lack game tags. Retain predicates and opaque asset keys only. */
+/** Git hosts omit Minecraft versions. Cache each JAR's dependency constraints by asset key. */
 class CompatibilityIndex(
     private val file: File,
 ) {
@@ -41,7 +41,7 @@ class CompatibilityIndex(
         }
 
         val ordered = assets.sortedByDescending { Instant.parse(it.published) }
-        // An old release may gain a new asset. Backfill unseen jars within the same per-run budget.
+        // Older releases can gain new JARs. Count them toward the same scan limit.
         val unseen = ordered.asSequence().filter { key(it) !in entries }
         for (asset in unseen.take(limit)) {
             val scan = Scan(key(asset), fabricRequirements(jars.get(asset)))

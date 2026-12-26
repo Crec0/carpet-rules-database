@@ -112,7 +112,7 @@ class ReleaseScanner(
             try {
                 val file = jars.get(release)
                 val parsed = parseRelease(project, release, file, libraries)
-                // Empty first scans are valid. An empty replacement must never certify old rows.
+                // A first scan can find no rules. A replacement must cover every version that already has rules.
                 val covered = parsed.keys.flatMap { it.minecraft }
                 val missing = release.minecraft.filter { it !in covered && database.hasGame(repo, it) }
                 check(missing.isEmpty()) { "No replacement rules for $missing" }

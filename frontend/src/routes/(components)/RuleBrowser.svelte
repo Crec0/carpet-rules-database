@@ -85,8 +85,7 @@
         };
     });
 
-    // The prerendered page already contains the visible cards and their releases.
-    // Keep the full search index off the critical path for ordinary visits.
+    // The initial HTML includes cards and releases, so browsing can start without the search index.
     function prepareSearch() {
         if (app.status === "idle") {
             void app.load(controller.signal);
@@ -142,8 +141,7 @@
         }
         previous = app.status === "failed" && app.query ? "" : key;
         const target = browseTarget();
-        // A shared page only contains one prerendered card. Load a saved browse
-        // page if the visitor clears that selection while the index is offline.
+        // Without the index, clearing a shared rule requires a full page load to get the other cards.
         if (data.sharedId && !shared && app.status === "failed") {
             location.replace(target);
             return;

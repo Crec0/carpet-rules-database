@@ -26,7 +26,7 @@ data class SourceReference(
 
 fun ReleaseAsset.publication() = Publication(minecraft, publicationUrl, version, published.ifBlank { null })
 
-/** A replacement file is installed only after a complete, different result is available. */
+/** Write to a temporary file so a failed write leaves the previous result intact. */
 fun File.writeIfChanged(text: String): Boolean {
     val target = absoluteFile
     target.parentFile.mkdirs()
@@ -134,7 +134,7 @@ class RuleDatabase {
         }
     }
 
-    /** Drop withdrawn game claims only after a complete, nonempty provider listing. */
+    /** Remove unsupported Minecraft versions only after a complete, nonempty release listing. */
     fun retainGames(
         repo: String,
         supported: Set<String>,
@@ -163,7 +163,7 @@ class RuleDatabase {
         }
     }
 
-    /** Replace complete game slices so rules removed by a new release disappear too. */
+    /** Replace all rules for each affected Minecraft version so deleted rules disappear. */
     fun replace(
         repo: String,
         parsed: Map<ReleaseAsset, List<Rule>>,

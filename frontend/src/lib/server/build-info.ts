@@ -10,8 +10,7 @@ function git(...args: string[]) {
     }).trim();
 }
 
-// Follow changes to the database only. New variants, translations and releases
-// for an existing rule should leave the last-addition date unchanged.
+// Only a new repository and rule name pair changes the date in the footer.
 export function lastAddition(history: string[], read: (sha: string) => string, shallow: boolean) {
     let newer: Set<string> | undefined;
     let date = "";

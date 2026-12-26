@@ -26,8 +26,7 @@ function optionLabel(type: string, value: string) {
     return Object.is(number, -0) ? "-0" : String(number);
 }
 
-// Count each project/name once per game, even when two definitions overlap.
-// Option metadata belongs to a definition and can differ between versions.
+// Each card counts once per Minecraft version. Its definitions can offer different choices.
 export function statistics(cards: RuleCard[], projectName: (repo: string) => string, versions: string[]) {
     const projects = new Map<string, { name: string; count: number; games: Record<string, number> }>();
     const games: Record<string, number> = {};

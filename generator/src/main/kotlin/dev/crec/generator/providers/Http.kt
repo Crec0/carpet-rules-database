@@ -7,7 +7,7 @@ import okhttp3.Response
 import java.io.File
 import java.io.IOException
 
-// One sequential caller. Cache validators (ETag/Last-Modified) survive Actions runs.
+// GitHub Actions caches ETag and Last-Modified headers between scans.
 private val client =
     OkHttpClient
         .Builder()
