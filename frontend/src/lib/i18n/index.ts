@@ -31,14 +31,20 @@ function localeFor(code: string) {
 export function preferredLanguage(available: string[], preferences: readonly string[]) {
     for (const preference of preferences) {
         const locale = localeFor(preference);
-        if (!locale) continue;
+        if (!locale) {
+            continue;
+        }
         const { language, region, script } = locale;
         const code = language + "_" + region;
-        if (available.includes(code)) return code;
+        if (available.includes(code)) {
+            return code;
+        }
         const match = available.find(
             (item) => item.startsWith(language + "_") && localeFor(item)?.script === script
         );
-        if (match) return match;
+        if (match) {
+            return match;
+        }
     }
     return "en_US";
 }
@@ -75,8 +81,10 @@ export function createUI(code: string) {
     }
     function count(count: number, show = false) {
         const one = plural.select(count) === "one";
-        const key = show ? (one ? "showOne" : "showOther") : one ? "countOne" : "countOther";
-        return format(key, { count });
+        if (show) {
+            return format(one ? "showOne" : "showOther", { count });
+        }
+        return format(one ? "countOne" : "countOther", { count });
     }
     return { m, tag, number, format, count, relative };
 }

@@ -4,7 +4,9 @@ import { normalizeCategories } from "./filters";
 export const pageSize = 50;
 
 export function parsePageNumber(value: string, pages: number): number | null {
-    if (!/^[1-9]\d*$/.test(value)) return null;
+    if (!/^[1-9]\d*$/.test(value)) {
+        return null;
+    }
     const number = Number(value);
     return Number.isSafeInteger(number) && number <= pages ? number : null;
 }
@@ -33,8 +35,12 @@ export function displayType(type: string) {
 }
 
 export function displayValue(value: unknown, unknown: string) {
-    if (value === "") return '""';
-    if (value === "\0") return "\\u0000";
+    if (value === "") {
+        return '""';
+    }
+    if (value === "\0") {
+        return "\\u0000";
+    }
     return String(value ?? unknown);
 }
 
@@ -47,7 +53,9 @@ type SearchIndex = {
 // shorten exact binary32 values, using the fewest digits that round-trip.
 function floatLabel(text: string) {
     const n = Number(text);
-    if (!Number.isFinite(n) || Number.isInteger(n) || Math.fround(n) !== n) return text;
+    if (!Number.isFinite(n) || Number.isInteger(n) || Math.fround(n) !== n) {
+        return text;
+    }
     for (let digits = 1; digits <= 9; digits++) {
         const candidate = Number(n.toPrecision(digits));
         if (Math.fround(candidate) === n) {
@@ -59,7 +67,9 @@ function floatLabel(text: string) {
 }
 
 function numericLabels(rule: Rule) {
-    if (rule.type !== "float" && rule.type !== "double") return rule;
+    if (rule.type !== "float" && rule.type !== "double") {
+        return rule;
+    }
     return {
         ...rule,
         value: typeof rule.value === "string" ? floatLabel(rule.value) : rule.value,
@@ -79,34 +89,60 @@ export function prepareRules(rules: Rules) {
         .sort((a, b) => order.compare(a.name, b.name));
 }
 
+function languageLabel(code: string) {
+    const tag = code.replace("_", "-");
+    try {
+        const names = new Intl.DisplayNames([tag], { type: "language" });
+        return names.of(tag) ?? code;
+    } catch {
+        // Minecraft also has language codes outside the browser's locale registry.
+        return code;
+    }
+}
+
 export function availableLanguages(rules: Rules) {
-    const codes = new Set(rules.flatMap((rule) => rule.translations?.map((text) => text.language) ?? []));
-    codes.delete("en_US");
-    return ["en_US", ...[...codes].sort()].map((code) => {
-        const tag = code.replace("_", "-");
-        try {
-            const label = new Intl.DisplayNames([tag], { type: "language" }).of(tag);
-            return { code, label: label ?? code };
-        } catch {
-            // Minecraft also has language codes outside the browser's locale registry.
-            return { code, label: code };
+    const codes = new Set<string>();
+    for (const rule of rules) {
+        for (const text of rule.translations ?? []) {
+            codes.add(text.language);
         }
-    });
+    }
+    codes.delete("en_US");
+    const ordered = ["en_US", ...Array.from(codes).sort()];
+    return ordered.map((code) => ({ code, label: languageLabel(code) }));
+}
+
+function gamesInPublicationOrder(rule: Rule) {
+    return rule.source?.minecraft ?? rule.releases.flatMap((release) => release.minecraft);
+}
+
+function translationFor(rule: Rule, language: string, versions: string[]) {
+    const texts = rule.translations?.filter((text) => text.language === language);
+    if (!texts?.length) {
+        return;
+    }
+
+    for (const game of gamesInPublicationOrder(rule)) {
+        if (versions.length && !versions.includes(game)) {
+            continue;
+        }
+        const match = texts.find((text) => text.minecraft.includes(game));
+        if (match) {
+            return match;
+        }
+    }
+    return texts.find((text) => !text.minecraft.length);
 }
 
 export function localizeRules(rules: Rules, language: string, versions: string[]): Rules {
-    if (language === "en_US") return rules;
+    if (language === "en_US") {
+        return rules;
+    }
     return rules.map((rule) => {
-        const texts = rule.translations?.filter((text) => text.language === language);
-        if (!texts?.length) return rule;
-        // Releases are in publication order. Only use translations for a compatible release.
-        const games = rule.source?.minecraft ?? rule.releases.flatMap((release) => release.minecraft);
-        const text =
-            games
-                .filter((game) => !versions.length || versions.includes(game))
-                .map((game) => texts.find((t) => t.minecraft.includes(game)))
-                .find(Boolean) ?? texts.find((t) => !t.minecraft.length);
-        if (!text) return rule;
+        const text = translationFor(rule, language, versions);
+        if (!text) {
+            return rule;
+        }
         return {
             ...rule,
             localizedName: text.name || undefined,
@@ -131,36 +167,52 @@ export function foldRules(
     for (const rule of rules) {
         const key = projectName(rule.repo) + "\0" + rule.name;
         const group = groups.get(key);
-        if (group) group.push(rule);
-        else groups.set(key, [rule]);
+        if (group) {
+            group.push(rule);
+        } else {
+            groups.set(key, [rule]);
+        }
     }
     return Array.from(groups.values(), (group) => {
-        if (group.length === 1) return group[0];
-        const sorted = group
-            .map((rule) => ({ rule, game: supportedVersions(rule, selected)[0] ?? "" }))
-            .sort((a, b) => newestGameFirst(a.game, b.game));
-        return { ...sorted[0].rule, variants: sorted.slice(1).map((item) => item.rule) };
+        if (group.length === 1) {
+            return group[0];
+        }
+        const ranked = group.map((rule) => ({
+            rule,
+            game: supportedVersions(rule, selected)[0] ?? ""
+        }));
+        ranked.sort((a, b) => newestGameFirst(a.game, b.game));
+        const [latest, ...older] = ranked;
+        return { ...latest.rule, variants: older.map((item) => item.rule) };
     });
 }
 
 // Keep publication order intact for the project link and for ties between game versions.
 export function releasesByMinecraft(releases: Release[], selected: string[] = []) {
-    return releases
-        .map((release) => ({
-            ...release,
-            minecraft: release.minecraft
-                .filter((game) => !selected.length || selected.includes(game))
-                .sort(newestGameFirst)
-        }))
-        .filter((release) => !selected.length || release.minecraft.length)
-        .sort((a, b) => newestGameFirst(a.minecraft[0] ?? "", b.minecraft[0] ?? ""));
+    const visible: Release[] = [];
+    for (const release of releases) {
+        const minecraft = selectedGames(release.minecraft, selected);
+        if (selected.length && !minecraft.length) {
+            continue;
+        }
+        visible.push({ ...release, minecraft });
+    }
+    return visible.sort((a, b) => newestGameFirst(a.minecraft[0] ?? "", b.minecraft[0] ?? ""));
+}
+
+function selectedGames(games: Iterable<string>, selected: string[]) {
+    const visible: string[] = [];
+    for (const game of games) {
+        if (!selected.length || selected.includes(game)) {
+            visible.push(game);
+        }
+    }
+    return visible.sort(newestGameFirst);
 }
 
 export function supportedVersions(rule: Rule, selected: string[] = []) {
-    const games = rule.source?.minecraft ?? rule.releases.flatMap((release) => release.minecraft);
-    return [...new Set(games)]
-        .filter((game) => !selected.length || selected.includes(game))
-        .sort(newestGameFirst);
+    const games = new Set(gamesInPublicationOrder(rule));
+    return selectedGames(games, selected);
 }
 
 // Use the full descending release list. Filtered options can hide unsupported gaps.
@@ -169,8 +221,12 @@ export function versionRanges(games: string[], allVersions: string[]) {
     const ranges: string[] = [];
     for (let i = 0; i < allVersions.length; i++) {
         const newest = allVersions[i];
-        if (!supported.has(newest)) continue;
-        while (i + 1 < allVersions.length && supported.has(allVersions[i + 1])) i++;
+        if (!supported.has(newest)) {
+            continue;
+        }
+        while (i + 1 < allVersions.length && supported.has(allVersions[i + 1])) {
+            i++;
+        }
         const oldest = allVersions[i];
         ranges.push(newest === oldest ? newest : `${newest}–${oldest}`);
     }
@@ -178,29 +234,44 @@ export function versionRanges(games: string[], allVersions: string[]) {
 }
 
 export function publicationFor(rule: Rule, selected: string[] = []) {
-    return rule.releases.find(
-        (release) =>
-            release.url && (!selected.length || release.minecraft.some((game) => selected.includes(game)))
-    );
+    return rule.releases.find((release) => {
+        if (!release.url) {
+            return false;
+        }
+        if (!selected.length) {
+            return true;
+        }
+        return release.minecraft.some((game) => selected.includes(game));
+    });
 }
 
 // Thousands of rules share the same publication links and compatibility lists.
 export function packRules(rules: Rules): SearchIndex {
     const releases: Release[] = [];
     const ids = new Map<string, number>();
+    function releaseId(release: Release) {
+        const key = JSON.stringify(release);
+        const existing = ids.get(key);
+        if (existing !== undefined) {
+            return existing;
+        }
+
+        const id = releases.length;
+        ids.set(key, id);
+        releases.push(release);
+        return id;
+    }
+
     const packed = rules.map((rule) => ({
         ...rule,
-        releases: rule.releases.map((release) => {
-            const key = JSON.stringify(release);
-            const id = ids.get(key);
-            if (id !== undefined) return id;
-            ids.set(key, releases.length);
-            return releases.push(release) - 1;
-        })
+        releases: rule.releases.map(releaseId)
     }));
     return { releases, rules: packed };
 }
 
 export function unpackRules(index: SearchIndex): Rules {
-    return index.rules.map((rule) => ({ ...rule, releases: rule.releases.map((id) => index.releases[id]) }));
+    return index.rules.map((rule) => ({
+        ...rule,
+        releases: rule.releases.map((id) => index.releases[id])
+    }));
 }

@@ -31,14 +31,17 @@ export const { categories, projects, types, versions } = filterRules(
     projectName
 );
 export const searchIndex = JSON.stringify(packRules(rules));
-const revision = createHash("sha256").update(searchIndex).digest("hex").slice(0, 12);
+const hash = createHash("sha256").update(searchIndex);
+const revision = hash.digest("hex").slice(0, 12);
 export const pageCount = Math.ceil(cards.length / pageSize);
 const byId = new Map(rules.map((rule) => [rule.id, rule]));
 export const ruleEntries = () => Array.from(byId.keys(), (id) => ({ id }));
 
 export function sharedRule(id: string) {
     const rule = byId.get(id);
-    if (!rule) error(404, "Rule not found");
+    if (!rule) {
+        error(404, "Rule not found");
+    }
     return { rule, preview: rulePreview(rule, projectName(rule.repo), versions) };
 }
 
@@ -49,11 +52,14 @@ function english({ translations, legacyId, ...rule }: Rule) {
 export function browsePage(number: number, shared?: (typeof rules)[number]): BrowsePage {
     const start = (number - 1) * pageSize;
     // The full index carries translations. Avoid duplicating them in the initial English HTML.
-    const page: RuleCard[] = shared
-        ? [english(shared)]
-        : cards
-              .slice(start, start + pageSize)
-              .map(({ variants, ...rule }) => ({ ...english(rule), variants: variants?.map(english) }));
+    const page: RuleCard[] = [];
+    if (shared) {
+        page.push(english(shared));
+    } else {
+        for (const { variants, ...rule } of cards.slice(start, start + pageSize)) {
+            page.push({ ...english(rule), variants: variants?.map(english) });
+        }
+    }
     return {
         number,
         total: cards.length,
