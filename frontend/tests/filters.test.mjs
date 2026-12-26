@@ -22,6 +22,8 @@ import {
 } from "../src/lib/catalog.ts";
 import { filterParams, filterRules, matchingLabels, readFilters } from "../src/lib/filters.ts";
 import { rulePath, rulePreview } from "../src/lib/share.ts";
+import { site } from "../src/lib/site.ts";
+import { validateSite } from "../src/lib/server/site-config.ts";
 
 const report = JSON.parse(readFileSync(new URL("../../data/versions.json", import.meta.url), "utf8"));
 const rawRules = JSON.parse(readFileSync(new URL("../../data/parsed_data.json", import.meta.url), "utf8"));
@@ -29,6 +31,14 @@ const rules = prepareRules(identifyRules(rawRules));
 const projects = readProjects(readFileSync(new URL("../../data/repos.toml", import.meta.url), "utf8"));
 const projectName = (repo) => projects.get(repo)?.name ?? repo;
 const empty = readFilters(new URLSearchParams(), projectName);
+
+test("site settings reject invalid hosts, missing page sizes and incomplete analytics", () => {
+    const disabled = { enabled: false, scriptUrl: "", websiteId: "" };
+    validateSite({ ...site, umami: disabled });
+    expect(() => validateSite({ ...site, domain: "https://example.org/path" })).toThrow("domain");
+    expect(() => validateSite({ ...site, pageSizes: [] })).toThrow("pageSize");
+    expect(() => validateSite({ ...site, umami: { ...disabled, enabled: true } })).toThrow("umami");
+});
 
 test("last rule addition ignores edits, removals and new variants of the same project rule", () => {
     const first = { repo: "A", name: "rule" };

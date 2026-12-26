@@ -1,16 +1,18 @@
+import { site } from "./site";
 import type { Rule } from "./types";
 
 type Properties = Record<string, string | number | boolean>;
 let tracker: Promise<Umami | undefined> | undefined;
 
 export function startAnalytics() {
-    if (tracker || location.hostname !== "carpet-rules.crec.dev" || navigator.doNotTrack === "1") {
+    const { umami } = site;
+    if (!umami.enabled || tracker || location.hostname !== site.domain || navigator.doNotTrack === "1") {
         return;
     }
     tracker = new Promise((resolve) => {
         const script = document.createElement("script");
-        script.src = "https://umami.crec.dev/script.js";
-        script.dataset.websiteId = "2a6880ed-ed1b-4aa8-ad7b-0cd11c6d3530";
+        script.src = umami.scriptUrl;
+        script.dataset.websiteId = umami.websiteId;
         // Updating the filters rewrites the URL on every keystroke.
         script.dataset.autoTrack = "false";
         script.dataset.excludeSearch = "true";

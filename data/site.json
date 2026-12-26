@@ -1,0 +1,14 @@
+{
+    "name": "Carpet Rules Database",
+    "shortName": "Carpet Rules",
+    "domain": "carpet-rules.crec.dev",
+    "repository": "Crec0/carpet-rules-database",
+    "branch": "main",
+    "pageSize": 50,
+    "pageSizes": [10, 25, 50, 75, 100],
+    "umami": {
+        "enabled": true,
+        "scriptUrl": "https://umami.crec.dev/script.js",
+        "websiteId": "2a6880ed-ed1b-4aa8-ad7b-0cd11c6d3530"
+    }
+}

@@ -3,6 +3,10 @@ import adapter from "@sveltejs/adapter-static";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig } from "vite";
 import { buildInfo } from "./src/lib/server/build-info.ts";
+import { validateSite } from "./src/lib/server/site-config.ts";
+import { site } from "./src/lib/site.ts";
+
+validateSite(site);
 
 export default defineConfig({
     define: { __BUILD_INFO__: JSON.stringify(buildInfo()) },
