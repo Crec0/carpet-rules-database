@@ -1,71 +1,75 @@
 # Carpet Rules frontend
 
-Run these commands from `frontend/` with Bun and Node.js installed.
+The SvelteKit build reads [parsed rules](../data/parsed_data.json), [project names](../data/repos.toml), and [manual rule options](#manual-rule-options). It writes the static site to `frontend/build/`. See [Run the frontend](../CONTRIBUTING.md#run-the-frontend) for setup and checks.
 
-```sh
-bun install --frozen-lockfile
-bun run lint
-bun run check
-bun test tests/filters.test.mjs
-bun run dev
+## Site settings
+
+[`data/site.json`](../data/site.json) contains public settings. The build validates the file and generates `CNAME` and `site.webmanifest`. Changes take effect on the next build. Keep tokens and webhook URLs in GitHub Actions secrets.
+
+| Setting | Purpose |
+| --- | --- |
+| `name` | Full site name in page titles, the About page, the web manifest, and Discord summaries. |
+| `shortName` | Name in the header, rule previews, the app launcher, and the Discord sender name. |
+| `domain` | Lowercase hostname without a scheme or path. Used for HTTPS links, preview images, GitHub Pages, and the Umami host check. |
+| `repository` | GitHub `owner/repository` for project, commit, and issue links. Gradle also uses it in the generator's HTTP user agent. |
+| `branch` | Branch for the catalog guide link. Deployment workflows still run on `main`. |
+| `pageSize` and `pageSizes` | Default rules per page and the choices in the menu. The list must contain distinct positive integers and include the default. |
+| `umami.enabled` | Set to `false` to disable analytics. The script URL and website ID can then be empty strings. |
+| `umami.scriptUrl` | Full HTTPS URL of the Umami tracking script. |
+| `umami.websiteId` | Public website ID from Umami. |
+
+## Manual rule options
+
+[`data/rule-options.toml`](../data/rule-options.toml) fills in missing choices on rule cards, in previews, and in statistics. The frontend keeps any choices the mod already supplies. Changes take effect at build time without a rescan.
+
+For example, this entry lists the accepted permission levels for `String` rules in the `command` category. Other `String` rules keep their own options.
+
+```toml
+[[options]]
+type = "String"
+category = "command"
+required = ["true", "false", "ops", "0", "1", "2", "3", "4"]
 ```
 
-`bun run lint:js` runs ESLint on the TypeScript, Svelte components, tests and GitHub Actions scripts. `bun run lint:css` runs Stylelint on CSS files and component styles. The Pages build runs both with `bun run lint`.
+For a rule that accepts other values too, `suggested` lists examples. This hypothetical entry applies only to `exampleRule` in Carpet Extra.
 
-The SvelteKit app reads [the parsed rules](../data/parsed_data.json), [project settings](../data/repos.toml) and [manual options](../data/rule-options.toml) at build time. Run `bun run build` to generate the static site in `build/`, including paginated listings, individual rule pages and link preview images.
+```toml
+[[options]]
+type = "String"
+name = "exampleRule"
+whitelist = ["gnembon/carpet-extra"]
+suggested = ["low", "medium", "high"]
+```
 
-See the [catalog](../README.md#catalog) and [manual rule options](../README.md#manual-rule-options) for configuration examples and validation steps.
+| Field | Requirement |
+| --- | --- |
+| `type` | Required. Matches the type on the card exactly. |
+| `required` or `suggested` | Exactly one is required. Each takes a nonempty list of distinct strings. Numbers and booleans also need quotes. |
+| `name` | Optional. Matches the exact rule identifier. |
+| `category` | Optional. Matches a whole category, ignoring case. |
+| `whitelist` | Optional. Omitting it allows every project. An empty list allows none. |
+| `blacklist` | Optional. Excludes a project even if the whitelist includes it. |
 
-## Searching and filtering
+Both project lists accept exact `repository` or `display-name` values from the catalog. All conditions in an entry must match. Within a type, the frontend checks entries with both name and category first, then name alone, category alone, and finally type alone. The first entry wins a tie. The [frontend tests](../CONTRIBUTING.md#check-manual-rule-options) validate the file.
 
-Search uses fuzzy matching by default. Select the **Exact Name** icon in the search bar to match a full rule name or its translation, ignoring case and spaces. For example, `/?name=hopperCounters&strict=1` skips partial names and description matches. Duplicate links on the statistics page enable this mode automatically.
+## Search and statistics
 
-The searchable **Type** list supports multiple selections, such as `/?type=int&type=double`. Each list reflects the other filters. Filtering happens before folding, so a type that only appears in an older definition can still be found.
+Search ranks rule names ahead of descriptions. [**Exact Name**](https://carpet-rules.crec.dev/?name=hopperCounters&strict=1) matches a full name or translation, ignoring case and spaces. Filters apply before the site groups rules by project display name and rule name. The card shows the newest matching definition.
 
-## Statistics
+[Statistics](https://carpet-rules.crec.dev/statistics/) counts each card once per supported Minecraft version. **Options by Type** counts distinct required and suggested values separately across all definitions. For example, if every boolean rule requires `true` or `false`, the table shows two required choices. **Rules Without Options** counts individual definitions.
 
-The [statistics page](src/routes/statistics/+page.svelte) counts one rule per project display name and rule name. Project and Minecraft version charts link to filtered results. Duplicate names across projects are listed separately from rules with multiple definitions in the same project.
+### Search index
 
-The options table counts distinct values per type across all variants, including manual options. The required and suggested columns count independently. For example, boolean choices count as two even if many rules offer them. The last column counts definitions with empty or missing option lists. Use the dropdown to show only types with entries in a given column. Totals cover the visible rows. Click a row or focus its chevron and press Enter or Space to see required and suggested choices together. Select a type name to browse its rules or a missing count to list the exact definitions without options.
-
-For float and double rules, the website shortens widened Java floats to the shortest label that rounds back to the same 32-bit value. For example, `0.05000000074505806` appears as `0.05`. The statistics table also treats equivalent numeric spellings such as `1` and `1.0` as one choice for these types. String choices remain literal. The original parsed values still determine the share IDs.
+The initial English HTML includes the visible cards, release tables, and pagination links. Focusing search, filtering across rules, changing the page size, or switching languages loads `rules.json` once per page. If the request fails, the saved pages remain available.
 
 ## Deployment and Discord notifications
 
-The [Pages workflow](../.github/workflows/pages.yml) runs for site inputs pushed to `main`, generator dispatches and manual runs. It compares those inputs with the last successful Pages run before installing dependencies. Unchanged inputs skip the build, deployment and notification. A failed deployment can be retried by dispatching Pages again.
+The [Pages workflow](../.github/workflows/pages.yml) runs on changes to site inputs on `main`, generator requests, and manual runs. If the inputs match the last successful deployment, it skips the build and notification. The [build action](../.github/actions/build-site/action.yml) caches Bun packages, fonts, and preview images.
 
-The [build action](../.github/actions/build-site/action.yml) caches Bun packages, CJK fonts and preview images. Each image is keyed by its rendered content. Changes to the renderer, logo or locked dependencies start a new image cache.
+The Actions summary reports the rule count and deployment result. It compares the catalog with the previous commit, using the first parent for merges. It lists rule changes, new releases, and changes in Minecraft version support.
 
-Set the repository secret `CARPET_RULES_WEBHOOK_URL` to enable Discord notifications. The optional `CARPET_RULES_AVATAR_URL` sets the webhook avatar. The Actions summary works without a webhook. Notifications report the total number of folded rules and the Pages result. An update or build failure before deployment is reported separately.
-
-The summary compares the catalog with the previous commit (the first parent for merges). It lists added, updated and removed rules, new mod releases, Minecraft versions that appeared or disappeared, and changes in project support for existing versions. Each rule counts once per project, including when only its releases changed. Each list shows up to three examples and the remaining count. If the previous catalog is unavailable or incompatible, the summary says so.
-
-Run `bun test ./.github/scripts/automation.test.mjs` from the repository root after installing frontend dependencies. The tests use a simulated webhook.
-
-## About page and footer
-
-The [About page](src/routes/about/+page.svelte) links to the [mod request and general issue forms](../.github/ISSUE_TEMPLATE/). Keep the template filenames in sync with the GitHub links.
-
-The build reads the current Git commit and follows the history of `data/parsed_data.json`. The footer date advances when a new repository and rule name pair appears. Edits to an existing rule or additional releases alone leave the date unchanged. The footer omits metadata that cannot be determined from a shallow clone or source archive.
-
-## Checking load performance
-
-Run `bun run preview` after building and test the preview URL in a clean browser profile. The development server includes debugging code and source maps.
-
-An English listing or shared link should work without fetching `rules.json`. Focusing search, filtering across rules, changing the page size or using another language loads the index once for the current page. Opening a release table needs no additional data. With JavaScript disabled, the saved pages include the release tables and pagination links.
+Discord notifications are optional. The repository secret `CARPET_RULES_WEBHOOK_URL` enables them. `CARPET_RULES_AVATAR_URL` sets an optional avatar.
 
 ## Umami analytics
 
-The [tracker configuration](src/lib/analytics.ts) uses the existing Umami website ID on `carpet-rules.crec.dev`. Local builds and browsers with Do Not Track enabled skip the script. Each full page load sends one pageview. Changing a filter or typing in the search bar does not create extra pageviews.
-
-| Event | What it measures |
-| --- | --- |
-| `search/rules` | Result count and whether the result was empty after a 750 ms pause, including searches opened by URL |
-| `filter/project`, `filter/category`, `filter/minecraft`, `filter/type` | Which values visitors select |
-| `rule/releases`, `rule/source` | Which rules visitors inspect in detail |
-| `link/publication`, `link/source` | Which providers, projects and rules visitors follow |
-| `rule/copy`, `rule/shared` | Successful link copies and shared links that resolve to a single rule |
-| `browse/page` | Page chosen, page size and whether filters were active |
-| `catalog/load-error` | Failed attempts to load the search index |
-
-To measure searches with no results, filter `search/rules` by `empty = true`. The frontend sends the page path and referring origin without search text, query strings or fragments.
+The [tracker](src/lib/analytics.ts) runs only on the configured domain and respects Do Not Track. It records pageviews, search result counts, filter selections, rule interactions, and index failures. It omits search text, query strings, and fragments. The `empty = true` property on `search/rules` identifies searches with no results.
