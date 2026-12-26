@@ -17,6 +17,10 @@ private val client =
 
 // Keep credentials and downloaded binaries out of the shared metadata cache.
 private val uncached = client.newBuilder().cache(null).build()
+private val userAgent =
+    requireNotNull(
+        HttpStatusException::class.java.getResource("/user-agent.txt"),
+    ).readText().trim()
 private val paused = mutableSetOf<String>()
 private var nextRequest = 0L
 
@@ -29,7 +33,7 @@ internal fun request(
     url: String,
     metadata: Boolean = false,
 ): Response {
-    val builder = Request.Builder().url(url).header("User-Agent", "Crec0/carpet-rules-database/1.0")
+    val builder = Request.Builder().url(url).header("User-Agent", userAgent)
     val host = builder.build().url.host
     check(host !in paused) { "Requests paused for $host until next run" }
     if (host == "api.github.com") {

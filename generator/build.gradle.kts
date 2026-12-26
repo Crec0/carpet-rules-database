@@ -1,3 +1,4 @@
+import groovy.json.JsonSlurper
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -45,6 +46,15 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp")
 
     implementation("org.tomlj:tomlj:1.1.1")
+}
+
+tasks.processResources {
+    val site = JsonSlurper().parse(file("../data/site.json")) as Map<*, *>
+    val repository = site["repository"] as String
+    inputs.property("repository", repository)
+    filesMatching("user-agent.txt") {
+        expand("repository" to repository)
+    }
 }
 
 tasks.shadowJar {
