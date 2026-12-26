@@ -1,5 +1,6 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import site from "../../data/site.json" with { type: "json" };
 
 // Failures before Bun installs the frontend can still report the catalog size.
 function storedTotal() {
@@ -37,12 +38,12 @@ function deploymentStatus(env) {
 export function summary(env) {
     const url = `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`;
     return {
-        username: "Carpet Rules Generator",
+        username: site.shortName + " Generator",
         avatar_url: env.CARPET_RULES_AVATAR_URL || undefined,
         allowed_mentions: { parse: [] },
         embeds: [
             {
-                title: "Carpet Rules Database",
+                title: site.name,
                 url,
                 color: env.DEPLOY_RESULT === "success" ? 0x52976d : 0xcc5544,
                 fields: [
