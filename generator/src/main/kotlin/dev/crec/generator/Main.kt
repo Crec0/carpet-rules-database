@@ -9,7 +9,7 @@ import java.io.File
 
 val moshi: Moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
 
-fun main(args: Array<String>) {
+private fun parseOptions(args: Array<String>): Map<String, String> {
     val keys =
         setOf(
             "--project",
@@ -21,32 +21,42 @@ fun main(args: Array<String>) {
             "--report",
             "--scan-limit",
         )
-    val options =
-        args
-            .filter { it.startsWith("-") && it != "--validate" }
-            .associate {
-                require('=' in it && it.substringBefore('=') in keys && it.substringAfter('=').isNotBlank()) {
-                    "Invalid option $it"
-                }
-                it.substringBefore('=') to it.substringAfter('=')
-            }
+    val options = mutableMapOf<String, String>()
+    for (arg in args) {
+        if (!arg.startsWith("-") || arg == "--validate") continue
+
+        val key = arg.substringBefore('=')
+        val value = arg.substringAfter('=', "")
+        require(key in keys && value.isNotBlank()) { "Invalid option $arg" }
+        options[key] = value
+    }
+    return options
+}
+
+fun main(args: Array<String>) {
+    val options = parseOptions(args)
     val config = options["--config"] ?: "../data/repos.toml"
     val catalog = Catalog.load(config)
     if ("--validate" in args) {
         println("$config contains ${catalog.size} valid projects")
         return
     }
-    val projects = catalog.filter {
-        options["--project"] == null || options["--project"] in listOf(it.projectId, it.repo)
-    }
+    val requested = options["--project"]
+    val projects =
+        catalog.filter { project ->
+            requested == null || requested == project.projectId || requested == project.repo
+        }
     val local = args.filterNot { it.startsWith("-") }.map(::File)
     require(projects.isNotEmpty() && (local.isEmpty() || projects.size == 1)) {
         "Select one configured project with --project=ID for local jars"
     }
-    val limit = options["--limit"]?.toInt()?.also { require(it > 0) } ?: 5
-    val scanLimit = options["--scan-limit"]?.toInt()?.also { require(it >= 0) } ?: limit
-    val output =
-        File(options["--output"] ?: if (local.isEmpty()) "../data/parsed_data.json" else "build/local.json")
+    val limit = options["--limit"]?.toInt() ?: 5
+    require(limit > 0)
+    val scanLimit = options["--scan-limit"]?.toInt() ?: limit
+    require(scanLimit >= 0)
+
+    val defaultOutput = if (local.isEmpty()) "../data/parsed_data.json" else "build/local.json"
+    val output = File(options["--output"] ?: defaultOutput)
     val database = RuleDatabase()
     if (local.isNotEmpty()) {
         val project = projects.single()
@@ -54,11 +64,15 @@ fun main(args: Array<String>) {
             val parsed = parseJar(project, file)
             check(parsed.rules.isNotEmpty()) { "No rules in $file" }
             val publication = Publication(emptyList(), null, parsed.version.orEmpty())
-            for (rule in parsed.rules) database.add(project.repo, rule, publication)
+            for (rule in parsed.rules) {
+                database.add(project.repo, rule, publication)
+            }
         }
     } else {
         val resume = options["--resume"]?.let(::File) ?: output.takeIf { it.exists() }
-        if (resume != null) database.restore(resume)
+        if (resume != null) {
+            database.restore(resume)
+        }
         val index =
             CompatibilityIndex(options["--scans"]?.let(::File) ?: File(output.parentFile, "scans.json"))
         val report =
@@ -77,7 +91,9 @@ fun main(args: Array<String>) {
         index.save()
         report.save()
         if (failures > 0) {
-            if (failures < projects.size || resume != null) database.save(output)
+            if (failures < projects.size || resume != null) {
+                database.save(output)
+            }
             error("$failures of ${projects.size} project scans failed")
         }
     }

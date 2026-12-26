@@ -5,7 +5,15 @@ import dev.crec.generator.processor.SourceRules
 import dev.crec.generator.processor.ValidatorLibraries
 import dev.crec.generator.processor.parseRelease
 import dev.crec.generator.processor.parseSourceArchive
-import dev.crec.generator.providers.*
+import dev.crec.generator.providers.CompatibilityIndex
+import dev.crec.generator.providers.GitRepository
+import dev.crec.generator.providers.ReleaseAsset
+import dev.crec.generator.providers.TemporaryJars
+import dev.crec.generator.providers.isStable
+import dev.crec.generator.providers.latest
+import dev.crec.generator.providers.releases
+import dev.crec.generator.providers.stableGames
+import dev.crec.generator.providers.withSourceArchive
 
 class ReleaseScanner(
     private val database: RuleDatabase,
@@ -18,11 +26,14 @@ class ReleaseScanner(
     private val libraries by lazy {
         val result = ValidatorLibraries()
         // A single-project run still needs the matching base mod for new rules.
-        if (dependency != null)
+        if (dependency != null) {
             TemporaryJars().use { jars ->
                 val selected = select(dependency, dependency.releases().toList(), jars)
-                for (release in selected) result.register(dependency, release)
+                for (release in selected) {
+                    result.register(dependency, release)
+                }
             }
+        }
         result
     }
 
@@ -32,9 +43,11 @@ class ReleaseScanner(
         jars: TemporaryJars,
     ): List<ReleaseAsset> {
         val candidates =
-            if (project.source.gitHost)
+            if (project.source.gitHost) {
                 index.resolve(published.filter { it.isStable() }, scanLimit, stableGames, jars)
-            else published
+            } else {
+                published
+            }
         return latest(candidates, stableGames)
     }
 
@@ -60,7 +73,11 @@ class ReleaseScanner(
             update(project, selected, jars)
         }
 
-    internal fun updateSource(project: CarpetExtension, revision: String, parse: () -> SourceRules) {
+    internal fun updateSource(
+        project: CarpetExtension,
+        revision: String,
+        parse: () -> SourceRules,
+    ) {
         val repo = project.repo
         val current = database.source(repo)
         val tree = GitRepository(project).tree(revision)
@@ -75,13 +92,22 @@ class ReleaseScanner(
         println("$repo / source ${revision.take(8)} / ${parsed.rules.size} rules")
     }
 
-    internal fun update(project: CarpetExtension, selected: List<ReleaseAsset>, jars: TemporaryJars) {
+    internal fun update(
+        project: CarpetExtension,
+        selected: List<ReleaseAsset>,
+        jars: TemporaryJars,
+    ) {
         val repo = project.repo
         val scanned = mutableSetOf<ReleaseAsset>()
         val failures = mutableSetOf<ReleaseAsset>()
         val (pending, known) = selected.partition { report.needsScan(repo, it, database) }
         database.refreshPublished(repo, known)
-        if (project.isBaseMod) selected.forEach { libraries.register(project, it) }
+        if (project.isBaseMod) {
+            for (release in selected) {
+                libraries.register(project, release)
+            }
+        }
+
         for (release in pending.take(limit)) {
             try {
                 val file = jars.get(release)
@@ -90,7 +116,9 @@ class ReleaseScanner(
                 val covered = parsed.keys.flatMap { it.minecraft }
                 val missing = release.minecraft.filter { it !in covered && database.hasGame(repo, it) }
                 check(missing.isEmpty()) { "No replacement rules for $missing" }
-                if (project.isBaseMod) libraries.register(project, release, file)
+                if (project.isBaseMod) {
+                    libraries.register(project, release, file)
+                }
                 database.replace(repo, parsed)
                 scanned += release
                 println("$repo / ${release.version} / ${parsed.values.sumOf { it.size }} rules")

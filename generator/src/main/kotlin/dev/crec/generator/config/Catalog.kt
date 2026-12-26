@@ -1,9 +1,9 @@
 package dev.crec.generator.config
 
-import java.io.File
 import org.tomlj.Toml
 import org.tomlj.TomlArray
 import org.tomlj.TomlTable
+import java.io.File
 
 object Catalog {
     private const val BASE = "carpet"
@@ -23,7 +23,10 @@ object Catalog {
             "rule-annotation-overrides",
         )
 
-    private fun validRepository(path: String, source: PublicationSource): Boolean {
+    private fun validRepository(
+        path: String,
+        source: PublicationSource,
+    ): Boolean {
         val parts = path.split('/')
         return parts.size >= 2 &&
             (parts.size == 2 || source == PublicationSource.GITLAB) &&
@@ -47,7 +50,12 @@ object Catalog {
         require(unknown.isEmpty()) { "Unknown catalog keys $unknown. Expected [$BASE] or [[$HEADER]]" }
         val repos = mutableSetOf<String>()
         val projects = mutableSetOf<Pair<PublicationSource, String>>()
-        fun readProject(label: String, value: Any?, isBaseMod: Boolean): CarpetExtension {
+
+        fun readProject(
+            label: String,
+            value: Any?,
+            isBaseMod: Boolean,
+        ): CarpetExtension {
             try {
                 val table = value as? TomlTable ?: error("Expected a single table")
                 val entry = read(table, isBaseMod = isBaseMod)
@@ -61,7 +69,9 @@ object Catalog {
             }
         }
         return buildList {
-            if (doc.contains(BASE)) add(readProject("[$BASE]", doc.get(BASE), true))
+            if (doc.contains(BASE)) {
+                add(readProject("[$BASE]", doc.get(BASE), true))
+            }
             if (doc.contains(HEADER)) {
                 val tables = doc.get(HEADER)
                 require(tables is TomlArray && tables.size() > 0) { "Expected [[$HEADER]]" }
@@ -73,9 +83,13 @@ object Catalog {
         }
     }
 
-    private fun read(table: TomlTable, isBaseMod: Boolean): CarpetExtension {
+    private fun read(
+        table: TomlTable,
+        isBaseMod: Boolean,
+    ): CarpetExtension {
         val unknown = table.keySet() - keys
         require(unknown.isEmpty()) { "Unknown keys $unknown" }
+
         fun string(key: String): String? {
             val v = table.get(key) ?: return null
             require(v is String && v.isNotBlank() && v == v.trim()) {
@@ -118,12 +132,13 @@ object Catalog {
                 PublicationSource.MODRINTH -> id.matches(Regex("[A-Za-z0-9_-]+"))
                 PublicationSource.CURSEFORGE -> id.matches(Regex("[1-9][0-9]*"))
                 else -> validRepository(id, source)
-            }
+            },
         ) {
             "Invalid $host project-id $id"
         }
         val parser = string("parser") ?: "annotations"
         require(parser in setOf("annotations", "rulefactory")) { "Unknown parser $parser" }
+
         fun validPath(path: String) = path.split('/').all { segment.matches(it) }
         val settings = strings("settings-files")
         require(settings.all(::validPath)) {
@@ -132,8 +147,10 @@ object Catalog {
         val lang = string("lang-file-path")
         require(
             lang == null ||
-                (validPath(lang.substringBeforeLast('.', "")) &&
-                    lang.substringAfterLast('.') in setOf("json", "json5", "yaml", "yml"))
+                (
+                    validPath(lang.substringBeforeLast('.', "")) &&
+                        lang.substringAfterLast('.') in setOf("json", "json5", "yaml", "yml")
+                ),
         ) {
             "Invalid lang-file-path"
         }
