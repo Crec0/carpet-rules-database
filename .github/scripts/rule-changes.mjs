@@ -46,7 +46,9 @@ function ruleLabel(key) {
 }
 
 function list(label, items) {
-    if (!items.length) return "";
+    if (!items.length) {
+        return "";
+    }
     const shown = items.slice(0, 3).map((item) => {
         const text = item.replace(/\s+/g, " ");
         return text.length > 44 ? text.slice(0, 43) + "…" : text;
@@ -56,10 +58,15 @@ function list(label, items) {
 }
 
 function coverage(from, to) {
-    return difference(from.support, to.support)
-        .map((key) => to.support.get(key))
-        .filter(({ game }) => from.games.has(game))
-        .map(({ project, game }) => project + " " + game);
+    const changes = [];
+    for (const key of difference(from.support, to.support)) {
+        const { project, game } = to.support.get(key);
+        // New or removed Minecraft versions already have their own summary lines.
+        if (from.games.has(game)) {
+            changes.push(project + " " + game);
+        }
+    }
+    return changes;
 }
 
 export function changes(before, after) {
@@ -68,9 +75,13 @@ export function changes(before, after) {
     const updated = [];
     for (const [key, definitions] of after.definitions) {
         const previous = before.definitions.get(key);
-        if (previous && !isDeepStrictEqual(previous, definitions)) updated.push(key);
+        if (previous && !isDeepStrictEqual(previous, definitions)) {
+            updated.push(key);
+        }
     }
-    if (!added.length && !removed.length && !updated.length) return "No catalog changes.";
+    if (!added.length && !removed.length && !updated.length) {
+        return "No catalog changes.";
+    }
 
     const releases = difference(before.releases, after.releases).map((key) => after.releases.get(key));
     const lines = [

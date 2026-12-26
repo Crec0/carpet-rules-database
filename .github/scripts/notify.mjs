@@ -14,7 +14,9 @@ function storedTotal() {
 }
 
 function deploymentStatus(env) {
-    if (env.UPDATE_RESULT === "failure") return "Update failed. Deployment not started.";
+    if (env.UPDATE_RESULT === "failure") {
+        return "Update failed. Deployment not started.";
+    }
     if (env.BUILD_RESULT !== "success") {
         return env.BUILD_RESULT === "cancelled"
             ? "Build cancelled. Deployment not started."
@@ -61,11 +63,17 @@ export async function notify(env, send = fetch) {
     const payload = summary(env);
     const [embed] = payload.embeds;
     const lines = embed.fields.map((field) => "**" + field.name + "**  " + field.value);
-    if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, lines.join("  \n") + "\n");
-    if (!env.CARPET_RULES_WEBHOOK_URL) return;
+    if (env.GITHUB_STEP_SUMMARY) {
+        appendFileSync(env.GITHUB_STEP_SUMMARY, lines.join("  \n") + "\n");
+    }
+    if (!env.CARPET_RULES_WEBHOOK_URL) {
+        return;
+    }
     // Discord limits each field to 1024 characters. Keep the full summary in Actions.
     for (const field of embed.fields) {
-        if (field.value.length > 1024) field.value = field.value.slice(0, 1023) + "…";
+        if (field.value.length > 1024) {
+            field.value = field.value.slice(0, 1023) + "…";
+        }
     }
     try {
         const response = await send(env.CARPET_RULES_WEBHOOK_URL, {
@@ -74,11 +82,15 @@ export async function notify(env, send = fetch) {
             body: JSON.stringify(payload),
             signal: AbortSignal.timeout(10000)
         });
-        if (!response.ok) console.warn("::warning::Discord returned HTTP " + response.status);
+        if (!response.ok) {
+            console.warn("::warning::Discord returned HTTP " + response.status);
+        }
     } catch {
         // Never log the webhook URL or turn a successful deployment into a failure.
         console.warn("::warning::Discord notification could not be delivered.");
     }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await notify(process.env);
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+    await notify(process.env);
+}
