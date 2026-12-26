@@ -2,17 +2,20 @@ package dev.crec.generator.processor
 
 import dev.crec.generator.config.CarpetExtension
 import dev.crec.generator.moshi
-import java.util.zip.ZipFile
 import org.yaml.snakeyaml.LoaderOptions
 import org.yaml.snakeyaml.Yaml
 import org.yaml.snakeyaml.constructor.SafeConstructor
+import java.util.zip.ZipFile
 
 private fun flatten(
     node: Any?,
     key: String = "",
     result: MutableMap<String, String> = linkedMapOf(),
 ): Map<String, String> {
-    fun child(k: Any?, v: Any?) {
+    fun child(
+        k: Any?,
+        v: Any?,
+    ) {
         flatten(v, if (key.isEmpty()) "$k" else "$key.$k", result)
     }
     when (node) {
@@ -28,17 +31,22 @@ internal val json = moshi.adapter(Any::class.java).lenient()
 
 // Older language files repeat comment keys such as "// Rules". Read the top-level
 // object as a stream so those comments do not invalidate unrelated translations.
-internal fun readTranslations(text: String): Map<String, Any?> = buildMap {
-    com.squareup.moshi.JsonReader.of(okio.Buffer().writeUtf8(text.removePrefix("\uFEFF"))).use { reader ->
-        reader.isLenient = true
-        reader.beginObject()
-        while (reader.hasNext()) {
-            val key = reader.nextName()
-            if (key.startsWith("//")) reader.skipValue() else put(key, json.fromJson(reader))
+internal fun readTranslations(text: String): Map<String, Any?> =
+    buildMap {
+        com.squareup.moshi.JsonReader.of(okio.Buffer().writeUtf8(text.removePrefix("\uFEFF"))).use { reader ->
+            reader.isLenient = true
+            reader.beginObject()
+            while (reader.hasNext()) {
+                val key = reader.nextName()
+                if (key.startsWith("//")) {
+                    reader.skipValue()
+                } else {
+                    put(key, json.fromJson(reader))
+                }
+            }
+            reader.endObject()
         }
-        reader.endObject()
     }
-}
 
 private val localeFile = Regex("""([a-zA-Z]{2,4})[_-]([a-zA-Z0-9]{2,6})\.(json5?|ya?ml)""")
 
@@ -54,32 +62,38 @@ internal fun ZipFile.translations(
 ): Map<String, String> {
     val configured = ext.langFilePath?.let { prefix + "assets/" + it.removePrefix("assets/") }
     val directory = configured?.substringBeforeLast('/')
-    val files =
-        entries()
-            .asSequence()
-            .filter {
-                if (!it.name.startsWith(prefix)) return@filter false
-                (language == "en_US" && it.name == configured) ||
-                    (it.name.locale() == language &&
-                        (language == "en_US" ||
-                            "/lang/" in it.name ||
-                            it.name.substringBeforeLast('/') == directory ||
-                            getEntry(
-                                it.name.substringBeforeLast('/') + "/en_us." + it.name.substringAfterLast('.')
-                            ) != null))
-            }
-            .sortedBy { it.name.substringBeforeLast('/') == directory }
+
+    fun matches(name: String): Boolean {
+        if (!name.startsWith(prefix)) return false
+        if (language == "en_US" && name == configured) return true
+        if (name.locale() != language) return false
+
+        val parent = name.substringBeforeLast('/')
+        if (language == "en_US" || "/lang/" in name || parent == directory) return true
+
+        val extension = name.substringAfterLast('.')
+        return getEntry("$parent/en_us.$extension") != null
+    }
+
+    // Read the configured directory last so it overrides generic translations.
+    val candidates = entries().asSequence().filter { matches(it.name) }
+    val files = candidates.sortedBy { it.name.substringBeforeLast('/') == directory }
     return buildMap {
         for (file in files) {
             try {
                 require(file.size in 0..8L * 1024 * 1024) { "Oversized translation file" }
                 val text = getInputStream(file).bufferedReader().use { it.readText() }
                 val data =
-                    if (file.name.substringAfterLast('.') in setOf("json", "json5")) readTranslations(text)
-                    else Yaml(SafeConstructor(LoaderOptions())).load<Any>(text)
+                    if (file.name.substringAfterLast('.') in setOf("json", "json5")) {
+                        readTranslations(text)
+                    } else {
+                        Yaml(SafeConstructor(LoaderOptions())).load<Any>(text)
+                    }
                 putAll(flatten(data).filterValues { it.isNotBlank() })
             } catch (e: Exception) {
-                if (language == "en_US") throw e
+                if (language == "en_US") {
+                    throw e
+                }
                 System.err.println("Skipping ${file.name}: ${e.message}")
             }
         }
@@ -95,15 +109,27 @@ data class RuleTranslation(
     val validators: List<String>? = null,
 )
 
-internal fun Map<String, String>.ruleRoot(configured: String?, name: String): String? {
+internal fun Map<String, String>.ruleRoot(
+    configured: String?,
+    name: String,
+): String? {
     val roots = listOfNotNull(configured, "carpet.rule", "rule").map { "$it.$name" }
-    return roots.firstOrNull { "$it.desc" in this }
-        ?: keys.firstOrNull { it.endsWith(".rule.$name.desc") }?.removeSuffix(".desc")
-        ?: roots.firstOrNull { root -> keys.any { it.startsWith("$root.") } }
-        ?: keys
-            .firstOrNull { ".rule.$name." in it }
-            ?.substringBefore(".rule.$name.")
-            ?.let { "$it.rule.$name" }
+    val exact = roots.firstOrNull { "$it.desc" in this }
+    if (exact != null) return exact
+
+    val description = keys.firstOrNull { it.endsWith(".rule.$name.desc") }
+    if (description != null) {
+        return description.removeSuffix(".desc")
+    }
+
+    // Some rules only have extras or validator text.
+    for (root in roots) {
+        if (keys.any { it.startsWith("$root.") }) {
+            return root
+        }
+    }
+    val key = keys.firstOrNull { ".rule.$name." in it } ?: return null
+    return key.substringBefore(".rule.$name.") + ".rule.$name"
 }
 
 internal fun Map<String, String>.numbered(prefix: String) =
@@ -132,6 +158,7 @@ private fun extraLines(
             englishKeys.size == localizedKeys.size ||
                 localizedKeys.any { it.endsWith(".extra") } ||
                 englishKeys.any { it.endsWith(".extra") } -> localizedKeys
+
             else -> englishKeys union localizedKeys
         }
     return keys.sortedBy { it.substringAfterLast('.').toIntOrNull() }.map { lang[it] ?: english.getValue(it) }
@@ -143,58 +170,34 @@ internal fun ZipFile.localize(
     english: Map<String, String>,
     prefix: String = "",
 ): List<Rule> {
-    val languages =
-        entries()
-            .asSequence()
-            .filter { it.name.startsWith(prefix) }
-            .mapNotNull { it.name.locale() }
-            .filter { it != "en_US" }
-            .toSortedSet()
+    val languages = sortedSetOf<String>()
+    for (entry in entries()) {
+        if (!entry.name.startsWith(prefix)) continue
+        val code = entry.name.locale() ?: continue
+        if (code != "en_US") {
+            languages.add(code)
+        }
+    }
     if (languages.isEmpty()) return rules
     val variants = rules.map { mutableListOf<RuleTranslation>() }
-    val englishKeys = english.keys.groupBy { english[it] }
+    val englishKeys = english.keys.groupBy { english.getValue(it) }
     val englishExtras = english.extraKeys()
+    val prefixes = listOfNotNull(project.rulesRoot, "carpet.rule", "rule")
     for (language in languages) {
         val lang = translations(project, prefix, language)
         if (lang.isEmpty()) continue
         val translatedExtras = lang.extraKeys()
         val roots =
-            lang.keys
-                .map {
-                    it.substringBefore(".extra.").substringBefore(".additional.").substringBeforeLastIfField()
-                }
-                .toSet()
-        for ((index, rule) in rules.withIndex()) {
-            val id =
-                englishKeys[rule.name]
-                    ?.singleOrNull { it.endsWith(".name") }
-                    ?.removeSuffix(".name")
-                    ?.substringAfterLast('.') ?: rule.name
-            val root =
-                listOfNotNull(project.rulesRoot, "carpet.rule", "rule")
-                    .map { "$it.$id" }
-                    .firstOrNull { it in roots } ?: roots.firstOrNull { it.endsWith(".rule.$id") }
-
-            fun translatedValidators(): List<String>? {
-                val result =
-                    rule.validators
-                        .map { value ->
-                            val keys = englishKeys[value].orEmpty()
-                            val key =
-                                keys.firstOrNull { it.startsWith("$root.additional") } ?: keys.singleOrNull()
-                            lang[key] ?: value
-                        }
-                        .toMutableList()
-                if (root != null) {
-                    lang.keys
-                        .filter {
-                            (it == "$root.additional" || it.startsWith("$root.additional.")) && it !in english
-                        }
-                        .sortedBy { it.substringAfterLast('.').toIntOrNull() }
-                        .forEach { result.add(lang.getValue(it)) }
-                }
-                return result.takeUnless { it == rule.validators }
+            lang.keys.mapTo(linkedSetOf()) { key ->
+                val base = key.substringBefore(".extra.").substringBefore(".additional.")
+                base.substringBeforeLastIfField()
             }
+        for ((index, rule) in rules.withIndex()) {
+            val nameKey = englishKeys[rule.name]?.singleOrNull { it.endsWith(".name") }
+            val id = nameKey?.removeSuffix(".name")?.substringAfterLast('.') ?: rule.name
+            val candidates = prefixes.map { "$it.$id" }
+            val root =
+                candidates.firstOrNull { it in roots } ?: roots.firstOrNull { it.endsWith(".rule.$id") }
 
             val name = lang["$root.name"]?.takeUnless { it == rule.name }
             val desc = lang["$root.desc"]?.takeUnless { it == rule.description }
@@ -204,28 +207,61 @@ internal fun ZipFile.localize(
             val keys = translatedExtras[root].orEmpty()
             val extras =
                 when {
-                    keys.isNotEmpty() ->
+                    keys.isNotEmpty() -> {
                         extraLines(english, lang, englishExtras[root].orEmpty(), keys) +
                             listOfNotNull(note?.let { lang[additional] ?: it })
+                    }
 
-                    note != null && additional in lang ->
+                    note != null && additional in lang -> {
                         rule.extras.map { if (it == note) lang.getValue(additional) else it }
-                    else -> null
+                    }
+
+                    else -> {
+                        null
+                    }
                 }?.takeUnless { it == rule.extras }
-            val validators = translatedValidators()
-            if (name != null || desc != null || extras != null || validators != null)
-                variants[index].add(
-                    RuleTranslation(
-                        language,
-                        name = name,
-                        description = desc,
-                        extras = extras,
-                        validators = validators,
-                    )
-                )
+            val validators = translatedValidators(rule, root, englishKeys, english, lang)
+            if (name == null && desc == null && extras == null && validators == null) continue
+
+            variants[index].add(
+                RuleTranslation(
+                    language,
+                    name = name,
+                    description = desc,
+                    extras = extras,
+                    validators = validators,
+                ),
+            )
         }
     }
     return rules.mapIndexed { i, rule -> rule.copy(translations = variants[i]) }
+}
+
+private fun translatedValidators(
+    rule: Rule,
+    root: String?,
+    englishKeys: Map<String, List<String>>,
+    english: Map<String, String>,
+    lang: Map<String, String>,
+): List<String>? {
+    val result = mutableListOf<String>()
+    val additional = "$root.additional"
+    for (value in rule.validators) {
+        val keys = englishKeys[value].orEmpty()
+        val key = keys.firstOrNull { it.startsWith(additional) } ?: keys.singleOrNull()
+        result.add(lang[key] ?: value)
+    }
+    if (root != null) {
+        val extraKeys =
+            lang.keys.filter { key ->
+                val forRule = key == additional || key.startsWith("$additional.")
+                forRule && key !in english
+            }
+        for (key in extraKeys.sortedBy { it.substringAfterLast('.').toIntOrNull() }) {
+            result.add(lang.getValue(key))
+        }
+    }
+    return result.takeUnless { it == rule.validators }
 }
 
 private fun String.substringBeforeLastIfField() =
@@ -233,6 +269,8 @@ private fun String.substringBeforeLastIfField() =
         "name",
         "desc",
         "extra",
-        "additional" -> substringBeforeLast('.')
+        "additional",
+        -> substringBeforeLast('.')
+
         else -> this
     }

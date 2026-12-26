@@ -24,61 +24,85 @@ class ValidatorLibraries(
         val constants: List<String> = emptyList(),
     )
 
-    fun register(project: CarpetExtension, release: ReleaseAsset, file: File? = null) {
+    fun register(
+        project: CarpetExtension,
+        release: ReleaseAsset,
+        file: File? = null,
+    ) {
         val key = (release.publicationUrl + "#" + release.revision).cacheKey()
         val cache = File(directory, "$key.json")
-        fun rebuild(jar: File): Array<Entry> =
-            extract(project, jar).also { cache.writeIfChanged(adapter.toJson(it)) }
 
-        // A cache eviction must not silently strip validators from newly scanned extensions.
-        val index = lazy {
-            val entries =
-                if (file != null) rebuild(file)
-                else
-                    runCatching { adapter.fromJson(cache.readText()) }.getOrNull()
-                        ?: openJars().use { rebuild(it.get(release)) }
-            entries.associateBy { it.path }
+        fun rebuild(jar: File): Array<Entry> {
+            val entries = extract(project, jar)
+            cache.writeIfChanged(adapter.toJson(entries))
+            return entries
         }
-        if (file != null) index.value
-        for (game in release.minecraft) byGame[game] = index
+
+        fun load(): Array<Entry> {
+            if (file != null) return rebuild(file)
+
+            // A cache eviction must not silently strip validators from newly scanned extensions.
+            val cached = runCatching { adapter.fromJson(cache.readText()) }.getOrNull()
+            return cached ?: openJars().use { rebuild(it.get(release)) }
+        }
+
+        val index = lazy { load().associateBy { it.path } }
+        // The scanner closes its temporary jar before extensions are processed.
+        if (file != null) {
+            index.value
+        }
+        for (game in release.minecraft) {
+            byGame[game] = index
+        }
     }
 
     fun common(games: List<String>) = shared(games) { it.text }
 
     fun commonEnums(games: List<String>) = shared(games) { it.constants.ifEmpty { null } }
 
-    private fun <T : Any> shared(games: List<String>, select: (Entry) -> T?): Map<String, T> {
+    private fun <T : Any> shared(
+        games: List<String>,
+        select: (Entry) -> T?,
+    ): Map<String, T> {
         val first = byGame[games.firstOrNull()]?.value ?: return emptyMap()
         return buildMap {
             for ((path, entry) in first) {
                 val value = select(entry) ?: continue
-                if (games.all { byGame[it]?.value?.get(path)?.let(select) == value }) put(path, value)
+                val shared =
+                    games.all { game ->
+                        val candidate = byGame[game]?.value?.get(path)
+                        candidate?.let(select) == value
+                    }
+                if (shared) {
+                    put(path, value)
+                }
             }
         }
     }
 
-    private fun extract(project: CarpetExtension, file: File): Array<Entry> =
+    private fun extract(
+        project: CarpetExtension,
+        file: File,
+    ): Array<Entry> =
         ZipFile(file).use { zip ->
             val resolver = Validators(zip, zip.translations(project))
-            zip.entries()
-                .asSequence()
-                .filter { it.name.endsWith(".class") }
-                .mapNotNull { entry ->
-                    val model = ClassFile.of().parse(zip.getInputStream(entry).use { it.readBytes() })
-                    val path = entry.name.removeSuffix(".class")
-                    val constants = model.enumOptions()
-                    val text =
-                        if (
-                            model.methods().any {
-                                it.methodName().equalsString("description") ||
-                                    it.methodName().equalsString("errorMessage")
-                            }
-                        )
-                            resolver.lookup(path)
-                        else null
-                    if (text == null && constants.isEmpty()) null else Entry(path, text, constants)
+            val entries = mutableListOf<Entry>()
+            for (entry in zip.entries()) {
+                if (!entry.name.endsWith(".class")) continue
+                val bytes = zip.getInputStream(entry).use { it.readBytes() }
+                val model = ClassFile.of().parse(bytes)
+                val path = entry.name.removeSuffix(".class")
+                val constants = model.enumOptions()
+                val hasDescription =
+                    model.methods().any { method ->
+                        val name = method.methodName()
+                        name.equalsString("description") || name.equalsString("errorMessage")
+                    }
+                val text = if (hasDescription) resolver.lookup(path) else null
+                if (text != null || constants.isNotEmpty()) {
+                    entries.add(Entry(path, text, constants))
                 }
-                .toList()
-                .toTypedArray()
+            }
+            entries.toTypedArray()
         }
 }

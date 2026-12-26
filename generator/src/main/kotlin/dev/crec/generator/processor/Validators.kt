@@ -5,6 +5,7 @@ import java.lang.classfile.ClassFile
 import java.lang.classfile.Instruction
 import java.lang.classfile.Opcode
 import java.lang.classfile.instruction.ConstantInstruction
+import java.lang.classfile.instruction.FieldInstruction
 import java.lang.classfile.instruction.InvokeInstruction
 import java.util.zip.ZipFile
 
@@ -18,51 +19,70 @@ internal class Validators(
 
     fun describe(value: AnnotationValue): List<String> =
         when (value) {
-            is AnnotationValue.OfArray -> value.values().flatMap(::describe)
+            is AnnotationValue.OfArray -> {
+                value.values().flatMap(::describe)
+            }
+
             is AnnotationValue.OfClass -> {
-                val path = value.classSymbol().descriptorString().removePrefix("L").removeSuffix(";")
+                val path =
+                    value
+                        .classSymbol()
+                        .descriptorString()
+                        .removePrefix("L")
+                        .removeSuffix(";")
                 listOf(cache.getOrPut(path) { lookup(path) ?: value.classSymbol().displayName() })
             }
 
-            else -> emptyList()
+            else -> {
+                emptyList()
+            }
         }
 
     // Follow the method reference used as a builder's validation message supplier.
     fun supplier(handle: java.lang.constant.DirectMethodHandleDesc): String? {
-        val path = handle.owner().descriptorString().removePrefix("L").removeSuffix(";")
+        val path =
+            handle
+                .owner()
+                .descriptorString()
+                .removePrefix("L")
+                .removeSuffix(";")
         return feedback(path, handle.methodName(), handle.lookupDescriptor(), emptyList(), 0)
     }
 
-    private fun feedback(path: String, name: String, type: String, args: List<Any>, depth: Int): String? {
+    private fun feedback(
+        path: String,
+        name: String,
+        type: String,
+        args: List<Any>,
+        depth: Int,
+    ): String? {
         if (depth > 3) return null
         val entry = zip.getEntry("$path.class") ?: return null
         val model = ClassFile.of().parse(zip.getInputStream(entry).use { it.readBytes() })
-        val code =
-            model
-                .methods()
-                .singleOrNull {
-                    it.methodName().equalsString(name) && it.methodType().equalsString(type)
-                }
-                ?.code()
-                ?.orElse(null)
-                ?.filterIsInstance<Instruction>() ?: return null
+        val method =
+            model.methods().singleOrNull {
+                it.methodName().equalsString(name) && it.methodType().equalsString(type)
+            } ?: return null
+        val body = method.code().orElse(null) ?: return null
+        val code = body.filterIsInstance<Instruction>()
         val constants: List<Any> =
-            code.filterIsInstance<ConstantInstruction>().mapNotNull { it.constantValue() }
-        val keys =
-            constants.filterIsInstance<String>() +
-                code
-                    .filterIsInstance<java.lang.classfile.instruction.FieldInstruction>()
-                    .filter { it.opcode() == Opcode.GETSTATIC }
-                    .map { it.name().stringValue().lowercase() }
-        keys
-            .mapNotNull { translate(it, args) }
-            .distinct()
-            .singleOrNull()
-            ?.let {
-                return it
+            code.filterIsInstance<ConstantInstruction>().mapNotNull {
+                it
+                    .constantValue()
             }
-        if (code.size == 2 && code.last().opcode() == Opcode.ARETURN)
+        val keys = constants.filterIsInstance<String>().toMutableList()
+        for (field in code.filterIsInstance<FieldInstruction>()) {
+            if (field.opcode() == Opcode.GETSTATIC) {
+                keys.add(field.name().stringValue().lowercase())
+            }
+        }
+        val translations = keys.mapNotNull { translate(it, args) }.distinct()
+        if (translations.size == 1) {
+            return translations.single()
+        }
+        if (code.size == 2 && code.last().opcode() == Opcode.ARETURN) {
             return constants.singleOrNull() as? String
+        }
         val call =
             code.filterIsInstance<InvokeInstruction>().singleOrNull { it.opcode() == Opcode.INVOKESTATIC }
                 ?: return null
@@ -98,39 +118,53 @@ internal class Validators(
                         }
                     if (
                         arguments.isEmpty() &&
-                            call != null &&
-                            call.typeSymbol().parameterCount() == constants.size
-                    )
+                        call != null &&
+                        call.typeSymbol().parameterCount() == constants.size
+                    ) {
                         arguments = constants
+                    }
                     continue
                 }
                 val literals = constants.filterIsInstance<String>()
                 val direct = code.size == 2 && code.last().opcode() == Opcode.ARETURN
                 if (
                     direct &&
-                        name == "description" &&
-                        method.methodType().equalsString("()Ljava/lang/String;")
+                    name == "description" &&
+                    method.methodType().equalsString("()Ljava/lang/String;")
                 ) {
                     val text = literals.singleOrNull()?.takeIf { it.isNotBlank() }
-                    if (text != null) return translate(text, arguments) ?: text
+                    if (text != null) {
+                        return translate(text, arguments) ?: text
+                    }
                 }
                 val resolved = literals.mapNotNull { translate(it, arguments) }.distinct().singleOrNull()
-                if (name == "description" && resolved != null) return resolved
-                if (message == null) message = resolved ?: if (direct) literals.singleOrNull() else null
+                if (name == "description" && resolved != null) {
+                    return resolved
+                }
+                if (message == null) {
+                    val literal = if (direct) literals.singleOrNull() else null
+                    message = resolved ?: literal
+                }
             }
             current = model.superclass().orElse(null)?.asInternalName() ?: break
         }
         return message
     }
 
-    private fun translate(key: String, arguments: List<Any>): String? {
+    private fun translate(
+        key: String,
+        arguments: List<Any>,
+    ): String? {
         val template =
             lang[key] ?: lang.filterKeys { it.endsWith(".$key") }.values.singleOrNull() ?: return null
         return interpolate(template, arguments)
     }
 }
 
-internal fun interpolate(template: String, arguments: List<Any>): String? {
+internal fun interpolate(
+    template: String,
+    arguments: List<Any>,
+): String? {
     var sequential = 0
     var missing = false
     val result =
