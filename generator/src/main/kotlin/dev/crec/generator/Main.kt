@@ -104,6 +104,7 @@ private fun runGenerator(args: Array<String>) {
                 System.err.println("::warning::${project.repo} - ${e.message}")
             }
         }
+        pruneCaches(catalog.mapTo(hashSetOf()) { it.repo }, requested, failures, index, report)
         println("[state] Saving compatibility index and version report")
         index.save()
         report.save()
@@ -116,4 +117,18 @@ private fun runGenerator(args: Array<String>) {
         }
     }
     println(if (database.save(output)) "[state] Updated $output" else "[state] No changes to $output")
+}
+
+internal fun pruneCaches(
+    repos: Set<String>,
+    requested: String?,
+    failures: Int,
+    index: CompatibilityIndex,
+    report: VersionReport,
+) {
+    val scans = index.retainRepositories(repos, dropOwnerless = requested == null && failures == 0)
+    val versions = report.retainRepositories(repos)
+    if (scans > 0 || versions > 0) {
+        println("[state] Pruned $scans cached scans and $versions version reports")
+    }
 }

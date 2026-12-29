@@ -9,7 +9,6 @@ import dev.crec.generator.providers.CompatibilityIndex
 import dev.crec.generator.providers.GitRepository
 import dev.crec.generator.providers.ReleaseAsset
 import dev.crec.generator.providers.TemporaryJars
-import dev.crec.generator.providers.isStable
 import dev.crec.generator.providers.latest
 import dev.crec.generator.providers.releases
 import dev.crec.generator.providers.stableGames
@@ -43,7 +42,7 @@ class ReleaseScanner(
     ): List<ReleaseAsset> {
         val candidates =
             if (project.source.gitHost) {
-                index.resolve(published.filter { it.isStable() }, scanLimit, stableGames, jars)
+                index.resolve(project.repo, published, scanLimit, stableGames, jars)
             } else {
                 published
             }

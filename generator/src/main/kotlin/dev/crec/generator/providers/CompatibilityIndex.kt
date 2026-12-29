@@ -18,6 +18,7 @@ class CompatibilityIndex(
     data class Scan(
         val key: String,
         val requirements: List<String>,
+        val repo: String? = null,
     )
 
     private val adapter = moshi.adapter(Array<Scan>::class.java)
@@ -29,6 +30,7 @@ class CompatibilityIndex(
         }
 
     fun resolve(
+        repo: String,
         assets: List<ReleaseAsset>,
         limit: Int,
         games: Set<String>,
@@ -40,18 +42,35 @@ class CompatibilityIndex(
             return "$host#${asset.id}$revision".cacheKey()
         }
 
-        val ordered = assets.sortedByDescending { Instant.parse(it.published) }
-        val unseen = ordered.asSequence().filter { key(it) !in entries }
+        val keys = assets.associateWith(::key)
+        for (key in keys.values) {
+            val scan = entries[key] ?: continue
+            if (scan.repo != repo) entries[key] = scan.copy(repo = repo)
+        }
+
+        val ordered = assets.filter { it.isStable() }.sortedByDescending { Instant.parse(it.published) }
+        val unseen = ordered.asSequence().filter { keys.getValue(it) !in entries }
         println("[compatibility] Checking ${ordered.size} assets, up to $limit new JARs")
         for (asset in unseen.take(limit)) {
             println("[compatibility] Reading Minecraft requirements for ${asset.version}")
-            val scan = Scan(key(asset), fabricRequirements(jars.get(asset)))
-            entries[scan.key] = scan
+            val key = keys.getValue(asset)
+            entries[key] = Scan(key, fabricRequirements(jars.get(asset)), repo)
         }
         return ordered.mapNotNull { release ->
-            val scan = entries[key(release)] ?: return@mapNotNull null
+            val scan = entries[keys.getValue(release)] ?: return@mapNotNull null
             release.copy(minecraft = compatible(scan.requirements, games))
         }
+    }
+
+    fun retainRepositories(
+        repos: Set<String>,
+        dropOwnerless: Boolean,
+    ): Int {
+        val before = entries.size
+        entries.values.removeAll { scan ->
+            if (scan.repo == null) dropOwnerless else scan.repo !in repos
+        }
+        return before - entries.size
     }
 
     fun save() = file.writeIfChanged(adapter.indent("  ").toJson(entries.values.toTypedArray()))

@@ -83,5 +83,11 @@ class VersionReport(
         rows[repo] = mapOf("source" to source)
     }
 
+    fun retainRepositories(repos: Set<String>): Int {
+        val before = rows.size
+        rows.keys.retainAll(repos)
+        return before - rows.size
+    }
+
     fun save() = file.writeIfChanged(adapter.toJson(rows))
 }

@@ -72,13 +72,14 @@ class FactoryTest {
                     jar.writeBytes(archive("fabric.mod.json" to json.toByteArray()))
                 }.use {
                     val index = CompatibilityIndex(file)
-                    val result = index.resolve(assets, 1, games, it)
+                    val result = index.resolve("owner/mod", assets, 1, games, it)
                     index.save()
                     result.flatMap { release -> release.minecraft }
                 }
             assertEquals(listOf("1.21"), scan())
             assertEquals(listOf("1.21", "1.20"), scan())
             assertEquals(scan(), fetched)
+            assertEquals(2, CompatibilityIndex(file).retainRepositories(emptySet(), dropOwnerless = false))
         }
     }
 
