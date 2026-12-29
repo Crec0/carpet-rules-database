@@ -1,22 +1,40 @@
 # Carpet Rules frontend
 
-The SvelteKit build reads [parsed rules](../data/parsed_data.json), [project names](../data/repos.toml), and [manual rule options](#manual-rule-options). It writes the static site to `frontend/build/`. See [Run the frontend](../CONTRIBUTING.md#run-the-frontend) for setup and checks.
+The SvelteKit frontend builds a static, searchable site from the [checked-in rule database](../data/parsed_data.json). You can work on the UI, search, or statistics without running the generator or contacting mod publishers.
 
-## Site settings
+## Run locally
 
-[`data/site.json`](../data/site.json) contains public settings. The build validates the file and generates `CNAME` and `site.webmanifest`. Changes take effect on the next build. Keep tokens and webhook URLs in GitHub Actions secrets.
+Use Bun and Node.js 24 to match the Pages build. From `frontend/`, run the following commands.
 
-| Setting | Purpose |
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open the URL Vite prints. To test search and filtering together, append `/?type=String&category=COMMAND`. Each result should be a `String` rule with the `COMMAND` category.
+
+### Build and verify the static site
+
+```sh
+bun run lint
+bun run check
+bun test tests/filters.test.mjs
+bun run build
+bun run preview
+```
+
+The build writes the site to `frontend/build/`. Use the preview server to [check search loading and pagination](../CONTRIBUTING.md#check-load-performance) under production conditions.
+
+## Choose the right input
+
+The [catalog loader](src/lib/server/catalog.ts) combines project metadata with rule definitions before it builds cards and the search index.
+
+| Change | Where to make it |
 | --- | --- |
-| `name` | Full site name in page titles, the About page, the web manifest, and Discord summaries. |
-| `shortName` | Name in the header, rule previews, the app launcher, and the Discord sender name. |
-| `domain` | Lowercase hostname without a scheme or path. Used for HTTPS links, preview images, GitHub Pages, and the Umami host check. |
-| `repository` | GitHub `owner/repository` for project, commit, and issue links. Gradle also uses it in the generator's HTTP user agent. |
-| `branch` | Branch for the catalog guide link. Deployment workflows still run on `main`. |
-| `pageSize` and `pageSizes` | Default rules per page and the choices in the menu. The list must contain distinct positive integers and include the default. |
-| `umami.enabled` | Set to `false` to disable analytics. The script URL and website ID can then be empty strings. |
-| `umami.scriptUrl` | Full HTTPS URL of the Umami tracking script. |
-| `umami.websiteId` | Public website ID from Umami. |
+| Project name, source host, or publisher | [`data/repos.toml`](../data/repos.toml) |
+| Missing rule, incorrect default, or release coverage | Check the [generator output and saved state](../generator/README.md#release-selection-and-saved-state). The next scan can overwrite manual edits to `parsed_data.json`. |
+| Choices available only at runtime | [`data/rule-options.toml`](../data/rule-options.toml) |
+| Site name, domain, pagination, or analytics | [`data/site.json`](../data/site.json) |
 
 ## Manual rule options
 
@@ -50,17 +68,58 @@ suggested = ["low", "medium", "high"]
 | `whitelist` | Optional. Omitting it allows every project. An empty list allows none. |
 | `blacklist` | Optional. Excludes a project even if the whitelist includes it. |
 
-Both project lists accept exact `repository` or `display-name` values from the catalog. All conditions in an entry must match. Within a type, the frontend checks entries with both name and category first, then name alone, category alone, and finally type alone. The first entry wins a tie. The [frontend tests](../CONTRIBUTING.md#check-manual-rule-options) validate the file.
+Use exact `repository` or `display-name` values from the catalog in project lists. An unknown project fails validation.
+
+### Which entry wins?
+
+The frontend skips rules that already have options. For the remaining rules, it checks the type and project lists, then chooses the most specific matching entry in this order.
+
+1. Rule name and category
+2. Rule name only
+3. Category only
+4. Type only
+
+The first entry in the file wins a tie. For example, if `exampleRule` belongs to `command` in Carpet Extra, the name match above supplies the three suggestions instead of the category's permission levels.
+
+Run `bun test tests/filters.test.mjs` after editing the file. Check the affected card and `/statistics/`. Manual choices appear in the frontend only, so the generated JSON stays unchanged.
 
 ## Search and statistics
 
-Search ranks rule names ahead of descriptions. [**Exact Name**](https://carpet-rules.crec.dev/?name=hopperCounters&strict=1) matches a full name or translation, ignoring case and spaces. Filters apply before the site groups rules by project display name and rule name. The card shows the newest matching definition.
+Search ranks name matches ahead of description matches. [Exact Name](https://carpet-rules.crec.dev/?name=hopperCounters&strict=1) matches a full rule name or its translation, ignoring case and spaces.
 
-[Statistics](https://carpet-rules.crec.dev/statistics/) counts each card once per supported Minecraft version. **Options by Type** counts distinct required and suggested values separately across all definitions. For example, if every boolean rule requires `true` or `false`, the table shows two required choices. **Rules Without Options** counts individual definitions.
+The site filters individual rule definitions before grouping them by project display name and rule name. Each group becomes one card. Selecting an older Minecraft version can therefore change the default or options on a card.
+
+The [statistics page](https://carpet-rules.crec.dev/statistics/) uses different units for each breakdown.
+
+| Breakdown | What counts once |
+| --- | --- |
+| Minecraft version | A card that supports that version, even if several definitions match. |
+| Options by Type | A distinct choice for that type across all definitions. Required and suggested choices count separately. |
+| Rules Without Options | An individual definition that still has no choices after applying manual options. |
+
+For example, a hundred boolean rules that all require `true` or `false` contribute two required choices to the `boolean` row.
 
 ### Search index
 
-The initial English HTML includes the visible cards, release tables, and pagination links. Focusing search, filtering across rules, changing the page size, or switching languages loads `rules.json` once per page. If the request fails, the saved pages remain available.
+The initial English HTML includes cards, release tables, and pagination links. Focusing search, applying filters, changing the page size, or switching languages loads `/rules.json?v=<revision>`. The browser reuses the index for subsequent searches on that page.
+
+If the search warning appears, check the `rules.json` request in the network panel. The prerendered pages remain usable while the index is unavailable.
+
+## Site settings
+
+[`data/site.json`](../data/site.json) contains public settings. When hosting a fork, update `domain` and `repository`. Set `umami.enabled` to `false` unless you supply your own tracking configuration. The build validates the file and generates `CNAME` and `site.webmanifest`. Changes take effect on the next build. Keep tokens and webhook URLs in GitHub Actions secrets.
+
+| Setting | Purpose |
+| --- | --- |
+| `name` | Full site name in page titles, the About page, the web manifest, and Discord summaries. |
+| `shortName` | Name in the header, rule previews, the app launcher, and the Discord sender name. |
+| `domain` | Lowercase hostname without a scheme or path. Used for HTTPS links, preview images, GitHub Pages, and the Umami host check. |
+| `repository` | GitHub `owner/repository` for project, commit, and issue links. Gradle also uses it in the generator's HTTP user agent. |
+| `branch` | Branch for the catalog guide link. Deployment workflows still run on `main`. |
+| `pageSize` and `pageSizes` | Default rules per page and the choices in the menu. The list must contain distinct positive integers and include the default. |
+| `umami.enabled` | Set to `false` to disable analytics. The script URL and website ID can then be empty strings. |
+| `umami.scriptUrl` | Full HTTPS URL of the Umami tracking script. |
+| `umami.websiteId` | Public website ID from Umami. |
 
 ## Deployment and Discord notifications
 

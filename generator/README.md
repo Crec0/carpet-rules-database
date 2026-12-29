@@ -1,6 +1,40 @@
 # Carpet Rules generator
 
-The generator reads Fabric JARs and Java source without running mod code. See [Extension settings](../README.md#extension-settings) for all catalog fields or [Preview a scan](../CONTRIBUTING.md#preview-a-scan) for local commands.
+The Kotlin generator builds [the rule database](../data/parsed_data.json) from published Fabric JARs. It reads compiled classes and translations without executing mod code. For unpublished mods, it can also [parse Java source](#unpublished-java-projects).
+
+To register an extension, start with the [catalog guide](../README.md#catalog). Use this guide to test a parser, check release coverage, or diagnose a missing rule.
+
+## Test one project
+
+Use JDK 26 and run the commands from `generator/`. On Windows, replace `bash gradlew` with `.\gradlew.bat`.
+
+Validate [the catalog](../data/repos.toml) before downloading releases. A successful run prints the number of valid projects. Validation checks the catalog structure and values. It cannot confirm that a class or translation file exists in a release.
+
+```sh
+bash gradlew run --args="--validate"
+```
+
+To check both rule extraction and Minecraft compatibility, scan up to two new Carpet Extra releases in an isolated directory.
+
+```sh
+bash gradlew run --args="--project=gnembon/carpet-extra --limit=2 --output=build/preview/parsed_data.json"
+```
+
+Look for `accurateBlockPlacement` in `build/preview/parsed_data.json`. Check its type, default value, and `releases[].minecraft`. If a version is missing, inspect `build/preview/versions.json` for the selected release and parse status. The scanner may also fetch Fabric Carpet to resolve shared validators and enums.
+
+**Use a fresh output directory when retesting the same release.** Online scans resume from [saved state](#release-selection-and-saved-state). Running `bash gradlew run` without arguments scans the entire catalog and updates the repository's `data/` files.
+
+### Test a local JAR
+
+If you already have the JARs, pass their paths after the project selector. Replace the example filenames with your builds.
+
+```sh
+bash gradlew run --args="--project=gnembon/carpet-extra old.jar new.jar"
+```
+
+Local scans require exactly one matching project. Each run writes a fresh `build/local.json` and keeps the input JARs. Use this mode to compare extracted definitions. Publication links, dates, and Minecraft version tags are available only from online scans.
+
+After editing the generator, run `bash gradlew check` for ktlint and the test suite.
 
 ## Project catalog
 
@@ -19,7 +53,7 @@ The default catalog already includes this entry. A custom catalog can contain ju
 
 ### Optional settings
 
-Carpet Igny Addition defines rules with RuleFactory. The last three fields select the parser, identify the settings class, and locate the English translations.
+Use `parser = "rulefactory"` for mods that build rules with `RuleFactory.of` or `RuleFactory.create`. The parser still reads annotations. List each class that contains builder calls in `settings-files`. Carpet Igny Addition defines its rules in `com/liuyue/igny/IGNYSettings.class`.
 
 ```toml
 [[carpet-extension]]
@@ -33,7 +67,7 @@ settings-files = ["com/liuyue/igny/IGNYSettings"]
 lang-file-path = "carpet-igny-addition/lang/en_us.json"
 ```
 
-For RuleFactory, `settings-files` limits which classes the scanner checks for builders. If a class moved or changed names, the same entry can cover old and new releases. Carpet Fixes lists both class paths.
+If a class moved, keep the old path alongside the new one so the same entry covers earlier releases. Carpet Fixes uses both paths below.
 
 ```toml
 settings-files = ["carpetfixes/CarpetFixesSettings", "carpetfixes/CFSettings"]
@@ -41,7 +75,7 @@ settings-files = ["carpetfixes/CarpetFixesSettings", "carpetfixes/CFSettings"]
 
 ### Unpublished Java projects
 
-The Anvil Crush entry lists Modrinth for releases and GitLab for source code. The last two fields allow the generator to check GitLab when Modrinth returns an empty release list.
+Set `source-fallback = true` to scan the default branch when a publisher returns an empty release list. For Modrinth or CurseForge, also set `repository-host` so the scanner knows where to fetch source code. Anvil Crush publishes on Modrinth and hosts its code on GitLab.
 
 ```toml
 [[carpet-extension]]
@@ -51,6 +85,7 @@ jar-publisher = "modrinth"
 project-id = "bz2FsRmv"
 repository-host = "gitlab"
 source-fallback = true
+settings-files = ["technicalma/carpet/anvilcrush/AnvilCrushSettings"]
 ```
 
 The generator checks the default branch only when the database has no published rules for the project. A failed request, incompatible release, or parsing error never triggers a source scan. The first release with parsed rules replaces the source results.
@@ -73,7 +108,7 @@ The Gradle `run` task takes arguments through `--args`. Paths are relative to `g
 | `--report=path` | Overrides `versions.json` beside the output file. |
 | `--scans=path` | Overrides `scans.json` beside the output file. |
 
-Passing JAR paths starts a local scan. Exactly one project must match. Local scans keep the input files and start a new database without publication links, dates, or Minecraft version tags.
+For a Git project, `--scan-limit` controls how many unseen JARs the scanner inspects to determine compatibility. `--limit` controls how many releases it parses for rules. Set `--scan-limit=0` to reuse recorded compatibility without inspecting new assets.
 
 ## Release selection and saved state
 
@@ -87,6 +122,10 @@ Online scans keep three files together.
 | `versions.json` | Selected release, revision, date, and parse status for each project and Minecraft version. A revision change can trigger a scan even if the version label stays the same. |
 | `scans.json` | Git release asset keys and Fabric dependency constraints. |
 
-The generator records empty first scans. If a replacement yields no rules for a previously covered Minecraft version, the generator keeps the old rules and retries next time. It deletes temporary JARs after each project and caches public HTTP responses, validators, and enum constants in `build/metadata`.
+An initial scan that finds no rules still counts as scanned. If a replacement yields no rules for a Minecraft version that already has data, the generator keeps the previous rules and retries on the next run.
 
-The [update workflow](../.github/workflows/update_rules.yml) runs daily at 04:17 UTC or manually on `main`. Only changes to `parsed_data.json` trigger a [site deployment](../frontend/README.md#deployment-and-discord-notifications) from this workflow. The generator uses `GITHUB_TOKEN` when available and pauses requests to rate-limited hosts for the rest of the run.
+The generator deletes temporary JARs after each project. It caches public HTTP responses, validators, and enum constants in `build/metadata`. It uses `GITHUB_TOKEN` when available and pauses requests to rate-limited hosts for the rest of the run.
+
+## Scheduled updates
+
+The [update workflow](../.github/workflows/update_rules.yml) runs daily at 04:17 UTC or manually on `main`. Only changes to `parsed_data.json` trigger a [site deployment](../frontend/README.md#deployment-and-discord-notifications) from this workflow.
