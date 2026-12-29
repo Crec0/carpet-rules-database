@@ -246,7 +246,7 @@ class RuleDatabase {
                 val games = group.flatMapTo(sortedSetOf()) { it.minecraft }
                 group.first().copy(minecraft = games.toList())
             }
-        return links.sortedWith(compareBy({ it.url }, { it.version }))
+        return links.sortedWith(compareBy({ it.version }, { it.url }))
     }
 
     private fun encodeRule(
@@ -268,7 +268,20 @@ class RuleDatabase {
         if (source != null) {
             row["source"] = sourceAdapter.toJsonValue(source)
         }
-        return json.toJson(row)
+        return row.entries.joinToString(",\n", "  {\n", "\n  }") { (key, value) ->
+            val field =
+                when (key) {
+                    "releases", "translations" -> encodeEntries(value as List<*>)
+                    else -> json.toJson(value)
+                }
+            "    " + json.toJson(key) + ": " + field
+        }
+    }
+
+    // Keep each release or translation on one line so additions produce small diffs.
+    private fun encodeEntries(entries: List<*>): String {
+        if (entries.isEmpty()) return "[]"
+        return entries.joinToString(",\n      ", "[\n      ", "\n    ]") { json.toJson(it) }
     }
 
     fun save(file: File): Boolean {
@@ -280,7 +293,7 @@ class RuleDatabase {
             val projectRows = rules.map { (rule, releases) -> encodeRule(repo, rule, releases) }
             rows.addAll(projectRows.sorted())
         }
-        val changed = file.writeIfChanged(rows.joinToString(",\n", "[", "]"))
+        val changed = file.writeIfChanged(rows.joinToString(",\n", "[\n", "\n]\n"))
         modified = false
         original = file.canonicalFile
         return changed

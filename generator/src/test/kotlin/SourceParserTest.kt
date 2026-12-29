@@ -289,7 +289,7 @@ class SourceParserTest {
                 )
             scanner(db).updateSource(project, "first") { source }
             assertTrue(db.save(file))
-            assertContains(file.readText(), "\"releases\":[]")
+            assertContains(file.readText(), "\"releases\": []")
             val restored = RuleDatabase()
             restored.restore(file)
             scanner(restored).updateSource(project, "first") { error("Unexpected download") }

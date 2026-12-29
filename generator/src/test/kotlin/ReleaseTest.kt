@@ -33,6 +33,23 @@ class ReleaseTest {
         )
 
     @Test
+    fun addingAReleaseChangesOnlyOneLineAndKeepsVersionOrder() {
+        withTempFile { file ->
+            val db = RuleDatabase()
+            db.add("demo", rule, Publication(listOf("1.21"), "release/a", "2"))
+            db.save(file)
+            val before = file.readLines()
+            db.add("demo", rule, Publication(listOf("1.20"), "release/z", "1"))
+            db.save(file)
+            val after = file.readLines()
+            val added = after.indexOfFirst { "release/z" in it }
+            assertTrue(added > 0)
+            assertTrue("release/a" in after[added + 1])
+            assertEquals(before, after.filterIndexed { index, _ -> index != added })
+        }
+    }
+
+    @Test
     fun restoreNormalizesBoxedAndNestedTypesWithoutMergingDifferentDefinitions() {
         withTempFile { file ->
             val mode = rule.copy(type = "Mode", value = "client", options = listOf("client", "server"))
