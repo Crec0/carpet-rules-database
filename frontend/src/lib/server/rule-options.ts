@@ -9,6 +9,7 @@ const entry = v.strictObject({
     type: label,
     name: v.optional(label),
     category: v.optional(v.pipe(label, v.toUpperCase())),
+    default: v.optional(v.string()),
     required: choices,
     suggested: choices,
     whitelist: v.optional(v.array(label)),
@@ -33,10 +34,13 @@ export function applyOptions(rules: Rules, text: string, projects: Record<string
     const entries = parsed.output.options.map((item, index) => {
         const where = `rule-options.toml entry ${index + 1} (${item.type})`;
         const options = item.required ?? item.suggested;
-        if (!options || (item.required && item.suggested)) {
-            throw new Error(where + " needs exactly one of required or suggested");
+        if (item.required && item.suggested) {
+            throw new Error(where + " cannot combine required and suggested");
         }
-        if (new Set(options).size !== options.length) {
+        if (!options && item.default === undefined) {
+            throw new Error(where + " needs default, required or suggested");
+        }
+        if (options && new Set(options).size !== options.length) {
             throw new Error(where + " contains duplicate options");
         }
         for (const project of [...(item.whitelist ?? []), ...(item.blacklist ?? [])]) {
@@ -49,12 +53,9 @@ export function applyOptions(rules: Rules, text: string, projects: Record<string
     entries.sort((a, b) => specificity(b) - specificity(a));
 
     return rules.map((rule) => {
-        if (rule.options?.length) {
-            return rule;
-        }
         const categories = normalizeCategories(rule.categories);
         const matches = (project: string) => project === rule.repo || project === projects[rule.repo]?.name;
-        const entry = entries.find((item) => {
+        const matching = entries.filter((item) => {
             if (item.type !== rule.type) {
                 return false;
             }
@@ -69,9 +70,12 @@ export function applyOptions(rules: Rules, text: string, projects: Record<string
             }
             return !item.blacklist?.some(matches);
         });
-        if (!entry) {
-            return rule;
+        const value = matching.find((item) => item.default !== undefined)?.default;
+        const result = value === undefined ? rule : { ...rule, value };
+        if (rule.options?.length) {
+            return result;
         }
-        return { ...rule, options: entry.options, strict: !!entry.required };
+        const choices = matching.find((item) => item.options);
+        return choices?.options ? { ...result, options: choices.options, strict: !!choices.required } : result;
     });
 }

@@ -104,7 +104,7 @@ The [generator examples](generator/README.md#optional-settings) show how to hand
 
 ## Supply choices for custom types
 
-If your mod determines a custom type's choices only at runtime, add them to [`data/rule-options.toml`](data/rule-options.toml). The website uses these entries only when the scanner found no choices.
+If your mod determines a custom type's choices only at runtime, add them to [`data/rule-options.toml`](data/rule-options.toml). The website fills in missing choices and keeps any choices the scanner found.
 
 For example, suppose your extension defines a `PlacementMode` type that accepts exactly three values. Replace the sample repository with your `repository` from `repos.toml`.
 
@@ -115,7 +115,7 @@ required = ["vanilla", "client", "server"]
 whitelist = ["owner/my-extension"]
 ```
 
-Use `required` for the complete set of accepted values or `suggested` for examples. Choose exactly one. Without `whitelist`, the entry can apply to other projects with the same type. See [manual rule options](frontend/README.md#manual-rule-options) for rule names, categories, and exclusions.
+Use `required` for the complete set of accepted values or `suggested` for examples. To override the displayed default, set `default = "vanilla"` with or without a list of choices. Use `name` and `whitelist` to limit the override to one rule and project. See [manual rule options](frontend/README.md#manual-rule-options) for matching and exclusions.
 
 If you edit `rule-options.toml`, [run the frontend checks for manual options](CONTRIBUTING.md#check-manual-rule-options). The frontend applies these choices at build time, so they do not appear in the generator output.
 

@@ -33,7 +33,7 @@ The [catalog loader](src/lib/server/catalog.ts) combines project metadata with r
 | --- | --- |
 | Project name, source host, or publisher | [`data/repos.toml`](../data/repos.toml) |
 | Missing rule, incorrect default, or release coverage | Check the [generator output and saved state](../generator/README.md#release-selection-and-saved-state). The next scan can overwrite manual edits to `parsed_data.json`. |
-| Choices available only at runtime | [`data/rule-options.toml`](../data/rule-options.toml) |
+| Missing choices or incorrect defaults | [`data/rule-options.toml`](../data/rule-options.toml) |
 | Site name, domain, pagination, or analytics | [`data/site.json`](../data/site.json) |
 
 ## Manual rule options
@@ -59,10 +59,21 @@ whitelist = ["gnembon/carpet-extra"]
 suggested = ["low", "medium", "high"]
 ```
 
+To override a default without changing the rule's options, use a separate entry. This example sets the displayed default for every version of `exampleRule` in Carpet Extra.
+
+```toml
+[[options]]
+type = "String"
+name = "exampleRule"
+whitelist = ["gnembon/carpet-extra"]
+default = "medium"
+```
+
 | Field | Requirement |
 | --- | --- |
 | `type` | Required. Matches the type on the card exactly. |
-| `required` or `suggested` | Exactly one is required. Each takes a nonempty list of distinct strings. Numbers and booleans also need quotes. |
+| `default` | Optional string. Overrides even a known default. Quote numbers and booleans, such as `"0"` or `"false"`. |
+| `required` or `suggested` | Choose one unless you only set `default`. Each takes a nonempty list of distinct strings. Numbers and booleans also need quotes. |
 | `name` | Optional. Matches the exact rule identifier. |
 | `category` | Optional. Matches a whole category, ignoring case. |
 | `whitelist` | Optional. Omitting it allows every project. An empty list allows none. |
@@ -72,7 +83,7 @@ Use exact `repository` or `display-name` values from the catalog in project list
 
 ### Which entry wins?
 
-The frontend skips rules that already have options. For the remaining rules, it checks the type and project lists, then chooses the most specific matching entry in this order.
+The frontend matches defaults and choices independently. A default can override a parsed value. Choices only fill gaps. After checking the type and project lists, the frontend uses this priority for each field.
 
 1. Rule name and category
 2. Rule name only

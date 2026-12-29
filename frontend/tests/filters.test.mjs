@@ -70,7 +70,8 @@ test("the shared data directory contains a valid website options file that prese
     expect(configured.map((rule) => rule.id)).toEqual(rules.map((rule) => rule.id));
     for (const [i, rule] of rules.entries()) {
         if (rule.options?.length) {
-            expect(configured[i]).toBe(rule);
+            expect(configured[i].options).toBe(rule.options);
+            expect(configured[i].strict).toBe(rule.strict);
         }
     }
 });
@@ -161,6 +162,38 @@ test("website options respect scope, exclusions, rule specificity and parsed val
     for (const bad of ["", "required=[]", "required=[true]", 'required=["a","a"]']) {
         expect(() => applyOptions(sample, '[[options]]\ntype="Level"\n' + bad, definitions)).toThrow();
     }
+});
+
+test("manual defaults override parsed values independently of option fallbacks", () => {
+    const rule = { ...rules[0], name: "demo", repo: "a", type: "Level", value: "ops", options: ["ops", "0"] };
+    const config = `
+        [[options]]
+        type = "Level"
+        suggested = ["ops", "0"]
+
+        [[options]]
+        type = "Level"
+        name = "demo"
+        whitelist = ["a"]
+        default = "0"
+    `;
+    const projects = { a: { name: "First" }, b: { name: "Second" } };
+    const other = { ...rule, repo: "b" };
+    const sample = [rule, { ...rule, options: [], value: null }, other];
+    const result = applyOptions(sample, config, projects);
+    expect(result[0]).toEqual({ ...rule, value: "0" });
+    expect(rulePreview(result[0], "First", []).details).toContainEqual(["Default", "0"]);
+    expect(result[1]).toMatchObject({ value: "0", options: ["ops", "0"], strict: false });
+    expect(result[2]).toBe(other);
+    const blank = config.replace('default = "0"', 'default = ""');
+    expect(applyOptions([rule], blank, projects)[0].value).toBe("");
+    const combined = config + 'required = ["0", "ops"]';
+    expect(applyOptions(sample, combined, projects)[1]).toMatchObject({
+        value: "0",
+        options: ["0", "ops"],
+        strict: true
+    });
+    expect(() => applyOptions(sample, config.replace('default = "0"', "default = 0"), projects)).toThrow();
 });
 
 test("category fallbacks match complete normalized categories and preserve known choices", () => {
