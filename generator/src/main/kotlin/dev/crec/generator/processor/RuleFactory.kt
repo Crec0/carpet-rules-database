@@ -10,7 +10,6 @@ import java.lang.classfile.instruction.InvokeInstruction
 import java.lang.constant.ClassDesc
 import java.lang.constant.DirectMethodHandleDesc
 
-// Read static builder chains such as RuleFactory.of(...).build().
 internal fun factoryRules(
     model: ClassModel,
     lang: Map<String, String>,

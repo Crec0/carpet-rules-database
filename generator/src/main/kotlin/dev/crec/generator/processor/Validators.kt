@@ -9,7 +9,6 @@ import java.lang.classfile.instruction.FieldInstruction
 import java.lang.classfile.instruction.InvokeInstruction
 import java.util.zip.ZipFile
 
-/** Read validator text without loading classes or running arbitrary mod code. */
 internal class Validators(
     private val zip: ZipFile,
     private val lang: Map<String, String>,
@@ -38,7 +37,6 @@ internal class Validators(
             }
         }
 
-    // Follow the method reference used as a builder's validation message supplier.
     fun supplier(handle: java.lang.constant.DirectMethodHandleDesc): String? {
         val path =
             handle

@@ -7,7 +7,6 @@ import okhttp3.Response
 import java.io.File
 import java.io.IOException
 
-// GitHub Actions caches ETag and Last-Modified headers between scans.
 private val client =
     OkHttpClient
         .Builder()
@@ -15,7 +14,6 @@ private val client =
         .retryOnConnectionFailure(false)
         .build()
 
-// Keep credentials and downloaded binaries out of the shared metadata cache.
 private val uncached = client.newBuilder().cache(null).build()
 private val userAgent =
     requireNotNull(

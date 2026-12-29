@@ -3,7 +3,6 @@ package dev.crec.generator.providers
 import java.io.File
 import java.util.zip.ZipFile
 
-/** Share one temporary file between compatibility discovery and parsing within a project. */
 class TemporaryJars(
     private val fetch: (ReleaseAsset, File) -> Unit = { asset, file ->
         request(asset.downloadUrl).use { response ->

@@ -18,7 +18,6 @@ data class CarpetExtension(
         candidates: List<T>,
         simpleName: (T) -> String,
     ): T? {
-        // Explicit overrides take priority even when a standard annotation appears first.
         val configured = candidates.firstOrNull { simpleName(it) in annotations }
         if (configured != null) return configured
 

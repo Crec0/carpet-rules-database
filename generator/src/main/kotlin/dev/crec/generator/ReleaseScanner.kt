@@ -25,7 +25,6 @@ class ReleaseScanner(
 ) {
     private val libraries by lazy {
         val result = ValidatorLibraries()
-        // A single-project run still needs the matching base mod for new rules.
         if (dependency != null) {
             TemporaryJars().use { jars ->
                 val selected = select(dependency, dependency.releases().toList(), jars)
@@ -112,7 +111,6 @@ class ReleaseScanner(
             try {
                 val file = jars.get(release)
                 val parsed = parseRelease(project, release, file, libraries)
-                // A first scan can find no rules. A replacement must cover every version that already has rules.
                 val covered = parsed.keys.flatMap { it.minecraft }
                 val missing = release.minecraft.filter { it !in covered && database.hasGame(repo, it) }
                 check(missing.isEmpty()) { "No replacement rules for $missing" }

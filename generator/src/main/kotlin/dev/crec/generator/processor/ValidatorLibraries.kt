@@ -41,13 +41,11 @@ class ValidatorLibraries(
         fun load(): Array<Entry> {
             if (file != null) return rebuild(file)
 
-            // A cache eviction must not silently strip validators from newly scanned extensions.
             val cached = runCatching { adapter.fromJson(cache.readText()) }.getOrNull()
             return cached ?: openJars().use { rebuild(it.get(release)) }
         }
 
         val index = lazy { load().associateBy { it.path } }
-        // The scanner closes its temporary jar before extensions are processed.
         if (file != null) {
             index.value
         }

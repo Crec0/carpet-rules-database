@@ -41,7 +41,6 @@ class CompatibilityIndex(
         }
 
         val ordered = assets.sortedByDescending { Instant.parse(it.published) }
-        // Older releases can gain new JARs. Count them toward the same scan limit.
         val unseen = ordered.asSequence().filter { key(it) !in entries }
         for (asset in unseen.take(limit)) {
             val scan = Scan(key(asset), fabricRequirements(jars.get(asset)))

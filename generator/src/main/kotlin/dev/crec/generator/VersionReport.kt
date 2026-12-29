@@ -3,7 +3,6 @@ package dev.crec.generator
 import dev.crec.generator.providers.ReleaseAsset
 import java.io.File
 
-/** Private scan state is separate from the release links displayed by the site. */
 class VersionReport(
     private val file: File,
 ) {

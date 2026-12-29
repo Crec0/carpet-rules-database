@@ -74,7 +74,6 @@ class RuleDatabase {
         publication: Publication,
     ) {
         val rows = projects.getOrPut(repo) { linkedMapOf() }
-        // Keep the English identity stable when translations change between releases.
         val key = rule.copy(type = ruleType(rule.type), translations = emptyList())
         val link =
             if (rule.translations.isEmpty()) {
@@ -278,7 +277,6 @@ class RuleDatabase {
         }
     }
 
-    // Keep each release or translation on one line so additions produce small diffs.
     private fun encodeEntries(entries: List<*>): String {
         if (entries.isEmpty()) return "[]"
         return entries.joinToString(",\n      ", "[\n      ", "\n    ]") { json.toJson(it) }

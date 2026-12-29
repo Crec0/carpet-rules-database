@@ -14,7 +14,6 @@ internal fun parseSourceArchive(
     libraries: ValidatorLibraries = ValidatorLibraries(),
 ): SourceRules =
     ZipFile(file).use { zip ->
-        // Never unpack repository paths or run Gradle. Keep each module's metadata with its own sources.
         val paths =
             zip
                 .entries()

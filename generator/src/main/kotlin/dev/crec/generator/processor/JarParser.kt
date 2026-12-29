@@ -166,8 +166,7 @@ private fun assignedLiteral(instruction: Instruction?): String? {
     return instruction.name().stringValue()
 }
 
-// Read only direct assignments. Never load mod classes or invoke their initializers.
-private fun defaults(model: ClassModel): Map<String, String?> {
+private fun staticAssignments(model: ClassModel): Map<String, String?> {
     val code = model.staticInitializer() ?: return emptyMap()
     val owner = model.thisClass().asInternalName()
     val values = mutableMapOf<String, String?>()
@@ -219,7 +218,7 @@ fun parseJar(
             if (project.usesFactory(path)) {
                 rules += factoryRules(model, lang, validators, project.rulesRoot, enums)
             }
-            val values = defaults(model)
+            val assignments = staticAssignments(model)
             for (field in model.fields()) {
                 val annotations =
                     field.findAttribute(Attributes.runtimeVisibleAnnotations()).orElse(null)?.annotations()
@@ -235,7 +234,6 @@ fun parseJar(
                 val id = field.fieldName().stringValue()
                 val name = attr("name").firstOrNull()?.ifBlank { id } ?: id
                 val root = lang.ruleRoot(project.rulesRoot, name)
-                // Keep existing scalar notes in extras so their share IDs remain stable.
                 val extras =
                     lang.numbered("$root.extra") +
                         listOfNotNull(lang["$root.additional"], lang["$root.extra"])
@@ -245,11 +243,8 @@ fun parseJar(
                 val constant = field.findAttribute(Attributes.constantValue()).orElse(null)
                 val default =
                     when {
-                        // A recorded null means an assignment exists but could not be evaluated.
-                        id in values -> fieldLiteral(type, values[id], choices)
-
+                        id in assignments -> fieldLiteral(type, assignments[id], choices)
                         constant != null -> fieldLiteral(type, constant.constant().constantValue().toString())
-
                         else -> primitiveDefault(declared.displayName())
                     }
                 val validation = mutableListOf<String>()

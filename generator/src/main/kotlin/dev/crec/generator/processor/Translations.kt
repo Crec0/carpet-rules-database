@@ -75,7 +75,6 @@ internal fun ZipFile.translations(
         return getEntry("$parent/en_us.$extension") != null
     }
 
-    // Read the configured directory last so it overrides generic translations.
     val candidates = entries().asSequence().filter { matches(it.name) }
     val files = candidates.sortedBy { it.name.substringBeforeLast('/') == directory }
     return buildMap {
@@ -201,7 +200,6 @@ internal fun ZipFile.localize(
 
             val name = lang["$root.name"]?.takeUnless { it == rule.name }
             val desc = lang["$root.desc"]?.takeUnless { it == rule.description }
-            // The jar parser includes the scalar additional note in extras.
             val additional = "$root.additional"
             val note = english[additional]?.takeIf { it in rule.extras }
             val keys = translatedExtras[root].orEmpty()
