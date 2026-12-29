@@ -116,5 +116,5 @@
     "requiredShort": "Req.",
     "suggestedShort": "Sug.",
     "missingShort": "None",
-    "statsOptionsHelp": "Required and suggested options count distinct values per type across all variants, including manual options. The last column counts definitions with no options."
+    "statsOptionsHelp": "Required and suggested options count distinct values per type across all variants, including manual options. The last column excludes Java primitive types and String."
 }

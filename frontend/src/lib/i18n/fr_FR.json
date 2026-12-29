@@ -116,5 +116,5 @@
     "requiredShort": "Oblig.",
     "suggestedShort": "Sugg.",
     "missingShort": "Sans",
-    "statsOptionsHelp": "Les options obligatoires et suggérées comptent les valeurs distinctes par type, toutes variantes et options manuelles comprises. La dernière colonne compte les définitions sans options."
+    "statsOptionsHelp": "Les options obligatoires et suggérées comptent les valeurs distinctes par type, toutes variantes et options manuelles comprises. La dernière colonne exclut les types primitifs Java et le type String."
 }

@@ -116,5 +116,5 @@
     "requiredShort": "必要",
     "suggestedShort": "建議",
     "missingShort": "無選項",
-    "statsOptionsHelp": "必要選項和建議選項按類型分別統計不重複的值，涵蓋所有變體和手動新增的選項。最後一欄統計沒有選項的規則定義數量。"
+    "statsOptionsHelp": "必要選項和建議選項按類型分別統計不重複的值，涵蓋所有變體和手動新增的選項。最後一欄不包含 Java 基本型別和 String。"
 }

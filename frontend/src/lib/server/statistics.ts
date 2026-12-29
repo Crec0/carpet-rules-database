@@ -1,5 +1,6 @@
 import { supportedVersions, versionRanges, type RuleCard } from "../catalog";
 
+const excludedMissingTypes = new Set(["boolean", "byte", "short", "int", "long", "float", "double", "char", "String"]);
 const order = new Intl.Collator("en", { numeric: true });
 function choices(values: Set<string>) {
     const list = [...values];
@@ -63,7 +64,7 @@ export function statistics(cards: RuleCard[], projectName: (repo: string) => str
                 for (const option of rule.options) {
                     choices.add(optionLabel(type, option));
                 }
-            } else {
+            } else if (!excludedMissingTypes.has(type)) {
                 counts.missing++;
                 missing.push({
                     id: rule.id,

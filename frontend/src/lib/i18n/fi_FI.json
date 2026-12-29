@@ -116,5 +116,5 @@
     "requiredShort": "Pak.",
     "suggestedShort": "Ehd.",
     "missingShort": "Ei ole",
-    "statsOptionsHelp": "Pakolliset ja ehdotetut vaihtoehdot lasketaan tyypeittäin kaikista versioista, myös käsin lisätyistä vaihtoehdoista. Sama arvo lasketaan vain kerran saraketta kohden. Viimeinen sarake näyttää, kuinka monelta määritelmältä puuttuvat vaihtoehdot."
+    "statsOptionsHelp": "Pakolliset ja ehdotetut vaihtoehdot lasketaan tyypeittäin kaikista versioista, myös käsin lisätyistä vaihtoehdoista. Sama arvo lasketaan vain kerran saraketta kohden. Viimeinen sarake ei sisällä Javan primitiivityyppejä eikä String-tyyppiä."
 }

@@ -116,5 +116,5 @@
     "requiredShort": "必选",
     "suggestedShort": "建议",
     "missingShort": "无选项",
-    "statsOptionsHelp": "必选项和建议选项按类型分别去重统计，涵盖所有变体和手动添加的选项。最后一列统计没有选项的规则定义数量。"
+    "statsOptionsHelp": "必选项和建议选项按类型分别去重统计，涵盖所有变体和手动添加的选项。最后一列不包括 Java 基本类型和 String。"
 }

@@ -260,8 +260,8 @@ test("statistics distinguish project rules, variants and duplicate names", () =>
     expect(stats.projects[0].games).toEqual({ 1.21: 1, "1.20": 1 });
     expect(stats.duplicates[0].owners).toEqual(["A", "B"]);
     expect(stats.folded[0].count).toBe(2);
-    expect(stats.types).toEqual([{ type: "int", required: ["1"], suggested: ["1"], missing: 1 }]);
-    expect(stats.missing[0].project).toBe("B");
+    expect(stats.types).toEqual([{ type: "int", required: ["1"], suggested: ["1"], missing: 0 }]);
+    expect(stats.missing).toEqual([]);
 });
 
 test("both duplicate lists put the highest counts first and break ties by name", () => {
@@ -346,10 +346,19 @@ test("option counts deduplicate each type and column across projects and variant
     ];
     const stats = statistics(foldRules(list, projectName), projectName, []);
     expect(stats.types).toEqual([
-        { type: "boolean", required: ["false", "true"], suggested: ["false", "true"], missing: 2 },
+        { type: "boolean", required: ["false", "true"], suggested: ["false", "true"], missing: 0 },
         { type: "String", required: ["true"], suggested: [], missing: 0 }
     ]);
-    expect(stats.missing).toHaveLength(2);
+    expect(stats.missing).toEqual([]);
+});
+
+test("missing options exclude Java primitives and String but include custom types", () => {
+    const types = ["boolean", "byte", "short", "int", "long", "float", "double", "char", "String", "Mode"];
+    const cards = types.map((type) => ({ ...rules[0], name: type, type, options: [] }));
+    const stats = statistics(cards, projectName, []);
+    expect(stats.missing.map((row) => row.type)).toEqual(["Mode"]);
+    expect(stats.types.reduce((sum, row) => sum + row.missing, 0)).toBe(1);
+    expect(stats.total).toBe(types.length);
 });
 
 test("promoted float choices and defaults use short labels without rounding genuine doubles", () => {

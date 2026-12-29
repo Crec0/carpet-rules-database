@@ -106,7 +106,7 @@ The [statistics page](https://carpet-rules.crec.dev/statistics/) uses different 
 | --- | --- |
 | Minecraft version | A card that supports that version, even if several definitions match. |
 | Options by Type | A distinct choice for that type across all definitions. Required and suggested choices count separately. |
-| Rules Without Options | An individual definition that still has no choices after applying manual options. |
+| Rules Without Options | A definition with no choices after applying manual options. Excludes Java primitives and `String`. |
 
 For example, a hundred boolean rules that all require `true` or `false` contribute two required choices to the `boolean` row.
 
