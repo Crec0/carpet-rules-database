@@ -86,7 +86,6 @@
         };
     });
 
-    // The initial HTML includes cards and releases, so browsing can start without the search index.
     function prepareSearch() {
         if (app.status === "idle") {
             void app.load(controller.signal);
@@ -97,14 +96,12 @@
         if (!mounted) {
             return;
         }
-        // A shared page can filter its single card until the visitor clears it.
         const needsBrowseIndex = !shared && (data.sharedId || !defaultBrowse);
         if (app.language !== "en_US" || needsBrowseIndex) {
             prepareSearch();
         }
     });
 
-    // Count a settled search once, even when filters or the page change afterwards.
     const searchQuery = $derived.by(() => {
         const terms = searchTerms(app.filters.nameFilter);
         return terms.join("|").toLowerCase();
@@ -142,7 +139,6 @@
         }
         previous = app.status === "failed" && app.query ? "" : key;
         const target = browseTarget();
-        // Without the index, clearing a shared rule requires a full page load to get the other cards.
         if (data.sharedId && !shared && app.status === "failed") {
             location.replace(target);
             return;

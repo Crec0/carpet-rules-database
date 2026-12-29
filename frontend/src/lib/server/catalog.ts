@@ -21,7 +21,6 @@ import { error } from "@sveltejs/kit";
 
 const repositories = Object.fromEntries(readProjects(catalog));
 export const projectName = (repo: string) => repositories[repo]?.name ?? repo;
-// Apply website-only options after generating stable links from the original data.
 const rules = prepareRules(applyOptions(identifyRules(JSON.parse(rawRules)), options, repositories));
 export const cards = foldRules(rules, projectName);
 export const languages = availableLanguages(rules);
@@ -51,7 +50,6 @@ function english({ translations, legacyId, ...rule }: Rule) {
 
 export function browsePage(number: number, shared?: (typeof rules)[number]): BrowsePage {
     const start = (number - 1) * pageSize;
-    // The full index carries translations. Avoid duplicating them in the initial English HTML.
     const page: RuleCard[] = [];
     if (shared) {
         page.push(english(shared));

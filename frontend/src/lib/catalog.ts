@@ -188,7 +188,6 @@ export function foldRules(
     });
 }
 
-// Keep publication order intact for the project link and for ties between game versions.
 export function releasesByMinecraft(releases: Release[], selected: string[] = []) {
     const visible: Release[] = [];
     for (const release of releases) {
@@ -216,19 +215,18 @@ export function supportedVersions(rule: Rule, selected: string[] = []) {
     return selectedGames(games, selected);
 }
 
-// Use the full descending release list. Filtered options can hide unsupported gaps.
-export function versionRanges(games: string[], allVersions: string[]) {
+export function versionRanges(games: string[], allVersionsDescending: string[]) {
     const supported = new Set(games);
     const ranges: string[] = [];
-    for (let i = 0; i < allVersions.length; i++) {
-        const newest = allVersions[i];
+    for (let i = 0; i < allVersionsDescending.length; i++) {
+        const newest = allVersionsDescending[i];
         if (!supported.has(newest)) {
             continue;
         }
-        while (i + 1 < allVersions.length && supported.has(allVersions[i + 1])) {
+        while (i + 1 < allVersionsDescending.length && supported.has(allVersionsDescending[i + 1])) {
             i++;
         }
-        const oldest = allVersions[i];
+        const oldest = allVersionsDescending[i];
         ranges.push(newest === oldest ? newest : `${newest}–${oldest}`);
     }
     return ranges.join(", ");
@@ -246,7 +244,6 @@ export function publicationFor(rule: Rule, selected: string[] = []) {
     });
 }
 
-// Thousands of rules share the same publication links and compatibility lists.
 export function packRules(rules: Rules): SearchIndex {
     const releases: Release[] = [];
     const ids = new Map<string, number>();

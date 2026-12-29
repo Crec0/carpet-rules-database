@@ -10,7 +10,6 @@ validateSite(site);
 
 export default defineConfig({
     define: { __BUILD_INFO__: JSON.stringify(buildInfo()) },
-    // Static builds write thousands of HTML files and share images alongside src.
     server: { watch: { ignored: ["**/build/**"] } },
     plugins: [
         sveltekit({

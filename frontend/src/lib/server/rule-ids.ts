@@ -19,7 +19,6 @@ export function identifyRules(input: unknown): Rules {
     const ids = new Set<string>();
     return parse(RulesSchema, input).map(({ conditions, ...rule }) => {
         const { type } = rule;
-        // Use the generator's rule identity. Publishing another release must not change a link.
         const idFor = (fieldType: string) =>
             createHash("sha256")
                 .update(
@@ -44,7 +43,6 @@ export function identifyRules(input: unknown): Rules {
             throw new Error(`Duplicate rule ID for ${rule.repo}/${rule.name}`);
         }
         ids.add(id);
-        // Links copied before the generator normalized Java wrappers still resolve.
         const boxed = boxedNames.get(type);
         return boxed ? { ...rule, id, legacyId: idFor(boxed) } : { ...rule, id };
     });

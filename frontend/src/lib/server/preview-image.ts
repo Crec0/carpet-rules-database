@@ -31,7 +31,6 @@ function wrap(text: string, max: number) {
             lines.push(line);
         }
         line = "";
-        // Long commands, URLs and scripts without spaces can span several lines.
         for (const char of word) {
             if (ctx.measureText(line + char).width > max) {
                 lines.push(line);
@@ -48,7 +47,6 @@ function wrap(text: string, max: number) {
 
 function layout(card: Preview, size: number) {
     ctx.font = font(size);
-    // Pack long lists of short notes together before reducing the font any further.
     const paragraphs =
         size <= 20 && card.notes.length > 2 ? [card.notes[0], card.notes.slice(1).join(" • ")] : card.notes;
     const notes = paragraphs.map((note) => wrap(note, contentWidth));
@@ -82,7 +80,6 @@ export async function previewImage(card: Preview) {
     ctx.font = font(54, true);
     ctx.fillText(card.name, margin, 110, contentWidth);
 
-    // Keep long notes and validators in the image whenever they fit legibly.
     let body = layout(card, 32);
     while (body.noteHeight + body.detailHeight > 370 && body.size > 18) {
         body = layout(card, body.size - 2);

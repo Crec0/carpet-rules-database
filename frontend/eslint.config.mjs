@@ -20,7 +20,6 @@ export default defineConfig(
             globals: { ...globals.browser, __BUILD_INFO__: "readonly" },
             parserOptions: { parser: ts.parser }
         },
-        // Static links and shallow URL updates use the custom domain root (paths.relative is false).
         rules: { "svelte/no-navigation-without-resolve": ["error", { ignoreLinks: true, ignoreGoto: true }] }
     },
     {

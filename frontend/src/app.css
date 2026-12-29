@@ -54,7 +54,6 @@ kbd {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Theme and layout variables */
 :root {
     --paper: #edeef0;
     --surface: #f9f9fa;
@@ -127,7 +126,6 @@ svg {
     outline-offset: 2px;
 }
 
-/* Page header and navigation */
 .frame {
     width: min(100% - var(--gutter) * 2, 1460px);
     margin-inline: auto;
@@ -185,7 +183,6 @@ svg {
     top: 1px;
 }
 
-/* The darker top face carries less visual weight against the dark header. */
 .dark .brand img {
     top: -1px;
 }
@@ -235,7 +232,6 @@ svg {
     font-weight: 650;
 }
 
-/* Search and select controls */
 .search,
 select {
     display: flex;
@@ -333,7 +329,6 @@ kbd {
     background: var(--surface);
 }
 
-/* Loading indicator */
 .loading {
     position: absolute;
     bottom: -1px;
@@ -367,7 +362,6 @@ kbd {
     }
 }
 
-/* Workspace and filter panel */
 .workspace {
     margin-block: 24px 36px;
     align-items: start;
@@ -577,7 +571,6 @@ footer {
     grid-column: 1 / -1;
 }
 
-/* Results toolbar and pagination */
 .toolbar,
 .card-top,
 footer {
@@ -663,7 +656,6 @@ h1 {
     margin-bottom: 16px;
 }
 
-/* Rule cards */
 .rules {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -808,7 +800,6 @@ h1 {
     font-weight: 600;
 }
 
-/* Rule details and validation */
 .rule-meta {
     display: grid;
     grid-template-columns: 8rem minmax(0, 1fr);
@@ -896,7 +887,6 @@ h1 {
     color: var(--brand);
 }
 
-/* Release dialog */
 dialog.release-dialog {
     margin: auto;
     width: min(640px, 100% - 28px);
@@ -1058,7 +1048,6 @@ dialog.release-dialog {
     }
 }
 
-/* Pagination footer and notices */
 footer {
     margin: 24px 0;
     font-size: 14px;
@@ -1138,7 +1127,6 @@ footer {
     font-weight: 700;
 }
 
-/* Mobile filter dialog */
 dialog {
     padding: 0;
     border: 0;
@@ -1199,7 +1187,6 @@ dialog .choices {
     color: var(--surface);
 }
 
-/* Responsive layout */
 @media (max-width: 1150px) {
     :root {
         --rail: 260px;

@@ -10,7 +10,6 @@ function choices(values: Set<string>) {
     return list.sort(order.compare);
 }
 
-// Equivalent decimal spellings (1 and 1.0) describe one numeric choice.
 function optionLabel(type: string, value: string) {
     if (type !== "float" && type !== "double") {
         return value;
@@ -26,7 +25,6 @@ function optionLabel(type: string, value: string) {
     return Object.is(number, -0) ? "-0" : String(number);
 }
 
-// Each card counts once per Minecraft version. Its definitions can offer different choices.
 export function statistics(cards: RuleCard[], projectName: (repo: string) => string, versions: string[]) {
     const projects = new Map<string, { name: string; count: number; games: Record<string, number> }>();
     const games: Record<string, number> = {};

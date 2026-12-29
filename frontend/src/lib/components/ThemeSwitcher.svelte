@@ -5,7 +5,6 @@
 
     function toggleMode() {
         const dark = document.documentElement.classList.toggle("dark");
-        // Keep existing visitors' preferences across the upgrade.
         try {
             localStorage.setItem("mode-watcher-mode", dark ? "dark" : "light");
         } catch {

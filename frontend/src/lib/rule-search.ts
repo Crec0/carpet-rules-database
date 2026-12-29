@@ -10,11 +10,8 @@ export function descriptionText(rule: Rule) {
     return lines.join("\n").toLowerCase();
 }
 
-// Catalog records are immutable. Normalize the longer text only once across keystrokes.
 const descriptions = new WeakMap<Rule, string>();
 
-// Minimum edits to match any substring, including swaps of adjacent letters.
-// A zero first row lets a match start anywhere in the rule name.
 function substringDistance(name: string, term: string, limit: number) {
     let previous = new Array<number>(name.length + 1).fill(0);
     let older = previous.slice();
@@ -52,7 +49,6 @@ function rank(name: string, term: string) {
     if (name.includes(term)) {
         return 2;
     }
-    // Keep short searches precise and allow up to three mistakes in longer names.
     if (term.length < 4 || (term.length === 4 && name.length > 5)) {
         return Infinity;
     }
@@ -69,7 +65,6 @@ function rank(name: string, term: string) {
 }
 
 function abbreviationRank(name: string, term: string) {
-    // Allow abbreviated names such as "aircmpst", but avoid widely scattered letters.
     let start = name.indexOf(term[0]);
     while (start >= 0) {
         let end = start;

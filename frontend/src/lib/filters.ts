@@ -56,7 +56,6 @@ export function filterRules(rules: Rules, filters: Filters, projectName: (repo: 
         if (rank === Infinity) {
             continue;
         }
-        // Existing shared URLs can still narrow results with a description-only filter.
         if (filters.descriptionFilter) {
             const text = descriptionText(rule);
             if (!descriptions.some((term) => text.includes(term))) {
@@ -75,7 +74,6 @@ export function filterRules(rules: Rules, filters: Filters, projectName: (repo: 
 
         const inType = !selectedTypes.size || selectedTypes.has(rule.type);
 
-        // Each list ignores its own selection so users can switch or add choices.
         if (inProject && inCategory && inVersion) {
             types.add(rule.type);
         }

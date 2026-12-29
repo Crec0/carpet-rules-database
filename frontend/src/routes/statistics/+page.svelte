@@ -418,7 +418,6 @@
         border-radius: 2px;
     }
 
-    /* Expanded value lists span all four columns and must not resize them. */
     .wide .scroll {
         scrollbar-gutter: stable;
         isolation: isolate;
@@ -482,7 +481,6 @@
         overflow-wrap: anywhere;
     }
 
-    /* Extend the keyboard-accessible toggle over its row, below the two links. */
     tbody tr {
         position: relative;
     }

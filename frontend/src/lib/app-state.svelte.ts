@@ -72,7 +72,6 @@ export class AppState {
     readonly pages = $derived(Math.max(1, Math.ceil(this.total / this.perPage)));
     readonly start = $derived((this.currentPage - 1) * this.perPage);
     readonly visible = $derived.by(() => {
-        // Preserve the prerendered cards and open details while search loads.
         if (!this.localized) {
             return this.initial.rules;
         }

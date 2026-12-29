@@ -13,7 +13,6 @@ export function startAnalytics() {
         const script = document.createElement("script");
         script.src = umami.scriptUrl;
         script.dataset.websiteId = umami.websiteId;
-        // Updating the filters rewrites the URL on every keystroke.
         script.dataset.autoTrack = "false";
         script.dataset.excludeSearch = "true";
         script.dataset.excludeHash = "true";
@@ -31,7 +30,6 @@ export function track(name?: string, data?: Properties) {
     }
     const url = location.pathname;
     const referrer = document.referrer ? new URL(document.referrer).origin : "";
-    // Queue early actions until the script loads. A blocked tracker must never interrupt browsing.
     void tracker
         .then((client) =>
             client?.track((defaults) => ({

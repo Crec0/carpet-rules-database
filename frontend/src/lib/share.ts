@@ -10,7 +10,6 @@ export function rulePath(id: string, params = new URLSearchParams()) {
     return query.size ? path + "?" + query : path;
 }
 
-// A static preview represents the whole card, including every compatible release.
 export function rulePreview(rule: Rule, project: string, versions: string[]) {
     const value = (item: unknown) => displayValue(item, en.unknown);
     const details: [string, string][] = [

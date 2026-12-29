@@ -17,7 +17,6 @@ const entry = v.strictObject({
 const schema = v.strictObject({ options: v.optional(v.array(entry), []) });
 
 function specificity(item: v.InferOutput<typeof entry>) {
-    // A rule name takes priority over a category, then a type-only fallback.
     const nameWeight = item.name ? 2 : 0;
     const categoryWeight = item.category ? 1 : 0;
     return nameWeight + categoryWeight;
