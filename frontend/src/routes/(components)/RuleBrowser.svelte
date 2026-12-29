@@ -86,6 +86,11 @@
         };
     });
 
+    function clearSearch() {
+        app.filters.nameFilter = "";
+        search.focus();
+    }
+
     function prepareSearch() {
         if (app.status === "idle") {
             void app.load(controller.signal);
@@ -268,7 +273,7 @@
                 clearLabel={m.clearSearch}
                 strictLabel={m.strictMatch}
                 bind:strict={app.filters.strictMatch}
-                placeholder={app.filters.strictMatch ? m.rules : m.placeholder}
+                placeholder={app.filters.strictMatch ? m.strictMatch : m.placeholder}
                 bind:value={app.filters.nameFilter}
             />
             <button
@@ -316,10 +321,12 @@
                     <Chart size={18} /><span>{m.statistics}</span>
                 </a>
             </div>
-            <div class="page-options">
-                {@render pageSizePicker()}
-                {@render pager()}
-            </div>
+            {#if app.total > 0}
+                <div class="page-options">
+                    {@render pageSizePicker()}
+                    {@render pager()}
+                </div>
+            {/if}
         </div>
         {#if app.status === "failed"}
             <div class="notice warning" role="alert">
@@ -329,25 +336,49 @@
             </div>
         {/if}
         {#if app.activeCount}
-            <div class="active-filters">
+            <div class="active-filters" role="group" aria-label={m.filters}>
+                {#if searchQuery}
+                    <button
+                        class="tag remove"
+                        aria-label={m.clearSearch}
+                        onclick={clearSearch}
+                    >
+                        <Search size={14} />
+                        {#if app.filters.strictMatch}<span>{m.strictMatch}</span>{/if}
+                        <strong>{app.filters.nameFilter}</strong>
+                        <X size={14} />
+                    </button>
+                {/if}
                 {#if app.filters.ruleId}
-                    <button class="tag remove" onclick={() => (app.filters.ruleId = "")}>
+                    <button
+                        class="tag remove"
+                        aria-label={ui.format("remove", { value: m.shared })}
+                        onclick={() => (app.filters.ruleId = "")}
+                    >
                         {m.shared}
                         <X size={14} />
                     </button>
                 {/if}
                 {#each filterKinds as filter (filter)}
                     {#each app.filters[`${filter}Filter`] as value (value)}
-                        <button class="tag remove" onclick={() => app.toggle(filter, value)}>
-                            {#if filter === "minecraft"}Minecraft
-                            {:else if filter === "type"}{m.type} ·
-                            {/if}{value}
+                        {const label = $derived(filter === "minecraft" ? "Minecraft" : m[filter])}
+                        <button
+                            class="tag remove"
+                            aria-label={ui.format("remove", { value: label + " " + value })}
+                            onclick={() => app.toggle(filter, value)}
+                        >
+                            <span>{label}</span>
+                            <strong>{value}</strong>
                             <X size={14} />
                         </button>
                     {/each}
                 {/each}
                 {#if app.filters.descriptionFilter}
-                    <button class="tag remove" onclick={() => (app.filters.descriptionFilter = "")}>
+                    <button
+                        class="tag remove"
+                        aria-label={ui.format("remove", { value: app.filters.descriptionFilter })}
+                        onclick={() => (app.filters.descriptionFilter = "")}
+                    >
                         {ui.format("description", { value: app.filters.descriptionFilter })}
                         <X size={14} />
                     </button>
@@ -362,7 +393,21 @@
                 <Search size={28} />
                 <h2>{m.noRules}</h2>
                 <p>{m.tryAgain}</p>
-                <button class="primary" onclick={() => app.reset()}>{m.clearFilters}</button>
+                {#if app.filters.strictMatch && searchQuery}
+                    <button
+                        class="primary"
+                        onclick={() => {
+                            app.filters.strictMatch = false;
+                            search.focus();
+                        }}
+                    >
+                        {m.broadenSearch}
+                    </button>
+                {:else if searchQuery}
+                    <button class="primary" onclick={clearSearch}>{m.clearSearch}</button>
+                {:else}
+                    <button class="primary" onclick={() => app.reset()}>{m.clearFilters}</button>
+                {/if}
             </div>
         {:else}
             <div class="rules">

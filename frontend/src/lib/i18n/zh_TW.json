@@ -11,6 +11,7 @@
     "loadError": "無法載入搜尋資料。你仍可瀏覽已儲存的頁面。",
     "retry": "重試",
     "noRules": "找不到符合的規則",
+    "broadenSearch": "關閉精確比對並搜尋",
     "tryAgain": "請嘗試其他關鍵字或移除篩選條件。",
     "filters": "篩選",
     "reset": "全部重設",

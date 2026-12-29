@@ -11,6 +11,7 @@
     "loadError": "Search data couldn’t load. You can still browse the saved pages.",
     "retry": "Retry",
     "noRules": "No Matching Rules",
+    "broadenSearch": "Search without exact matching",
     "tryAgain": "Try a different search or remove a filter.",
     "filters": "Filters",
     "reset": "Reset All",

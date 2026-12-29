@@ -11,6 +11,7 @@
     "loadError": "无法加载搜索数据。你仍然可以浏览已保存的页面。",
     "retry": "重试",
     "noRules": "未找到匹配的规则",
+    "broadenSearch": "关闭精确匹配并搜索",
     "tryAgain": "请尝试其他关键词或移除筛选条件。",
     "filters": "筛选",
     "reset": "全部重置",

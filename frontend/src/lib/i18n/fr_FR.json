@@ -11,6 +11,7 @@
     "loadError": "Impossible de charger les données de recherche. Les pages enregistrées restent accessibles.",
     "retry": "Réessayer",
     "noRules": "Aucune règle trouvée",
+    "broadenSearch": "Rechercher sans correspondance exacte",
     "tryAgain": "Essayez une autre recherche ou retirez un filtre.",
     "filters": "Filtres",
     "reset": "Tout réinitialiser",

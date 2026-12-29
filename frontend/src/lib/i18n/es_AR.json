@@ -11,6 +11,7 @@
     "loadError": "No se pudieron cargar los datos de búsqueda. Podés seguir viendo las páginas guardadas.",
     "retry": "Reintentar",
     "noRules": "No se encontraron reglas",
+    "broadenSearch": "Buscar sin coincidencia exacta",
     "tryAgain": "Probá otra búsqueda o quitá un filtro.",
     "filters": "Filtros",
     "reset": "Restablecer todo",

@@ -656,6 +656,31 @@ h1 {
     margin-bottom: 16px;
 }
 
+.active-filters .remove {
+    max-width: 100%;
+    min-height: 34px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.active-filters .remove:hover {
+    border-color: var(--muted);
+    background: var(--wash);
+}
+
+.active-filters span {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.active-filters .remove strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 30ch;
+}
+
 .rules {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1120,6 +1145,14 @@ footer {
     text-align: center;
     gap: 10px;
     padding-block: 55px;
+}
+
+.empty p {
+    color: var(--muted);
+}
+
+.empty .primary {
+    margin-top: 8px;
 }
 
 .empty h2 {

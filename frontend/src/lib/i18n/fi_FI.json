@@ -11,6 +11,7 @@
     "loadError": "Hakutietoja ei voitu ladata. Voit silti selata tallennettuja sivuja.",
     "retry": "Yritä uudelleen",
     "noRules": "Ei vastaavia sääntöjä",
+    "broadenSearch": "Hae ilman tarkkaa vastaavuutta",
     "tryAgain": "Kokeile toista hakua tai poista suodatin.",
     "filters": "Suodattimet",
     "reset": "Nollaa kaikki",
