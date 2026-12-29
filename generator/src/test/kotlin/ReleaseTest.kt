@@ -1,5 +1,6 @@
 import dev.crec.generator.Publication
 import dev.crec.generator.RuleDatabase
+import dev.crec.generator.SourceReference
 import dev.crec.generator.moshi
 import dev.crec.generator.processor.Rule
 import dev.crec.generator.processor.RuleTranslation
@@ -31,6 +32,31 @@ class ReleaseTest {
             emptyList(),
             emptyList(),
         )
+
+    @Test
+    fun catalogRemovalPrunesPublishedAndSourceRulesOnResume() {
+        withTempFile { file ->
+            val publication = Publication(listOf("1.21"), "release/a", "2")
+            val source = SourceReference("tree/a", "a", listOf("1.21"))
+            val original = RuleDatabase()
+            original.add("kept", rule, publication)
+            original.add("removed", rule, publication)
+            original.replaceSource("unpublished", source, listOf(rule))
+            original.save(file)
+
+            val resumed = RuleDatabase()
+            resumed.restore(file)
+            assertEquals(2, resumed.retainRepositories(setOf("kept")))
+            assertNull(resumed.source("unpublished"))
+            assertTrue(resumed.save(file))
+
+            val saved = RuleDatabase()
+            saved.restore(file)
+            assertTrue(saved.hasGame("kept", "1.21"))
+            assertEquals(0, saved.retainRepositories(setOf("kept")))
+            assertFalse(saved.save(file))
+        }
+    }
 
     @Test
     fun addingAReleaseChangesOnlyOneLineAndKeepsVersionOrder() {

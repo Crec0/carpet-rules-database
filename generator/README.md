@@ -132,9 +132,9 @@ The generator refreshes each list after seven days to catch edits that leave the
 
 ### Remove a project
 
-Delete its entry from `repos.toml`. The next online run removes its records from `versions.json` and `scans.json`. Even with `--project`, the generator checks the entire catalog before it removes records. If you use `--config` with a smaller catalog, give it a separate output directory.
+Delete its entry from `repos.toml`. The next online run removes its rules from `parsed_data.json` and its records from `versions.json` and `scans.json`. Even with `--project`, the generator checks the entire catalog before it removes records. If you use `--config` with a smaller catalog, give it a separate output directory.
 
-Older scan records contain only asset hashes. The generator matches them to repositories as it lists releases. It discards unmatched hashes after a successful full run. This cleanup leaves published rules in `parsed_data.json` intact.
+Older scan records contain only asset hashes. The generator matches them to repositories as it lists releases. It discards unmatched hashes after a successful full run.
 
 An initial scan that finds no rules still counts as scanned. If a replacement yields no rules for a Minecraft version that already has data, the generator keeps the previous rules and retries on the next run.
 

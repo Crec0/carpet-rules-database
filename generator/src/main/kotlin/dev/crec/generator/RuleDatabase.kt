@@ -55,6 +55,15 @@ class RuleDatabase {
 
     fun hasPublications(repo: String) = repo in projects && repo !in sources
 
+    fun retainRepositories(repos: Set<String>): Int {
+        val before = projects.size
+        if (projects.keys.retainAll(repos)) {
+            sources.keys.retainAll(repos)
+            modified = true
+        }
+        return before - projects.size
+    }
+
     fun replaceSource(
         repo: String,
         reference: SourceReference,

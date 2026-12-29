@@ -107,7 +107,10 @@ private fun runGenerator(args: Array<String>) {
                 System.err.println("::warning::${project.repo} - ${e.message}")
             }
         }
-        pruneCaches(catalog.mapTo(hashSetOf()) { it.repo }, requested, failures, index, report)
+        val repos = catalog.mapTo(hashSetOf()) { it.repo }
+        val removed = database.retainRepositories(repos)
+        if (removed > 0) println("[state] Removed rules for $removed projects outside the catalog")
+        pruneCaches(repos, requested, failures, index, report)
         println("[state] Saving compatibility index and version report")
         index.save()
         report.save()
