@@ -17,2077 +17,2353 @@
     "key": "fa4e9d1ad1fdec718e5c78292f7a9ecbdf88fef17aae76eb1f057a7e94ad4723",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "1b5631d140afba916af8961e575329981814631bf9b8504df67c85aa67896335",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "e996fa995803e00f79c067cd44e74a3924fd7fbdfa7a8a46d492f4e3caf74f31",
     "requirements": [
       "1.17.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "304f3cede1400b8eecd6d4cf025d19f46fd582d402160b73b628f7f7ba9b9a7d",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "e61143c160bce203219607a0817f46ce6b8d0c5d8b0167129f145f98fcdb95c5",
     "requirements": [
       "~1.19"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "d5b275517c019992411474fcb43d674317f9e2167df858800cbef7ac37f2d8f2",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "a8a0faa63240e32380749f9bdc40d6720181a44c18fc60383ea6ce0a197ad1c7",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "d5d371514a850404811b168eb41dba78c9f0dc622b4cd91f6fa9c34cf7b752c1",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "19fc80d3e027533e0fb4dc1ff06c69b741ecce30d06f7194c3c23b5733d6c6ff",
     "requirements": [
       "1.20.1+"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "bcd05aee0f55ab57178ca70fb72b83a0fb85193fb5761b1188f112a499c3b526",
     "requirements": [
       "1.20.1+"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "67fd058fd3297e730d5dd21e14b87d086026078263d03e93f01046ec0df79a26",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "ChronosServer/chronos-carpet-addons"
   },
   {
     "key": "0a912253a6138ab2733ecc90ca4dcb3a437c2a2d23f430e82bae24f517866368",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "EpsilonSMP/Epsilon-Carpet"
   },
   {
     "key": "2484055a72acb9f2c0f1071e7af6c2a0cb72cedc1e35af996a30d7c43e08cc7c",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "EpsilonSMP/Epsilon-Carpet"
   },
   {
     "key": "e216c45d9e00cdb9bb73cb96a65992d33d893ddb0f19fca1fba4957c43d29911",
     "requirements": [
       ">=1.21.10"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "4c492509e32032f0042c8eb2609b8689327c144d0d6da4260883028606037f19",
     "requirements": [
       ">=1.21.11"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "14b55ed110d5cabf65bc873d4538a80cd336285784aa55084a86521dbaf3ce8e",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "LiteTechMC/litetech-additions"
   },
   {
     "key": "c94242045bcc691790f49cd3fa3d65ae5ce6945d130b40e86d13d7e7d83e430d",
     "requirements": [
       "^1.16.2"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "a28dfe0255b471500a27a7daaa3d6f41a2fffa6f5595514671462c10b255b3f2",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "1fec3a5434e45aa872b14ade8761eacf706f60412ec8de1e3312bc1f3ac0a9eb",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "843af3f507f1bdd4083dbcfcb45ab3820ee6d74fcbbbcb90795eef40593fceb7",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "2368b798ac307a3714aefb8ebfc582ce3869a72e4133721ad1d7caf63a805230",
     "requirements": [
       "*"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "af70fda409fc1a6d20c6a4fc6caeef4984bd7cd697dd415f744adbc3cd827a28",
     "requirements": [
       "*"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "eb26048c43bf2dcb489465b52e08e34860df9d6e70fdf72fc6b135d12bfa274c",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "chiraagChakravarthy/SubTick"
   },
   {
     "key": "ef92195b5dcf22739e06ef735c18a2e39dd3ba9e925cd1f405d37af21c90a006",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "chiraagChakravarthy/SubTick"
   },
   {
     "key": "45e448d7e186a02d50c20fc0a41b568428aa0405140e3ef24901f9ac8798015e",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "enjarai/swaggy-carpet-addon"
   },
   {
     "key": "eefb6bec58097af07334d0cb5c757f410d208aeb739d25787659a189a927027c",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "fb2dcc86c0112022e6b75deb443dc6d8dcdd01974fb0891320aabb3956718e15",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "8b1d8314d81baf09cd6fc276cbbcaa5ca0b8d7c56f49171ccf2f7604bb8af8f5",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "2a2670b582480d96789f5871bfb6269ad14896441a585fd382a0c9a48e6f81b5",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "d908cd25240f7121738ece557fa45a340b6d568bdd479de7b58e4e5e7378963d",
     "requirements": [
       ">=1.20"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "93dd9701c258e5d80d6d4ab60d366a6dc9c18ba2be872c5c1cb7dde193b25196",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "ec8eca0377b004065a561e81f484755779426cd928ac77fb57f6cdbd3f3dffd0",
     "requirements": [
       "~1.21.11"
-    ]
+    ],
+    "repo": "ZhangSihanQWQ/Carpet-SRU-Addition"
   },
   {
     "key": "96079bb91b1d6b0d3ad0575e48fe82ac1cc4264eaa1abd0c149343baef0fc644",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "adryd325/ceramic"
   },
   {
     "key": "9e4bf111a2d6249d25ddb6b255059937788c155c98647a67efc0b66da794ab8e",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "adryd325/ceramic"
   },
   {
     "key": "1b78d33509e194873b09dc0a660985ce71ca004d1479ad214e2ed1c653db4f4d",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "147a9eb65c68d2ce5b8158f34d231451b154932bd37a7da8227781caae698a1a",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "035187cfabbcf3fb23a26e63df7a5b2cc9e2f7f862138b764830bc6ecfd59a5e",
     "requirements": [
       ">=1.19.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "4dd6e13aae882a4b362f9a4cf2b029c074e842ebf2342e89ba6f0aaecb50ed0c",
     "requirements": [
       ">=1.20.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "c0a902d44435f25da2efa665330ef19e52e16a54fb7dcd3c9036f4cd4df88df6",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "ae3d881a5acb1149bb72c85aea17bc446f415f012182c94e323ab2157882aa28",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "574d6e19ca86bc0376e099793e0c89bdafe296016194a63a0e48b0ad2841c28e",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "d28e252699cce8f6d1444293e2bf3fcb175aa466c712197ebbe35bc7342c2054",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "0d9c485b091b6664efaf3ac197e34f5c1b27643466047e5d5b00d70c943af072",
     "requirements": [
       "1.20.1+"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "62e69c6e4046bd9b7df1b5068271700e8d9c7ea9164158f70cb9428c237c41ee",
     "requirements": [
       "1.20.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "5908c6ca43c3d19271e7dce08f279a7764606d67972b22639946624129b9ad65",
     "requirements": [
       ">=1.21.9"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "a684b297c1a96fe5c49525ddfd8fe2360919e2325242515d6fe20112f6ff5794",
     "requirements": [
       ">=26.1"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "d899cb081c5d6faf7c4efc723266d0253b81fdcb968cfd179e51256676e98609",
     "requirements": [
       "^1.16.2"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "b1e40f6d5775b09bbcb47c4b9a792c6c0ffca3150a724048c54e0aea35ba427b",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "99e148fd7bb8ec90dfc76c2302d739950b7dab32b3cd2e3b6665bcc60c892b9c",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "f0f0d1766d673ece73aa244b23900f49ed0976442c52ccdfa81a7e6215596490",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "df2d62fdc217e92d1f60c15c27e3b97aa968dfe13b7f2b026585a0efc7642ddf",
     "requirements": [
       "*"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "aa77de745533b18f23cf4c9b2e3ec622ed763599cfb3a21c3f9157f6d5884f31",
     "requirements": [
       "*"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "58ef3457cddff4a1a3036650e3a560ef8b8fa7e80c8678ec9c2af8bc28f32f4a",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "chiraagChakravarthy/SubTick"
   },
   {
     "key": "4ea3e4fe2fa24462b7ed1ede4a7b1a61156da7b39348a20563237b3039f6c6bd",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "a9d38953987880660b3e53bd796f961869bb3213b2798db11a834cfec6459fae",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "9aab7884a2123bfb7411f0f26fd341d74b03b3ecdafaf2a69b465f426c7b69c9",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "7d9bb92241ae10a5efb7f019a4ba0553ba1ca6ecb1312b49c177d850d26816ac",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "3abfec442b17f8486b17d08e4f943dfb9e0d89e5e27b78382f4023cdbe082f55",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "740f187162d0eee92e80271d6c13f894353bb53ea37f358a7b3b92d92585b332",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "074b46be75aa3f90a5759d610eb05f27bfc3d36a5e5b3c7e98c11e4030be2b07",
     "requirements": [
       ">=1.21.8"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "e1eb863420e7fd1db6b4e91f1fe00e1da5fc459d436316b9e62be096b7d8234c",
     "requirements": [
       ">=1.21.5"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "ed0dbc32e77ed1ff5f1ec4688473331975af665ce0bd8b5507f168a99f5784ec",
     "requirements": [
       ">=1.21.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "72fb5d245a1482b8dc25295342bb6bf80cc07a888d4e1b1bc2982923c9c6bc91",
     "requirements": [
       ">=1.21.3"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "d9c019e68a97279f6f5220cae7da2ed34b7f75b0fdbcd9a617f38f14c5b01e45",
     "requirements": [
       ">=1.21.11"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "6e5072d6a42acdf8814da3da98cbd94d06afe108bca17435dde90ec0257cbf93",
     "requirements": [
       "1.21"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "64828cced47f8f1390f09d2a48c68c9a9140433aca84c1788cc111338dc552ea",
     "requirements": [
       ">=1.21.6"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "0cb00b88ff3a952a3f5794bd669efa5fa7ede503b1af72cea0f819e4bdd93007",
     "requirements": [
       "1.21.5"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "2fc5f8593349658ec6678a54b9e03ff83ef3d96fa90a27ba002e82cb3e87297e",
     "requirements": [
       "1.21.4"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "f6f203d0d8c4c158e2e638d44a66b3a86725839f1c02ec669b55b7b796eca44f",
     "requirements": [
       ">=1.21.2"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "f30a6d78c279b5abdcba9a39b4eb06092338882722ce93bca404aec9e6ec902e",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "ffdf28b0e7196220c6b6582d66d9546dc2b5366a8a587c23754318e6a5ed33d7",
     "requirements": [
       "*"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "a74abd88dc980c28a0f0f70eb0bca3ddda1a2190428e77a594458da754117c60",
     "requirements": [
       "1.21.1"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "4f13375347bd29844929cd766a5f285ef8ee1e7ca6f6edc27c1b32b87e6a079c",
     "requirements": [
       "1.20.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "6b0b685e89835b8f44d02443dd64e7cfc259939a706cf94dc43113fce6cf1991",
     "requirements": [
       "1.20.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "500e0667bda9c70aa35e2d6b91a8c6bba68e8daebee2d5106391030ba53c0917",
     "requirements": [
       "1.20.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "4687150581a391d1ae351a20d7e44bc254e0e15ec2fe66ef5266b73346c94271",
     "requirements": [
       "1.20.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "5cdacff26b836621ae29675028a0b6105c15f28be5a945c7f96cf9553fc01172",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "64c1c90f10430319b17df60fed3f8963560478de17e73d33d2fc795619032889",
     "requirements": [
       "1.19.2"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "7ab4fd126fbe49aec2feeda8a450a9d9e117662fc4d947aaca9dcbbf645ffef1",
     "requirements": [
       ">=26.2"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "64c56db1f2585ed12615182540411928cc2c8cacd8d7ab5a40e278cc6cbef62f",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "8468531e418970587fa7bd95fbca986e50a8a37325cf0bd08004cfe6d82a7fbb",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "9b43ca86cecd66eedcd3e811a872754ca910403122c978f7ea21801f334f92af",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "ee80b9605293d0880888c26a465902b6318be788790d88e1edb4f12a032a94fa",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "1da1c19115cc478d957efbaf5a9a9646877396cbd98723ed2c3450516f74c774",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "8e51fee2635e5e6c17b36064fd2cdd63007f8bd44b432a6c2fd269d4dbd0d25e",
     "requirements": [
       ">=1.20.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "ef935fc3db893b7b5ef12e600cd0e320f9ec3ab7a19585fd3f6b39409489ed4a",
     "requirements": [
       ">=1.20.6"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "c94ecdc6982d80a63198dc8e892c9b6bb97d3e4589711e50859a0e313f45e903",
     "requirements": [
       ">=1.21"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "dc58a2258960a29ff4047e1da08f390f9cc4bb36525222555bc19b2d441f9317",
     "requirements": [
       ">=1.21.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "a52c9d5b6470ddb46601ac3135e4a52489683acc14ae8c6311a482343b9e0d06",
     "requirements": [
       ">=1.21.10"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "81ed16d2cf3a9f20b5ed5dab9c805a090a33d5728535b5d518035c04abb6785d",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "90c8481e4f6a128001639771f670006f56e790283b76d818fce82d8cec427a38",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "a8b7605c27960f349d85886b610f50b4ee06c220e8b8b30e89f438c5527a4b10",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "DreamRealmCraft/carpet-DRC-Addition"
   },
   {
     "key": "ba75f0e701ba28762bf7063f0b320f5b123b9ff74206fa5ce98f34ea68ff50b3",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "0b456e3d3fd2d075ce61bf3a1719f04594cf5058f8c66d988616f4564b9d58c7",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "326d1d6a3e99862a7ecc0263e87b80343b468eaef41c1db00492094298ab72dd",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/carpet-redcraft-addons"
   },
   {
     "key": "22cbb7b571818b5f51f6feca89ea97477361fe9f0d605ca7a9c77c53c7dc558a",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "dd0839036d97bd1fda1f46d9151d1e845c27fd38ccee28cbb512a042c4c3d756",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "b0cf08b7edd015ed07e28692e4b7cf47985d88423466095019809ef0fd95da4c",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "0063217bb32c7c7587bdaca3615d619ce301cf686d1448731c321a9a73ae516b",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "7191b6510b6cccb0561ddcf309372c18e869fba9cedd93149f7a9e090e5ec22d",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "4b05d75eeb37183b01c3a76f441affdd69debb7f466c81246ab7eb001640531d",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "a019414bf3d23e703278c640cc1a987c2780d3d0e77b5ecc626583dfcdce203c",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "luisch444/Hosting-luisch-Carpet"
   },
   {
     "key": "9c9c95bb328f1f36f0bd225489a443b6e59d87b7afac7d286e6fa8221840fd15",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "885c8dbdecd8f2941246e710f0ed3822b7a0bcfe9ed1abb8b8687b5b4e92ca2d",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "da4627171d3db67dd34a00bd4e7d33d91882d30f786db3dca20081469f3d4e99",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "76d172f7c5da2a154a5b10bc2b61198c103a49721e4b90d8698c230a23da9377",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "83455cba80f88662d44c3af8cea5ae6049c4331e7e86abd81558b3d8c472baa0",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "Lunaar-SMP/lunaar-carpet-addons"
   },
   {
     "key": "cf0b80c01db0c5be38921f54936226bf542f010a76620eeec988c43876895aab",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "da85d3aa27a5c618036ab5b7704f997a657963b1dc8bb6af671a6ed19c6b16b5",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "65b4479c14f51c51039486048a0526354c983a1e0d35bdf1946964d93f59a3eb",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "79ad0f2c8cd8f984e1f6b2042e5c454e6c8d9275f652bd5bb3103a29c04c9bdc",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "0a19d2ac4956e191c7b0245e210bd4e6e1524091b05810b65b10eab618ec7600",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "dbd1a08acebfc40f7f9d739793b3fdd255906648d2ae8d1d9cf9ad8b299c61aa",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "b6fb7681c4aacfb5b0e5eef97b6b12bc172832f950c586b355341d0f5049b96e",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "e6b09c384dabe76068d2fcd04360bc3e444bf966b32fa530153b7ef1351bd966",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "120c6ddbf473079e45116141fed688a3f9b38f5cb8b9531edacec5501a17ce3d",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "c76c1031018070001ef2eb59bd10a044d6f8f8ecc7869ada8a2ea45848088dd3",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "2fa8ce8f6a26da24273f5028bf960c26fac019fdf4f388c318d06c4da39a29ee",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "b5092da4f485f2515f4a67ef3ea40a9adb224fa84d248446243ef970544ebf2d",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "3daa25f68784cdbf480d9251b4c8d934529a3cbf4cc3f7974faaf2ea50f814b5",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "bcb29773f97b174356fb2447d278b49f07165450659ed45013a3f240d6969d69",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "c1fed26a58050470f3e38d13a70ce86049012b1620f3f76902300ea779f94698",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "00aaac12feb77a9ea81c5a14814dab7f1c24ed0ea43cdf9253e631f8257c9d60",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "7aceee3ca302249a6bd619b71e257e96ae6f2c889bfa735c05b79cd950d735c9",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "2dec4e5e35fb6906cac9c15d6186d5e9b5cbc93854606ce4ad4375f5a317d627",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "04d98f722e54ae49f2bb7064455ff0ec1761f6e03aa8788d4cd956e0f8045648",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "6bcaf187e1f346539e70df6aa9d77e007e3215206c399380e866266659573273",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "4c26fd05d9e58650b709f170e6089c45414c18557e824f01411b2bfe5ea35ba8",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "ee8894e864a607375ab0a32032f789560e09a290418b0b6b705d11a1b302bb78",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "4907b987f4d54d4126986d4ae1bb9fb1c1d15df3dee0cfbcce088bac4b554c35",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "99d320234f8bde338f21176bfca6d1581cfc90c089ad2c2b0d126e6a94e1f147",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "586de7cf4c21658e1806aeec9dee5df1f33cfb5a0be18b6e81f031ce19dd00f5",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "56bd91b081c7f175869a1ac7dec7d2f2212424aa041b4213a5e5e964d3f3eb85",
     "requirements": [
       "1.15.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "8045fb98f4c4ba2dc54ebeeb2fe52588f94fa82403d1d9778c2b96a28c62ab53",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "4b3e4ce67c542bc1d277e80e1a66bf14b99f5122be301255060195c5ada89e8b",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "adf9e14c6fd3a41bd8d8d845d963ac356b28bf403ebe492f73c397b08f6cd17e",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "42ae43af95d5d4fc0a14e2824bd43afa71667b3ec16d98cd0e6caf707a68a0a4",
     "requirements": [
       "1.15.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "7299f6e1ef91bf6a5fbb8935c33977c0511beeeab93af68eb1dc56881f794eab",
     "requirements": [
       "1.17.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "bac25a57516e2a963ca731ef7e79f8c8edfbe8fefdd38f983aa84ab1cd6cb4a6",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "c5585b159bd81f7543147f5a72245747e1990ad7ee1aaf02a93975eccfde4e4f",
     "requirements": [
       ">=1.19.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "3f596eb20638ca6e3eae17ba609182177d2ab2b441742b55798a894559e94a15",
     "requirements": [
       ">=1.20.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "35c2812df2cdf5e7e3338e1f2c44c75bf98002c315361c9704e7d1d2e0db1285",
     "requirements": [
       ">=1.20.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "d9e4a8ccde84957bc5c72e697acc2b90b4591c6d27161e094a51317c7e5aa215",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "657453210879e72493d85858953abad29cf66006fc799da4f233d04c9948dd30",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "db4943732dffc05469af86b2daf36fd6c4688df26be7f4414a370b44d0228ae9",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "4630aa6c22ec7acf2ddeaf360112e39e18d16221f49bc3dd19bb326cef83b733",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "b73470449401292a8d3cdb03e0066d41d0c3314fdfb1e9d31f26ecfa74ebae6f",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "63cabdc1fb46a110d63e8efccf4ea32a0e92515624bc1610d976402db4205988",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "8f341509090e8c4a4e65e51151a31228cb135a2c7690487610f1818de10d3c4f",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "1aaf485203c50689a39695116a72d860116a8fa141709bf792cc4ffe710d9d85",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "0daa30f190a06d815cc3b606e6632a63635b26ea4d2eab608e8efab00bf70e87",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "53c2bd406de9e7f56aa47b8db884ba0fee3cdd7127259357399b52cac97fc13f",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "4657f6f2f365dc58593c885900495375423bfab3bac0dcc5f4ab77141311cbd8",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "RLLD576/Rober-Carpet"
   },
   {
     "key": "81a226e4828224e87f2779c4d3b16a43d4c6dd80602bb8b579ab3940f131bdea",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "2f4b366402359f37bf78e2c93e393ff5c342e07254be35bbd143dc2bb70b33b1",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "fxmorin/WeirdAddons"
   },
   {
     "key": "4d275a373bf3572d89ee1edb40646312128a6f727879a8c94a199b8cec357f5d",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "c3eb128f13e8dd90478841b3a77c41ebf8b9b6a14354391f536383d93cfca999",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "08c1d4deab6281e2558cdca1609d02e9fd49cf48a4848773251baacd477a164f",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "c80a32cc449b1c7ee30245a86c69d3b55d7ed423f88e5a945d941a3754bb4775",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "f955ec2f878c6ef2bec16379ce441b8c15bfd2c40e4e7bdf1279fe54ed1c651e",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "03bf3b182cabbad6343f48645828689dd54087f2cc5c72a68aa687beb121e183",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "ebfd2e09717e07a755d921defa347ed6e68bff20be875dceb6d4373ce2dc7e0d",
     "requirements": [
       "1.14.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "f1947c041727d17278c2022748411c7b84c7a88e726479100a086c67400364db",
     "requirements": [
       "1.14.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "36613a8b48c8892f52beaf38f69f87fcaacc3171040d5b73bbd89c6ccefdc58c",
     "requirements": [
       "1.15.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "6af000f5828f1c26a7ce0e59da986aae3a843638d7f0150a1276c9ae6a20d0f3",
     "requirements": [
       "1.15.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "8f8d033c03d5d29862acf1a126248f11de8f4d070268530868f83b2586a6c165",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "whoImT/carpet-addons"
   },
   {
     "key": "93008a4b7a12dbdcb53a040384867dc3c621547a5c48a33bc5932998eb81cd6d",
     "requirements": [
       ">=1.20.6"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "9fec4cc0e14f848bc3d7fafe3a639d533199eaef6fde6e9691cabf813aae23ea",
     "requirements": [
       ">=1.21.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "001d19a636e917aa3b1d801aaade470d2f118c0d78368ed942f9d306b7c6cc07",
     "requirements": [
       ">=1.21.10"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "3d4be0d9313b17c6a803edb2adbb4cdbec5acdfba5869d841a56a475cb9a2fc9",
     "requirements": [
       ">=1.21.3"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "8bcce12f2c1ec69100e5f53554a355d3549e135f07f22074f04344d0578df4d4",
     "requirements": [
       ">=1.21.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "c8bc909af85c27b0cfa6f5f26dbc573e6682baff7c43cac11708a9d5fa4a9c4e",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "mattymatty97/carpet-shadow"
   },
   {
     "key": "0cff8630d699236d12bf6e168f0cbc90eae2c908c64345c8b4d9aec65de6a08d",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "8a51128292325dfb4df1c8a7094890a7ab0dd39d63f4698c87238617f04b6414",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "cabf0812e3a8949f1d962a47a038b00a7ef13aa0a41157725d605b9b95506413",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "688e1bd15b4386f888b77c5eb010be5e67fd83ee8765baa9f83b61249ce8c83f",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "59443d3091e317321833d81f00d80b7e609a450b907185cc55bc2b5e7a277e3e",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "ea56e36bbb88ca681769a8dfa564a9e0dc3db320442b087e2f979e872fa20bce",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "9679fe7d07247b38fe1f1e0cb8e3e06ba4e942f6433a80b558f0b41d4ae7eb62",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "JohanVonElectrum/Johan-Carpet"
   },
   {
     "key": "0f0e4d79d6eebf77f33399c367ed7b8e2868b64d3dbde09021e3a53f1ab02148",
     "requirements": [
       "1.15.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "7ea63138f6f1f3e33d65e89654409e1c3df075ff6c129fac79a57643717771d2",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "8483450f91444388c3d8d78f4357bc723fc3b5619ac3cdaace11614e3ff3e5ea",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "gnembon/carpet-autoCraftingTable"
   },
   {
     "key": "b767f479ab59b8bdd746cffdb7d7c70796da8cf171b179456edf898286849a0c",
     "requirements": [
       ">=1.21.5"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "c923fd23e02b70780f6292b2aa7e5a6f07752588024cee52a130c57bf63d6e67",
     "requirements": [
       ">=1.21.8"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "02b92737c88d16b369ed775a8d860a5ca3fc21526ffede414524b3c7733ff170",
     "requirements": [
       "1.17.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "042a70dac3c0b00157b9cd237742783c502a74ccf926b818946c80734493dfac",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "ff65388610313c1a66e6e3c94079df7de5ddfb1fd376b6b4ba4df9be65ba071d",
     "requirements": [
       ">=1.19.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "b6abfa75dd3e989275c49ea700adcc4a4f69d44af9bd505d50aaae59eda652fe",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "cb4586d5023fbb673bee1603572ca35eee4e7c1e691c049c0214a91a5db80919",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "6fb98ac603999cd0f737f12b628306c44966a1d35b73918a6376d2b52fdefa20",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "47dc80efd1731333ee64cfeecf9876da00d0dd95c97524e3519c5644e5fdfc2d",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "160d083932cd7720833a732b45e0000731e46904740642f921a8a8bc63018df7",
     "requirements": [
       "1.18.x"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "98b4ebaac95ef3233c208d9e2a82c7822f7434ebe79fcb7d5ffd95b7616206db",
     "requirements": [
       ">=1.20.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "6ed3e0dcbea6ecbf847c7c98c1fec1625effec5ac7e5d56dfe13cfbebfa49f9c",
     "requirements": [
       ">=1.20.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "2c7af9aeb6f0e32a5032c540a43e97594b8f55d725553f326c09a050b829fbc6",
     "requirements": [
       ">=1.20.6"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "9b99207aa93701e8b84c9553c742129684c2b241411026c4cb0b5790da0a465a",
     "requirements": [
       ">=1.21.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "bc23d960f223d01711ee388750a08716af7ac64e30ac817246e730a0a647cd5e",
     "requirements": [
       ">=1.21.10"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "1cdc803578b851cfcf8a4ac08561ab5d272743032d9be183414f8c735f684ea4",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "cbde537fbd720e332f82188a65c14033eebfe9d3361f49a2de205cc4496a9d20",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "3b2218534bea5402791b991452f7d8328d70169f21bcd69fb25cdd12cde223f3",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "7bfd04dee591079e936444d8a2c278a7c3f78bb807461c468fc6462d290d71fb",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "e0b7ad4b17627ef6cbf1b5034f3e776375b5beccc6ee41cde8901f6e57532bdf",
     "requirements": [
       ">=1.14.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "190d46c90252aaf5dddf5787f2d45410f35c708cf4507679b516797c7aa21465",
     "requirements": [
       "~26.4"
-    ]
+    ],
+    "repo": "428world/428-carpet"
   },
   {
     "key": "422d3b96a05349328a0ca070a7ac334968a86a5094baee7e48dd21e8f2057535",
     "requirements": [
       "~26.4"
-    ]
+    ],
+    "repo": "428world/428-carpet"
   },
   {
     "key": "95ac757013047413496c8ff59acfcdc88f60c617e6b17336dd8d094b156cc2a7",
     "requirements": [
       "~26.4"
-    ]
+    ],
+    "repo": "428world/428-carpet"
   },
   {
     "key": "10c60a4aac5eca5552753e9e8f2bb700d1dd6c9076169f81098d9cc2ca3fb1a8",
     "requirements": [
       "~26.4"
-    ]
+    ],
+    "repo": "428world/428-carpet"
   },
   {
     "key": "809c3f734565d071a2aee4cf06782bcc24f5af268966d6f451aaa9176f6d10c9",
     "requirements": [
       "~26.4"
-    ]
+    ],
+    "repo": "428world/428-carpet"
   },
   {
     "key": "0c4a02ebddb3e3371c9d6f7e7cf3975d2c986678d9de72b3c837cce3486047ba",
     "requirements": [
       "1.19.x"
-    ]
+    ],
+    "repo": "aria1th/AngelCarpet"
   },
   {
     "key": "92ac5c6ac24e21bde7a703aa90b136cd27ee0cdf133f4b4333316def88373c7e",
     "requirements": [
       "1.19.x"
-    ]
-  },
-  {
-    "key": "1a08139ccce0fb7ace9eb91160d2dd2cc9a146801510937d488a12e093c3a2ec",
-    "requirements": [
-      "1.14.x"
-    ]
-  },
-  {
-    "key": "cb021d4cb63756aff8fa25e7bdd6294444f1bc36cb63cd8b06a062b1f142805b",
-    "requirements": [
-      "1.15.x"
-    ]
-  },
-  {
-    "key": "e76fb7245ae74d91da8f14017926d703ff993ccd29fe9b648b82c3e6c7c5cfa8",
-    "requirements": [
-      ">=1.16.4 <=1.16.5"
-    ]
-  },
-  {
-    "key": "783338ad92c1fbfe0c14393fb6705e157309899416cbe98f02c793891c3ae7e6",
-    "requirements": [
-      "1.17.x"
-    ]
-  },
-  {
-    "key": "fe1d5e048ab705ced3e54db816532e49d4c0150bac3df2eed96a1da84c269163",
-    "requirements": [
-      ">=1.18.1 <=1.18.2"
-    ]
+    ],
+    "repo": "aria1th/AngelCarpet"
   },
   {
     "key": "c762e6fca7c38084e128e2363e1859caa1ccd97f0a669d0ad2bdd82a07fe8582",
     "requirements": [
       ">=1.21"
-    ]
+    ],
+    "repo": "MimicEnzymes/Carpet-dwk-addition"
   },
   {
     "key": "e01c1ad8c1e85f41a0f06c635f3fb8ac02e9317f6cdcee415770da50b6e1962c",
     "requirements": [
       ">=1.21"
-    ]
+    ],
+    "repo": "MimicEnzymes/Carpet-dwk-addition"
   },
   {
     "key": "788df9c00b62ca49a4c3484bfa90c14535ce73d4d0aea709bc5b1f6b959dcde1",
     "requirements": [
       "1.19.4"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/CarpetEnhancedDispensers"
   },
   {
     "key": "255b2923d731af15df6bebb128b4591729fdbe8e2d7a583f31bb705dd0840b04",
     "requirements": [
       ">=1.21 <=1.21.1"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "7393acf6740035d83afb538a8a18251f2a68b32e6aea10e6aef84b77c11fea78",
     "requirements": [
       ">=1.21.9 <=1.21.10"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "32e97075789d2c990b9c17143e9cc0bb5a841d24c27c509f1dce11ad2db319ed",
     "requirements": [
       ">=1.21.9 <1.22"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "e4bccd90914497d46115752e5dc58841d0fa4838ce8c1a6cc19967516c5608e6",
     "requirements": [
       ">=1.21.2 <=1.21.3"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "75e7ab6d3ff2d8cdea1f33a929a1cb49397844a127742f229ad8b34438247c82",
     "requirements": [
       "1.21.4"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "7c17fcffa60ec9cbedb6584dea14314aa27a81a0a0fd82fd05322ae5db7784d0",
     "requirements": [
       ">=26.2"
-    ]
+    ],
+    "repo": "peter2500zz/carpet-fakeplayer-events"
   },
   {
     "key": "474f0c82da72746e5c4e69358c67f537ac8a8fc4f9e19c64ff4b26bb46dfdfe7",
     "requirements": [
       ">1.20"
-    ]
+    ],
+    "repo": "ForwarD-NerN/Carpet-Lantern"
   },
   {
     "key": "0d8d32381f3562c8da65f4ae90b5b6bf31cc781aacf0f4abede20d6ab3088bad",
     "requirements": [
       ">1.20"
-    ]
+    ],
+    "repo": "ForwarD-NerN/Carpet-Lantern"
   },
   {
     "key": "de2bcbf23a4ec6f9b8a83ffbd791291ad4316062ec81b64070f97c6b90283985",
     "requirements": [
       ">1.20"
-    ]
+    ],
+    "repo": "ForwarD-NerN/Carpet-Lantern"
   },
   {
     "key": "bb956ebc88ff5d88c73ea39745d6a709a35d943005acfe7feb584eb2178e5196",
     "requirements": [
       ">1.20"
-    ]
+    ],
+    "repo": "ForwarD-NerN/Carpet-Lantern"
   },
   {
     "key": "8b9cac4393bd039e6146ee758504ffa05ed051e90814a7a79f7d5c50e073f6dd",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "suk-ws/carpet-nukos-addition"
   },
   {
     "key": "ad3cee7cb82f12048ee6e195f6b400a46aaee8f8663412621a34094eff156518",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "suk-ws/carpet-nukos-addition"
   },
   {
     "key": "3a408dc39793bfe3fcff6f1be5189ad7da966083b263b4f59af572d5384482ae",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "suk-ws/carpet-nukos-addition"
   },
   {
     "key": "461f1fd8449658b822973747b2b1bff0ced39f836a7df784247027bc41cd7c5a",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "suk-ws/carpet-nukos-addition"
   },
   {
     "key": "329edfcb923d2c20328cfce88cfaa6e50aef50148c11688e5da1f8cbf14cda83",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "suk-ws/carpet-nukos-addition"
   },
   {
     "key": "a65b2b6e67728e2fb3d5fa989e5a58109eb44c4718db69966c3b662da0a0b24d",
     "requirements": [
       ">=26.2"
-    ]
+    ],
+    "repo": "Dawn-Breeze/Dawn_Breeze-Carpet-Addition-DCA"
   },
   {
     "key": "f8f8bb03044edc2e63c9350937e0c8db3975b60e0101074d3dff3a6ab628f5e3",
     "requirements": [
       "~1.21.11"
-    ]
+    ],
+    "repo": "ly-root/carpet-ehs-addition"
   },
   {
     "key": "ec859d3a8a0d13ad024488cb670a7a051e8ba1d8239cbcd231f8bd9e11abb349",
     "requirements": [
       ">=1.20"
-    ]
+    ],
+    "repo": "sjoopies/EnderTap-Fabric-Carpet"
   },
   {
     "key": "8ff3fddd273f6f9e8bc0a3cc93be74feeafc9fd94c33c9d95e9e79aad7f99de4",
     "requirements": [
       ">=1.20"
-    ]
+    ],
+    "repo": "sjoopies/EnderTap-Fabric-Carpet"
   },
   {
     "key": "ebd745fcc2b69261d5743760da8c2a691f288b04d7ea5f9ed79697d0bf68b804",
     "requirements": [
       "~1.19"
-    ]
+    ],
+    "repo": "sjoopies/EnderTap-Fabric-Carpet"
   },
   {
     "key": "0971217d1343b935e55a228c164f0c45f30f0c1c27e4ed1a6cc52931ff2f0143",
     "requirements": [
       "~1.19"
-    ]
+    ],
+    "repo": "sjoopies/EnderTap-Fabric-Carpet"
   },
   {
     "key": "ee605b057308673585dafc6bc6e40c23cc2817ed2da1159711601868fb535cba",
     "requirements": [
       "~1.19"
-    ]
+    ],
+    "repo": "sjoopies/EnderTap-Fabric-Carpet"
   },
   {
     "key": "60353f297412b2e2158acb3bd8e15d8b238bdf3689c187daf97e3b15aae1bd2a",
     "requirements": [
       "~1.21"
-    ]
+    ],
+    "repo": "SkyDynamic/FMCarpetAddition"
   },
   {
     "key": "a7e9c4593482a7b1c510c78bb50f5ce5f06c79ccfcfdaa89cb1cc7c284a8e833",
     "requirements": [
       "1.20.2"
-    ]
+    ],
+    "repo": "kikugie/karpet"
   },
   {
     "key": "d969cc8c029b980adfc3b59b800f154a2d90ce261223ae45db8ab6a984a70bf1",
     "requirements": [
       "1.20.2"
-    ]
+    ],
+    "repo": "kikugie/karpet"
   },
   {
     "key": "d06909b45eb135d1e118d5f1565f76cf634693b5305c3448c11369c0f6f735b9",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "hit-mc/OhMyVanillaMinecraft"
   },
   {
     "key": "2f7a683fafde22d428bdb0b9fcd3a976bf83bdc9b7a2317e8ace1bbcb5def7e8",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "hit-mc/OhMyVanillaMinecraft"
   },
   {
     "key": "fde0e5761ca59cad75315c00200cec3593437789493812ea5126220ef76b7985",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "hit-mc/OhMyVanillaMinecraft"
   },
   {
     "key": "217cbf05332c942394e6cb7d756550493db49b14ba30f9d2cdb4250ad3e973c9",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "hit-mc/OhMyVanillaMinecraft"
   },
   {
     "key": "ae9cd14ba231c7ef2f64d5254a5c76e2aadc2d50cf0df8431eaf485656e04b5c",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "hit-mc/OhMyVanillaMinecraft"
   },
   {
     "key": "6864bf78f28241aa536d5d1eb994f827063157e8526fa9f32a8ca1dd52f019cf",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "RedenMC/undo"
   },
   {
     "key": "6b017065811cf06bb8d0f90781e852a50bff5fbbda0e830cc2be77de5591a422",
     "requirements": [
       "1.20",
       "1.20.1"
-    ]
+    ],
+    "repo": "RedenMC/undo"
   },
   {
     "key": "3abc79aa6246183dfed9cfbec6f80e834f3bf21b99f2af259369fc06404c36e3",
     "requirements": [
       "1.17.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/ScTwitch"
   },
   {
     "key": "c70ccaa671ae87864fc0c0a404697b69a604a0532aef086b29d88cfd93a6fd31",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/ScTwitch"
   },
   {
     "key": "7764c564ce877ce8dc702aa232ada5ace471852dcf2d24831d0d260f005086f3",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/ScTwitch"
   },
   {
     "key": "cd04492ca585adb7add8592d984b5dfcb99c32a68f1e9e0399ec481e8e2dc3b0",
     "requirements": [
       "1.16.x"
-    ]
+    ],
+    "repo": "MultiCoreNetwork/ScTwitch"
   },
   {
     "key": "bc531a017128f2bb5acced4d2c2683b75beed14c017eac268ae1dd6f6a2b7426",
     "requirements": [
       ">=1.20.1"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "1b9cfce9ca12ee797019499304ffc86e4d352a54a9be86e97989f3952f06a21e",
     "requirements": [
       ">=1.20.1"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "14d04130139e3e4593e72d274b4123268cbec44f603b31f01802a7ede960ecd0",
     "requirements": [
       ">=1.20.1"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "7b72e9952230d2c96c350876fac2197f3da49be889c5c2735522ca72ed5251e4",
     "requirements": [
       ">=1.20.1"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "ece814dd5d6d0783a39c1c3ebb7ed13bcffc94ead0d346dd608c5836aa8e0e59",
     "requirements": [
       ">=1.19"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "c9fdc2a63aec6d7fc8a68fc3238607be39698a7e18cfe69011ca3b5bff5301b3",
     "requirements": [
       "~1.19.4"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/SkyeCarpetAddons"
   },
   {
     "key": "fb5ce5ae1a35b8b057f78a4a0dd3ff6bfacdac1c8e94959f2ea6c007b1ae71de",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/SkyeCarpetAddons"
   },
   {
     "key": "9658f0f9d65886a01843703af1d2df8636a0b3c90e58c336ad88e95259d36c77",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/SkyeCarpetAddons"
   },
   {
     "key": "71689c80b575960e5f2046dab1f31a44d31a011e34e2454d56611f2a8b1a64b8",
     "requirements": [
       "~1.19.4"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/SkyeCarpetAddons"
   },
   {
     "key": "569dcba566f9f28fe1e01997e97f1bd7c4b9cc492820a08978d67013868b0b5e",
     "requirements": [
       "~1.20"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/SkyeCarpetAddons"
   },
   {
     "key": "ce4be8d791ae7eba6e306e90b43336f67480eee76a7a38fe2fdfe4a2ff6dd570",
     "requirements": [
       ">=1.19 <1.20"
-    ]
+    ],
+    "repo": "lsrom/superflatbiomes"
   },
   {
     "key": "90288194fd0464ef7c988dfd1dacbfac0eada88b6df292c4e77e5deed2c16cde",
     "requirements": [
       "~1.21.8"
-    ]
+    ],
+    "repo": "benhengeveld/sync-carpet-rules"
   },
   {
     "key": "fe0d988fd81c95f7f144df1990ba5ca7545d0bf43926869e9fd790dcdf407ec9",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "b51ab22356f3b205ccf731454addeaf1208e6e199c084b0c960bddff5cbdd1b0",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "cac59aa3f3cea27c242c65c42bc85fbbd172740124a4f08e137259bd8eff56df",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "782cf3621850bd1a65bb8e59ad6516ae8ba15e4a2498198b443bff566076f216",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "e7763fef065c20427f4e8dd1af0d124bfca282473d49796783baf89fa87b17d6",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "35893b5f279ba7146551bc8433ac8588800394db9efae0ec166c4ff93e605a06",
     "requirements": [
       ">=1.21.3"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "846339f960b6d48a0ded23aa1d129d74759419fc5b1a5765f47128befd1c89b6",
     "requirements": [
       ">=1.21.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "3ebdea47e5f110f46bd2b9916489865d9619b2189f6ba670f946d1e165deca4f",
     "requirements": [
       ">=1.21.5"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "3257e1f375eceea23c1080625a6e4969d1a2841c11b4654bdedbf89404069760",
     "requirements": [
       ">=1.21.8"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "86881242559e6473a15af305a85a7ec66c9e14f15ffd79e1638a1e7f3378faf5",
     "requirements": [
       "1.17.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "06a3dd6289b88368bd56e6c3916863922b0a9c375d28a558f2f40970e1939238",
     "requirements": [
       ">=1.15.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "53d7a636f839f893742ff28f66731733b0755a3fce0f5d7b6ab08757a435e61a",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "c9b41a3b80e1c5470ee771ad9df60c84eb4d99e9e4fbb97566cfc250a90aec6d",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "2de6c9c26fd6392879e19d2d724e86db1d5818546885e60b37f818aa3d18b56d",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "376f8aade46e7f39d95ece42b92c395f4698d6618d06009a04c8ceef8df67d8b",
     "requirements": [
       ">=1.17"
-    ]
-  },
-  {
-    "key": "1f39074e252b52fbe90507f9133d11b4f3366fd6c119bce55e7a50006977e107",
-    "requirements": [
-      "1.19.4"
-    ]
-  },
-  {
-    "key": "4844ce1221d8519a27b8910c881128adedd98f71c968663c68264bd1b815ed9d",
-    "requirements": [
-      ">=1.20 <=1.20.1"
-    ]
-  },
-  {
-    "key": "a26d22d2d5399e8fd59b23e85c31e8e34232869900ea171ddd6f5e41e3d4bc1a",
-    "requirements": [
-      "1.20.2"
-    ]
-  },
-  {
-    "key": "5304bbe16a57b2e81d7b7a742391aa9731e9f0189bb351094c32928ca7565654",
-    "requirements": [
-      ">=1.20.3 <=1.20.4"
-    ]
-  },
-  {
-    "key": "87c5a57af10783d62ee0d343dfb8ba288222db1f51dec8d573927955cea8d0b2",
-    "requirements": [
-      ">=1.20.5 <=1.20.6"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "37d1a907046cd9904839958104755df3b75589c29bdb67924968f98ae57fddd8",
     "requirements": [
       "1.21.5"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "7e02dba0480abab6463615a10040dd68f0e94747417c43ac83c0ad30ba542f05",
     "requirements": [
       ">=1.21.6 <=1.21.8"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "9c413ed7716f91f855a4e33e24314a2173d7306eb8cd358841d343d2ff53272b",
     "requirements": [
       ">=26.1"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "dda1c73a4d28fc19a78cebdfbe0b0b3364d289f20b3759635eaa111379d70657",
     "requirements": [
       ">=1.21 <=1.21.1"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "44042106df95b1e73d67c17027258fb6397b279f4a6738ef317017b1cf5728e6",
     "requirements": [
       ">=1.21.2 <=1.21.3"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "49441bfc1174a06c9ff9997e89044c37932930144b65c06fbfc1938f6bb38f16",
     "requirements": [
       "~1.19"
-    ]
+    ],
+    "repo": "sjoopies/EnderTap-Fabric-Carpet"
   },
   {
     "key": "25bf424e3b8245e1829d4ea1a51fc7ce9a55fc555d66cb350d462acdcc535ae7",
     "requirements": [
       ">=1.19"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "7eac5004cfd851c39bd08e83360443871b821dec750d4b84cd24fe510a3194e3",
     "requirements": [
       ">=1.19"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "4f359205ce057a3069c404a2311c1b89ce4d62a0ff84d1fb16a8acb8fe3da796",
     "requirements": [
       ">=1.19"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "039fd6551cac366748fefd8b2a11d4217ff1d4eeb3a58941ecececca64f2c959",
     "requirements": [
       ">=1.18"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "0f9417a14961ded884b92abddae67afb49ec9468a0fdfd6c9c41bc149ab8161a",
     "requirements": [
       "1.18"
-    ]
+    ],
+    "repo": "Aleosiss/shulker-portal"
   },
   {
     "key": "0500fdc337fdf3c848647e7055b840853c0b744281048f28811e79425e52422e",
     "requirements": [
       "~1.19.4"
-    ]
+    ],
+    "repo": "hEmSkT-projekt/SkyeCarpetAddons"
   },
   {
     "key": "e705490a5b7e01716668525fcada019e76efefcaa229f27160b889d907302fc3",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "c315f9418e84cfa8ea629d85a0f0293f0df599301dcbdd3800e010ac6a3369b5",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "RS-256/taichi-carpet"
   },
   {
     "key": "cb4d00a3783f3e1c3b135178fbd3d4ee773405f2d40365337a898013b47cffcd",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "0000ec8951ef64d0ba162f1f6f417b02b49a9ff586f5389ef545a5e0db03a216",
     "requirements": [
       "1.19.4"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "cdef6fc0c937666f7fc8bb38e9a32c1d6f62a20df55501949640a5116941ca54",
     "requirements": [
       "1.20"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "d48557ec2df1e5c23f0ad5fbb80f63bcf794c61d0198b64182957d9ebc544d24",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "8700fbe3c20ab5274b26999f1dfdbb60d249214987d9e53cf530d33899e99b0b",
     "requirements": [
       "1.20.5"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "a1c001fa701057f5f5c9d065a0b14b75710da2b8df2eac92ada30917e0e2b0e5",
     "requirements": [
       ">=1.21.1"
-    ]
+    ],
+    "repo": "La1m1e/VanilizedCarpetSkyAdditions-Reborn"
   },
   {
     "key": "968cf8bd65f37361ac3216592020c41b7d4ff66dd990fe4d4d9d12dd4f433f6b",
     "requirements": [
       ">=1.21"
-    ]
+    ],
+    "repo": "La1m1e/VanilizedCarpetSkyAdditions-Reborn"
   },
   {
     "key": "49107a5b30b34887cef10ba99a983247ebb516c24195045e46fa60cda097f90b",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "b5cc4eca8ddd98ad74ce263b6c4d7ee3b6ad9ab7a0e3c69cb4d8d95522028913",
     "requirements": [
       ">=1.19.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "59a35a1e3a026c2cd7e9e222fa2c1d7a29e81b33bd0ad2462439a19064073aa6",
     "requirements": [
       ">=1.20.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "32b11088f33f7ba6e3dd04af485d987be8c77222977160cdda188b358ac53bf5",
     "requirements": [
       ">=1.20.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "51e5171ea88fe851d9197c94b765ff6dc72ada33fa7ea06d7b5949facbdaeed7",
     "requirements": [
       ">=1.20.6"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "80cb0fc5c30a7c979520d0c10e12a2605eae0ef44305c158d31587b8822ab6fd",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "08f2cda6bb549b8ccfa11af9bf42c78ed0abfc5fe202e6d33d657b67466b6b65",
     "requirements": [
       ">=1.17"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "c026e63ce54c55f1e9a82eff2b2ed6d8def2eaadf6cc8bf448b615854d07ac31",
     "requirements": [
       ">=1.16.2"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "e944b283cd468acd47f8172a92540fd3a22703200c57d91eafa242bb03b840f3",
     "requirements": [
       ">=1.16.2"
-    ]
-  },
-  {
-    "key": "668b73ad511718df626bfcab1f0a3a8d65fde837c12c937334028e2125a948f2",
-    "requirements": [
-      ">=1.21 <=1.21.1"
-    ]
-  },
-  {
-    "key": "da2bc1f978f11d8cab26d75c6cc322d1737d4362638e800adc73ab5d0b16b31f",
-    "requirements": [
-      "1.21.10"
-    ]
-  },
-  {
-    "key": "4596ef5a9754e6babce5b02462e98ea8bc56b8f22514a24124f3f751c1365fdc",
-    "requirements": [
-      "1.21.11"
-    ]
-  },
-  {
-    "key": "b3cb3a481368029efcd86ae5973036b8ff31be7de96dcda0bddaa84cd06ffc4a",
-    "requirements": [
-      ">=1.21.2 <=1.21.3"
-    ]
-  },
-  {
-    "key": "7e1e8fcb91ac4707a666d3f159923bc314cc67446f23489601cde4ac74d3e118",
-    "requirements": [
-      "1.21.4"
-    ]
+    ],
+    "repo": "plusls/plusls-carpet-addition"
   },
   {
     "key": "4109dfe1304a5dcc7081f4527e883b70d3c1b90a4053d63db4f3979101492f57",
     "requirements": [
       "1.21.4"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "eb29f5cd02af46a152e2d903d03b3a0c661ae3f58d44c03216cdd97a7c901778",
     "requirements": [
       "1.21.5"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "2e59adcb78c9702f6c3c3e68fa02a96d59b338d9942341418649cab000d0c430",
     "requirements": [
       ">=1.21.6 <=1.21.8"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "7fce062d47769af329e1bbbf9f95b5c6b375b94461123da8c1718c208ca8d9e0",
     "requirements": [
       "1.21"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "97dd1358d166d7d7575057a377d0d77b305c08a8e0a3adf6110e5d230b3887e9",
     "requirements": [
       "1.21.5"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "ae65634e549515353b5001b77656bc1ea8b0bb2d08b6239f5463227baaed7b0e",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "365eadda75ff5334cd9f01a5bec21e5de608b98b0e32aedb78c6f9d9785d0240",
     "requirements": [
       "1.19.4"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "a857a225abebfeefd192d647aeaf94324d11fc18ef2f2e0f8f60a1aa9de916dd",
     "requirements": [
       "1.20"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "6b0a53c489d23aa41a47055ecaf28a785a92c3259726bd73a3bf0615fd253389",
     "requirements": [
       "1.20.1"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "1aabe7bed29ee745eff3b0510c1da36e7ce1bdd8a485f54b64c5207de70603a9",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "2cfecc0397ccd8acb2d43861dfd41fc39c8b73e269d16bdc23d6348e588021cf",
     "requirements": [
       ">=1.21.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "31e895677d303e61f8f285968d0e9ddeabaf3cdb0c3b5cd6de08b3e67981335c",
     "requirements": [
       ">=1.21.10"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "5470a0da3212bb933d7714e4001a8233d3d0d89e2c15e65189de267877d0c3fe",
     "requirements": [
       ">=1.21.3"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "dd4c2db621810c93691f1c5a6deb2b6ceee89050fdb229c07a1b610ecca5d025",
     "requirements": [
       ">=1.21.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "67bd4b4aae1846c36bfa127d6f1224ae058ba6a9b1e4591627f20937995ccf7b",
     "requirements": [
       ">=1.21.5"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "ec9622f4d0701eea9bf7e650ad448075118c1263372736d09443dadb689b4c1c",
     "requirements": [
       "1.21.5"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "2af0738dd427684f47326c19309fe5b4f28ffdc7f17f36b3695df5461f33b874",
     "requirements": [
       "1.21"
-    ]
+    ],
+    "repo": "RethinkQAQ/Carpet-ETP-Addition"
   },
   {
     "key": "240f9a73947de9fd971e07ad8cab57d6bb5d2fd76e583428a6371806385f27bd",
     "requirements": [
       "1.19.4"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "aa8e57587c225b7d64e2a7e3a051c412e623a7601d61be2ece2ab053a741e90c",
     "requirements": [
       "1.20"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "f09471c5f98e85a2139a5a503f1b82ac99012e6862532c76130b62c68cf41620",
     "requirements": [
       "1.19.4"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "9aab32c703895ba311e6b88efd4c5afd2d6302ec324e88da3162d57c35df5b8d",
     "requirements": [
       "1.20.x"
-    ]
+    ],
+    "repo": "SkyDynamic/UBB-Carpet-Addition"
   },
   {
     "key": "71420608f84fcaa76728831b484263352fe55c8401dbda0e31916b2186b4869c",
     "requirements": [
       ">=1.21.8"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "2331f33c6935ae30b959dd844d300be9383168b9658f1bf705fe0933131cc9f6",
     "requirements": [
       "1.17.1"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "5cb2bf1ba4d84f04dfa7f8c5004fec15bd5afcd7049c54b796501c24e4009d81",
     "requirements": [
       "1.18.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "e445edea38232d8f60c36c39b0f4a03a41ff00d0bf5f7f53080b5ab13c3df3e5",
     "requirements": [
       ">=1.19.4"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   },
   {
     "key": "387c405d626dd12fe4dd2a6d24f1b7283c867139becd2ed7467e718d03927871",
     "requirements": [
       ">=1.20.2"
-    ]
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "ee0439fe882b29053b48c168f792676df5254074d83e45b44503c46d26c5859d",
+    "requirements": [
+      ">=1.20.4"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "e0dfffd2ab07f38a2aa51e5419d639e295274fe16f9b1f7fb2d74a75cfdec40d",
+    "requirements": [
+      ">=1.20.6"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "8e163c5a63774030cd6714c27faaaab0a592c68e74d29db3a8e10a21d0add161",
+    "requirements": [
+      ">=1.21.1"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "dad0f5463880e0606de5ee33a682a3c2ac0e6378d2add9d3a8e5eaa6f91fd4cf",
+    "requirements": [
+      ">=1.21.10"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "c22388303f4ea256f00c034c129a8288ef33402595befda25a0599522002695c",
+    "requirements": [
+      ">=1.21.3"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   }
 ]
