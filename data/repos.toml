@@ -323,6 +323,7 @@ lang-file-path = "ibcarpet/locale/en_us.json"
 display-name = "Veyga's Tweaks and Tools"
 repository = "VeygaX/Carpet-VTT-Extension"
 jar-publisher = "github"
+source-fallback = true
 settings-files = ["dev/veygax/carpetvttextension/VTTSettings"]
 lang-file-path = "carpetvttextension/lang/en_us.json"
 
@@ -369,3 +370,421 @@ jar-publisher = "modrinth"
 project-id = "qr7VQIiR"
 settings-files = ["dev/kikugie/shulkerfix/carpet/ShulkerFixSettings"]
 lang-file-path = "shulkerfix/lang/en_us.yml"
+
+[[carpet-extension]]
+display-name = "428 Carpet"
+repository = "428world/428-carpet"
+jar-publisher = "github"
+settings-files = [
+    "smp/carpet428/Carpet428Settings",
+    "smp/carpet428/Settings428",
+]
+lang-file-path = "carpet428/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "AngelCarpet"
+repository = "aria1th/AngelCarpet"
+jar-publisher = "github"
+settings-files = ["aria1th/angelcarpet/carpet/CarpetExtensionSettings"]
+
+[[carpet-extension]]
+display-name = "Antideath-Carpet-addition"
+repository = "jfglzs/Antideath-Carpet-addition"
+jar-publisher = "modrinth"
+project-id = "tBXZO2TH"
+settings-files = ["io/github/jfglzs/aca/AcaSetting"]
+lang-file-path = "antideath-carpet-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Blue ICE Carpet Extension"
+repository = "SALTWOOD/BrineCarpetAddition"
+jar-publisher = "modrinth"
+project-id = "Y4jYDQjO"
+settings-files = ["top/saltwood/blue_ice_carpet_extension/ModSettings"]
+lang-file-path = "blue_ice_carpet_extension/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet AS Addition"
+repository = "AstraSolis/Carpet-AS-Addition"
+jar-publisher = "modrinth"
+project-id = "4jQNTPGw"
+settings-files = ["carpet/as/addition/CarpetASAdditionSettings"]
+lang-file-path = "carpet-as-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Buzzies"
+repository = "Redstoniaa/carpet-buzzies"
+jar-publisher = "modrinth"
+project-id = "qm8gbGRS"
+settings-files = ["buzzies/CarpetBuzziesSettings"]
+lang-file-path = "buzzies/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet CuO Addition"
+repository = "X-M-AwA/Carpet_CuO_Addition"
+jar-publisher = "modrinth"
+project-id = "fgruPimf"
+settings-files = ["carpet_cuo/Carpet_CuOSettings"]
+lang-file-path = "carpet_cuo/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet DWK Addition"
+repository = "MimicEnzymes/Carpet-dwk-addition"
+jar-publisher = "github"
+settings-files = ["com/dwk/addition/DwkSettings"]
+lang-file-path = "carpet-dwk-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Enhanced Dispensers"
+repository = "hEmSkT-projekt/CarpetEnhancedDispensers"
+jar-publisher = "github"
+settings-files = ["com/skyeEmmyMods/carpetEnhancedDispensers/Options"]
+lang-file-path = "carpet-enhanced-dispensers/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet ETP Addition"
+repository = "RethinkQAQ/Carpet-ETP-Addition"
+jar-publisher = "github"
+settings-files = ["com/etpserver/carpetetpaddition/settings/CarpetETPSettings"]
+lang-file-path = "carpetetpaddition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Extra Extras"
+repository = "Thedustbustr/Carpet-Extra-Extras"
+jar-publisher = "modrinth"
+project-id = "2O3YTVOd"
+settings-files = ["net/thedustbuster/cee/server/CarpetExtraExtrasSettings"]
+lang-file-path = "carpet-extra-extras/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Fake Player Events"
+repository = "peter2500zz/carpet-fakeplayer-events"
+jar-publisher = "github"
+settings-files = ["io/github/peter2500zz/carpetfakeplayerevents/FakePlayerEventsSettings"]
+lang-file-path = "carpet-fakeplayer-events/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Fixes (unofficial port)"
+repository = "Skr1zzzz/carpet-fixes-1.21.11"
+jar-publisher = "modrinth"
+project-id = "RXMJ1jWa"
+settings-files = ["carpetfixes/CFSettings"]
+lang-file-path = "carpet-fixes/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet GUGU Addition"
+repository = "DaCong114514qwq/Carpet-GUGU-Addition"
+jar-publisher = "modrinth"
+project-id = "90sGr3wl"
+settings-files = ["gugu/cong/carpet_gugu_addition/GUGUSettings"]
+lang-file-path = "carpet_gugu_addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Hao Addition"
+repository = "xiao-hao-ovo/Carpet-Hao-Addition"
+jar-publisher = "modrinth"
+project-id = "h3ZyLoQr"
+lang-file-path = "carpet-hao-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Ilmater Addition"
+repository = "rvbsm/ilmater"
+jar-publisher = "modrinth"
+project-id = "mlwn7byZ"
+repository-host = "codeberg"
+settings-files = ["dev/rvbsm/ilmater/IlmaterSettings"]
+lang-file-path = "ilmater/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Lantern Mod"
+repository = "ForwarD-NerN/Carpet-Lantern"
+jar-publisher = "github"
+settings-files = ["ru/nern/carpetlantern/CarpetLanternSettings"]
+lang-file-path = "carpetlantern/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet LAS Addition"
+repository = "UnknownBits/Carpet-LAS-Addition"
+jar-publisher = "modrinth"
+project-id = "Lk5v9bSn"
+settings-files = ["lazyalienserver/carpetlasaddition/CarpetLASSetting"]
+lang-file-path = "carpet-las-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet LIR Addition"
+repository = "Lavr0v0/carpet-lir-addition"
+jar-publisher = "modrinth"
+project-id = "lS8mfEz0"
+settings-files = ["org/lavro/carpetlir/LIRSettings"]
+lang-file-path = "carpetlir/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet LMS Addition"
+repository = "Citrus-Union/Carpet-LMS-Addition"
+jar-publisher = "modrinth"
+project-id = "fcv5tQYp"
+settings-files = ["cn/nm/lms/carpetlmsaddition/rule/Settings"]
+lang-file-path = "carpetlmsaddition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet MCT Addition"
+repository = "MCTown/Carpet-MCT-Addition"
+jar-publisher = "modrinth"
+project-id = "pY40IXqI"
+settings-files = ["tech/mctown/cma/CMASettings"]
+lang-file-path = "cma/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Nukos Addition"
+repository = "suk-ws/carpet-nukos-addition"
+jar-publisher = "github"
+settings-files = ["cc/sukazyo/nukos/carpet/CarpetNukosSettings"]
+lang-file-path = "carpet_nukos_addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet PRY Addition"
+repository = "brokeyuan/Carpet-Primaryuan-Addition"
+jar-publisher = "modrinth"
+project-id = "ESlvV16w"
+settings-files = ["me/primaryuan/carpet/CarpetPrimaryuanSettings"]
+lang-file-path = "carpet-pry-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet RMS Addition"
+repository = "Conflux-Union/CarpetRMSAddition"
+jar-publisher = "modrinth"
+project-id = "ij9knTzG"
+settings-files = ["rms/carpet_rms_addition/CarpetRMSAdditionSettings"]
+
+[[carpet-extension]]
+display-name = "Carpet Roxy Addition"
+repository = "123456789-code/CarpetRoxyAddition"
+jar-publisher = "modrinth"
+project-id = "oiqzGPuI"
+settings-files = ["com/Wang125510/ROXY/Rules"]
+lang-file-path = "carpet_roxy_addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Sky Additions Reborn"
+repository = "TreeOfSelf/CarpetSkyAdditions-Reborn"
+jar-publisher = "modrinth"
+project-id = "Hi4jcyg4"
+settings-files = ["com/jsorrell/carpetskyadditions/settings/SkyAdditionsSettings"]
+lang-file-path = "carpetskyadditions/carpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet SLS Addition"
+repository = "zly2006/CarpetSLSAddition"
+jar-publisher = "modrinth"
+project-id = "6RTWtDUb"
+settings-files = ["com/github/zly2006/carpetslsaddition/SLSCarpetSettings"]
+lang-file-path = "slsaddition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet Trencher Addition"
+repository = "Sherlock4869-rhd/Carpet-Trencher-Addition"
+jar-publisher = "modrinth"
+project-id = "APb43cr3"
+settings-files = ["com/carpet/trencher/addition/CarpetTrencherAdditionSettings"]
+lang-file-path = "carpet-trencher-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Carpet-FGA-Addition"
+repository = "halfkite/Carpet-FGA-Addition"
+jar-publisher = "modrinth"
+project-id = "Nfhbipsz"
+settings-files = ["carpet/fga/FGASettings"]
+lang-file-path = "carpet-fga-addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "CarpetPlusPlus"
+repository = "DragonEggBedrockBreaking/CarpetPlusPlus"
+jar-publisher = "modrinth"
+project-id = "n8c2qbsp"
+settings-files = ["uk/debb/carpetplusplus/CarpetPlusPlusSettings"]
+
+[[carpet-extension]]
+display-name = "Crystal Carpet Addition"
+repository = "Crystal0404/CrystalCarpetAddition"
+jar-publisher = "modrinth"
+project-id = "G26sLP13"
+settings-files = ["com/github/crystal0404/mods/crystalcarpetaddition/CCASettings"]
+lang-file-path = "cca/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Dawn Breeze Carpet Addition"
+repository = "Dawn-Breeze/Dawn_Breeze-Carpet-Addition-DCA"
+jar-publisher = "github"
+settings-files = ["dca/DcaSettings"]
+lang-file-path = "dca/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "DumpedCarpetAddition"
+repository = "WinExp/DumpedCarpetAddition"
+jar-publisher = "modrinth"
+project-id = "DDXAeyKv"
+settings-files = ["com/github/winexp/dumpedcarpetaddition/carpet/ModSettings"]
+lang-file-path = "dca/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "EHS Carpet Addition"
+repository = "ly-root/carpet-ehs-addition"
+jar-publisher = "github"
+settings-files = ["com/ly/ehs/carpet/EhsSettings"]
+lang-file-path = "carpet_ehs_addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Ender Tap"
+repository = "sjoopies/EnderTap-Fabric-Carpet"
+jar-publisher = "github"
+settings-files = ["com/sjoopies/endertap/EnderTapSettings"]
+lang-file-path = "endertap/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "FuckMojangCarpetAddition"
+repository = "SkyDynamic/FMCarpetAddition"
+jar-publisher = "github"
+settings-files = ["io/github/skydynamic/FuckMojangCarpetAdditionSettings"]
+lang-file-path = "fmca/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "JoaCarpet"
+repository = "JoakimThorsen/JoaCarpet"
+jar-publisher = "modrinth"
+project-id = "CcgAKzTg"
+settings-files = ["com/joacarpet/JoaCarpetSettings"]
+lang-file-path = "joacarpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Karpet"
+repository = "kikugie/karpet"
+jar-publisher = "github"
+settings-files = ["dev/kikugie/karpet/KarpetSettings"]
+
+[[carpet-extension]]
+display-name = "LPCCarpetAddition"
+repository = "Le-Petit-C/LPCCarpetAddition"
+jar-publisher = "modrinth"
+project-id = "kRr75Bvc"
+settings-files = ["lpcCarpetAddition/LPCCarpetSettings"]
+lang-file-path = "lpccarpetaddition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Neko-Carpet-Addition"
+repository = "YoshinoShizuka/Neko-Carpet-Addition"
+jar-publisher = "modrinth"
+project-id = "rrk5isuH"
+settings-files = [
+    "neko/automending/AutoMendingSettings",
+    "neko/cooking/CookingSettings",
+    "neko/voidwarehouse/VoidWarehouseSettings",
+    "neko/voidwarehouse/restock/VoidWarehouseRestockSettings",
+]
+lang-file-path = "carpet_neko_addition/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Oh My Vanilla Minecraft"
+repository = "hit-mc/OhMyVanillaMinecraft"
+jar-publisher = "github"
+settings-files = ["com/keuin/ohmyvanillamc/OmvmSettings"]
+
+[[carpet-extension]]
+display-name = "OptCarpetAddition"
+repository = "OptiJava/OptCarpetAddition"
+jar-publisher = "modrinth"
+project-id = "SB7oe4aB"
+settings-files = ["io/github/optijava/opt_carpet_addition/OptCarpetSettings"]
+
+[[carpet-extension]]
+display-name = "Reden Undo"
+repository = "RedenMC/undo"
+jar-publisher = "github"
+settings-files = ["com/github/zly2006/reden/carpet/RedenCarpetSettings$Options"]
+lang-file-path = "reden/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "REMS-Carpet-Addition"
+repository = "Hure-herd/REMS-Carpet-Addition"
+jar-publisher = "modrinth"
+project-id = "175yf82Z"
+settings-files = ["rems/carpet/REMSSettings"]
+lang-file-path = "rems/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "ScTwitch"
+repository = "MultiCoreNetwork/ScTwitch"
+jar-publisher = "github"
+settings-files = ["it/multicoredev/sti/ScTwitchSettings"]
+
+[[carpet-extension]]
+display-name = "Shulker Portal"
+repository = "Aleosiss/shulker-portal"
+jar-publisher = "github"
+settings-files = ["io/aleosiss/shulkerportal/carpet/ShulkerPortalCarpetSettings"]
+lang-file-path = "shulker-portal/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Skye Carpet Addons"
+repository = "hEmSkT-projekt/SkyeCarpetAddons"
+jar-publisher = "github"
+settings-files = ["uk/fuby/skyecarpetaddons/Options"]
+lang-file-path = "skye-carpet-addons/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "SubTick (lntricate1)"
+repository = "lntricate1/SubTick"
+jar-publisher = "modrinth"
+project-id = "xzx66KYY"
+settings-files = ["subtick/Settings"]
+lang-file-path = "subtick/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Super Flat Biomes"
+repository = "lsrom/superflatbiomes"
+jar-publisher = "github"
+settings-files = ["cz/lsrom/superflat/biomes/SuperFlatBiomesSettings"]
+lang-file-path = "superflatbiomes/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Sync Carpet Rules"
+repository = "benhengeveld/sync-carpet-rules"
+jar-publisher = "github"
+settings-files = ["dev/desynced/synccarpetrules/SyncCarpetRulesSettings"]
+lang-file-path = "sync-carpet-rules/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Taichi Carpet"
+repository = "RS-256/taichi-carpet"
+jar-publisher = "github"
+settings-files = ["taichiCarpet/TaichiCarpetSettings"]
+lang-file-path = "taichiCarpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "UBB-Carpet-Addition"
+repository = "SkyDynamic/UBB-Carpet-Addition"
+jar-publisher = "github"
+settings-files = ["dev/skydynamic/carpet/ScaSetting"]
+lang-file-path = "sca/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Vanilized Carpet Sky Additions Reborn"
+repository = "La1m1e/VanilizedCarpetSkyAdditions-Reborn"
+jar-publisher = "github"
+settings-files = ["com/jsorrell/carpetskyadditions/settings/SkyAdditionsSettings"]
+lang-file-path = "carpetskyadditions/carpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Vulpeus Carpet"
+repository = "Vulpeus-Server/vulpeus-carpet"
+jar-publisher = "modrinth"
+project-id = "aZhtZo3k"
+settings-files = ["com/vulpeus/vulpeus_carpet/VulpeusCarpetSettings"]
+lang-file-path = "vulpeus_carpet/lang/en_us.json"
+
+[[carpet-extension]]
+display-name = "Yet Another Carpet Addition"
+repository = "hotpad100c/yetanothercarpetaddition"
+jar-publisher = "modrinth"
+project-id = "Iib8xwCx"
+settings-files = ["mypals/ml/settings/YetAnotherCarpetAdditionRules"]
+lang-file-path = "yetanothercarpetaddition/lang/en_us.json"
