@@ -12,8 +12,6 @@ GlobalFonts.registerFromPath(
     "DM Sans"
 );
 
-// Prerender thousands of cards with a single drawing surface. Drawing and
-// encoding are synchronous so no two requests can interleave on this canvas.
 const canvas = createCanvas(width, height);
 const ctx = canvas.getContext("2d");
 const font = (size: number, bold = false) => `${bold ? 700 : 400} ${size}px "DM Sans", sans-serif`;
@@ -63,7 +61,10 @@ function layout(card: Preview, size: number) {
 }
 
 export async function previewImage(card: Preview) {
-    const icon = await logo;
+    return drawPreview(card, await logo);
+}
+
+function drawPreview(card: Preview, icon: Awaited<typeof logo>): Buffer {
     ctx.fillStyle = "#1e1f23";
     ctx.fillRect(0, 0, width, height);
     ctx.textBaseline = "top";
