@@ -157,8 +157,6 @@ export function localizeRules(rules: Rules, language: string, versions: string[]
 const gameOrder = new Intl.Collator("en", { numeric: true });
 const newestGameFirst = (a: string, b: string) => gameOrder.compare(b, a);
 
-// Filter raw variants first. Map order preserves the first match's search rank,
-// while Minecraft version determines which matching definition is shown.
 export function foldRules(
     rules: Rules,
     projectName: (repo: string) => string,

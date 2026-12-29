@@ -118,7 +118,6 @@ class RuleDatabase {
         asset: ReleaseAsset,
     ) = asset.minecraft.all { hasGame(repo, it, asset) }
 
-    /** Refresh metadata for known artifacts without opening the jar again. */
     fun refreshPublished(
         repo: String,
         assets: List<ReleaseAsset>,
@@ -171,7 +170,6 @@ class RuleDatabase {
         }
     }
 
-    /** Replace all rules for each affected Minecraft version so deleted rules disappear. */
     fun replace(
         repo: String,
         parsed: Map<ReleaseAsset, List<Rule>>,
