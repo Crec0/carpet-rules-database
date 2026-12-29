@@ -35,13 +35,11 @@ jobs:
 
         outputs:
             changed: ${{ steps.compare.outputs.changed }}
-            total: ${{ steps.site.outputs.total }}
-            changes: ${{ steps.site.outputs.changes }}
+            base: ${{ steps.compare.outputs.base }}
 
         steps:
             - uses: actions/checkout@v7
               with:
-                  # Read catalog history for the footer without pulling every old jar report.
                   fetch-depth: 0
                   filter: blob:none
 
@@ -52,7 +50,6 @@ jobs:
               run: bash .github/scripts/check-site.sh
 
             - name: Build and upload the site
-              id: site
               if: steps.compare.outputs.changed == 'true'
               uses: ./.github/actions/build-site
 
@@ -89,13 +86,45 @@ jobs:
                   sparse-checkout: |
                       .github/scripts
                       data
+                      frontend
+
+            - name: Read the previously deployed catalog
+              if: needs.build.outputs.base != ''
+              continue-on-error: true
+              uses: actions/checkout@v7
+              with:
+                  ref: ${{ needs.build.outputs.base }}
+                  path: previous
+                  persist-credentials: false
+                  sparse-checkout: data
+
+            - uses: oven-sh/setup-bun@v2
+              id: bun
+              continue-on-error: true
+
+            - name: Restore cached Bun packages
+              uses: actions/cache/restore@v6
+              continue-on-error: true
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lockb', 'frontend/package.json') }}
+
+            - name: Compare rules with the last successful deployment
+              id: rules
+              if: steps.bun.outcome == 'success'
+              continue-on-error: true
+              env:
+                  DEPLOYED_SHA: ${{ needs.build.outputs.base }}
+              run: |
+                  (cd frontend && bun install --frozen-lockfile --ignore-scripts)
+                  bun .github/scripts/rule-changes.mjs
 
             - name: Write the Actions summary and notify Discord
               env:
                   BUILD_RESULT: ${{ needs.build.result }}
                   DEPLOY_RESULT: ${{ needs.deploy.result }}
-                  RULE_TOTAL: ${{ needs.build.outputs.total }}
-                  RULE_CHANGES: ${{ needs.build.outputs.changes }}
+                  RULE_TOTAL: ${{ steps.rules.outputs.total }}
+                  RULE_CHANGES: ${{ steps.rules.outputs.changes }}
                   CARPET_RULES_WEBHOOK_URL: ${{ secrets.CARPET_RULES_WEBHOOK_URL }}
                   CARPET_RULES_AVATAR_URL: ${{ secrets.CARPET_RULES_AVATAR_URL }}
               run: node .github/scripts/notify.mjs

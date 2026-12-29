@@ -66,7 +66,7 @@ The initial English HTML includes the visible cards, release tables, and paginat
 
 The [Pages workflow](../.github/workflows/pages.yml) runs on changes to site inputs on `main`, generator requests, and manual runs. If the inputs match the last successful deployment, it skips the build and notification. The [build action](../.github/actions/build-site/action.yml) caches Bun packages, fonts, and preview images.
 
-The Actions summary reports the rule count and deployment result. It compares the catalog with the previous commit, using the first parent for merges. It lists rule changes, new releases, and changes in Minecraft version support.
+The Actions summary reports the rule count and deployment result. It compares the current catalog with the last successful Pages run. Each changed project gets one line, such as `Carpet Extra => M: 12, A: 2, D: 0`. The counts cover modified, added, and deleted rules. Changes to several releases of one rule count as one modification.
 
 Discord notifications are optional. The repository secret `CARPET_RULES_WEBHOOK_URL` enables them. `CARPET_RULES_AVATAR_URL` sets an optional avatar.
 

@@ -1,14 +1,6 @@
 name: Build the static site
 description: Validate the frontend and upload the static GitHub Pages artifact.
 
-outputs:
-    total:
-        description: Number of visible rule cards.
-        value: ${{ steps.rules.outputs.total }}
-    changes:
-        description: Catalog changes relative to the first parent of this commit.
-        value: ${{ steps.rules.outputs.changes }}
-
 runs:
     using: composite
     steps:
@@ -29,11 +21,6 @@ runs:
           shell: bash
           working-directory: frontend
           run: bun install --frozen-lockfile
-
-        - name: Count visible rules and changes
-          id: rules
-          shell: bash
-          run: bun .github/scripts/rule-changes.mjs
 
         - name: Check frontend and automation
           shell: bash

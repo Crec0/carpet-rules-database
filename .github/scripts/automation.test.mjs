@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { changes, snapshot } from "./rule-changes.mjs";
+import { changes, deployedChanges, snapshot } from "./rule-changes.mjs";
 import { notify, summary } from "./notify.mjs";
 
 const catalog = `
@@ -44,6 +44,8 @@ test("the summary counts one rule per project and name, including release-only c
     const release = { minecraft: ["1.21"], url: null, version: "2" };
     const after = rules([{ ...rule, releases: [release] }, older, { ...rule, name: "added" }]);
     expect(changes(before, after)).toBe("Sample => M: 1, A: 1, D: 1");
+    expect(deployedChanges(null, after)).toBe("No previous deployment to compare.");
+    expect(deployedChanges(catalogReader([rule, older]), after)).toBe("Sample => M: 1, A: 1, D: 0");
     const manual = rules([rule, older], '[[options]]\ntype="String"\ncategory="command"\nrequired=["ops"]');
     expect(changes(rules([rule, older]), manual)).toBe("Sample => M: 1, A: 0, D: 0");
 });

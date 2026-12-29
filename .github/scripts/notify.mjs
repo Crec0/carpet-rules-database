@@ -36,7 +36,7 @@ function deploymentStatus(env) {
 
 function changeFields(message) {
     // Discord limits each field to 1024 characters. Keep the full summary in Actions.
-    const name = "Rule changes since the previous commit";
+    const name = "Rule changes since the last deployment";
     const fields = [];
     let value = "";
     for (const line of message.split("\n")) {

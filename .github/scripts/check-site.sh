@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Compare deployed inputs, including every commit in a push or delayed dispatch.
-# Keep these paths in sync with the push filter in pages.yml.
 inputs=(
     frontend/src
     frontend/static
@@ -27,6 +25,8 @@ if [[ -n "$base" ]] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
         base=""
     fi
 fi
+
+echo "base=$base" >>"$GITHUB_OUTPUT"
 
 if [[ -n "$base" ]] && git diff --quiet "$base" HEAD -- "${inputs[@]}"; then
     echo "No site changes since $base." >>"$GITHUB_STEP_SUMMARY"

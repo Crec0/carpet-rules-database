@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { readProjects } from "../../frontend/src/lib/projects.ts";
@@ -49,22 +48,24 @@ export function changes(before, after) {
     return lines.join("\n") || "No rule changes.";
 }
 
+export function deployedChanges(previous, current) {
+    if (!previous) {
+        return "No previous deployment to compare.";
+    }
+    let baseline;
+    try {
+        baseline = snapshot(previous);
+    } catch {
+        console.warn("::warning::Could not read the deployed catalog.");
+        return "Previous catalog unavailable.";
+    }
+    return changes(baseline, current);
+}
+
 if (import.meta.main) {
     const current = snapshot((file) => readFileSync("data/" + file, "utf8"));
-    let message;
-    try {
-        const previous = snapshot((file) =>
-            execFileSync("git", ["show", "HEAD^1:data/" + file], {
-                encoding: "utf8",
-                maxBuffer: 64 * 1024 * 1024,
-                stdio: ["ignore", "pipe", "pipe"]
-            })
-        );
-        message = changes(previous, current);
-    } catch {
-        message = "The previous commit has no comparable catalog.";
-        console.warn("::warning::" + message);
-    }
+    const previous = (file) => readFileSync("previous/data/" + file, "utf8");
+    const message = deployedChanges(process.env.DEPLOYED_SHA ? previous : null, current);
     const delimiter = crypto.randomUUID();
     appendFileSync(
         process.env.GITHUB_OUTPUT,
