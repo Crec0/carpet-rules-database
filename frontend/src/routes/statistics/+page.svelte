@@ -113,8 +113,18 @@
                 {@render metric(m.definitions, data.definitions)}
                 {@render metric(m.duplicates, data.duplicates.length)}
             </dl>
+            <nav aria-label={m.statistics}>
+                <a class="jump" href="#projects">{m.byProject}</a>
+                <a class="jump" href="#versions">{m.byVersion}</a>
+                <a class="jump" href="#options">{m.byType}</a>
+                <a class="jump" href="#duplicates">{m.duplicates}</a>
+                <a class="jump" href="#missing" onclick={() => (type = "")}>
+                    {m.missingOptions}
+                    <span class="count">{ui.number(data.missing.length)}</span>
+                </a>
+            </nav>
             <div class="panels">
-                <section>
+                <section id="projects">
                     <h2>{m.byProject}</h2>
                     <select aria-label={m.byProject} bind:value={version}>
                         <option value="">{m.allVersions}</option>
@@ -124,7 +134,7 @@
                     </select>
                     {@render bars(byProject)}
                 </section>
-                <section>
+                <section id="versions">
                     <h2>{m.byVersion}</h2>
                     <select aria-label={m.byVersion} bind:value={project}>
                         <option value="">{m.allProjects}</option>
@@ -134,7 +144,7 @@
                     </select>
                     {@render bars(byVersion)}
                 </section>
-                <section class="wide">
+                <section class="wide" id="options">
                     <h2>{m.byType}</h2>
                     <p>{m.statsOptionsHelp}</p>
                     <select
@@ -223,7 +233,7 @@
                         </table>
                     </div>
                 </section>
-                <section>
+                <section id="duplicates">
                     <h2>
                         {m.duplicates}
                         <span class="count">
@@ -360,6 +370,34 @@
         box-shadow: var(--shadow);
         background: var(--surface);
         scroll-margin-top: calc(var(--bar) + 16px);
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    nav .jump {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: var(--radius-control);
+        background: var(--wash);
+        color: var(--brand);
+        font-weight: 650;
+        font-size: 13px;
+    }
+
+    nav .jump:hover,
+    nav .jump:focus-visible {
+        background: var(--tint);
+    }
+
+    section:target {
+        border-color: var(--check);
     }
 
     .wide {
