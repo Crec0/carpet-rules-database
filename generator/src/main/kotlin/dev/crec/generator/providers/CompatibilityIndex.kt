@@ -42,7 +42,9 @@ class CompatibilityIndex(
 
         val ordered = assets.sortedByDescending { Instant.parse(it.published) }
         val unseen = ordered.asSequence().filter { key(it) !in entries }
+        println("[compatibility] Checking ${ordered.size} assets, up to $limit new JARs")
         for (asset in unseen.take(limit)) {
+            println("[compatibility] Reading Minecraft requirements for ${asset.version}")
             val scan = Scan(key(asset), fabricRequirements(jars.get(asset)))
             entries[scan.key] = scan
         }

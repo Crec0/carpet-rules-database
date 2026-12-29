@@ -5,6 +5,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dev.crec.generator.config.Catalog
 import dev.crec.generator.processor.parseJar
 import dev.crec.generator.providers.CompatibilityIndex
+import dev.crec.generator.providers.RequestLog
 import java.io.File
 
 val moshi: Moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
@@ -34,8 +35,18 @@ private fun parseOptions(args: Array<String>): Map<String, String> {
 }
 
 fun main(args: Array<String>) {
+    val initialTimeouts = RequestLog.timeoutCount
+    try {
+        runGenerator(args)
+    } finally {
+        println("[summary] HTTP timeouts=${RequestLog.timeoutCount - initialTimeouts}")
+    }
+}
+
+private fun runGenerator(args: Array<String>) {
     val options = parseOptions(args)
     val config = options["--config"] ?: "../data/repos.toml"
+    println("[catalog] Loading $config")
     val catalog = Catalog.load(config)
     if ("--validate" in args) {
         println("$config contains ${catalog.size} valid projects")
@@ -46,6 +57,7 @@ fun main(args: Array<String>) {
         catalog.filter { project ->
             requested == null || requested == project.projectId || requested == project.repo
         }
+    println("[catalog] Selected ${projects.size} of ${catalog.size} projects")
     val local = args.filterNot { it.startsWith("-") }.map(::File)
     require(projects.isNotEmpty() && (local.isEmpty() || projects.size == 1)) {
         "Select one configured project with --project=ID for local jars"
@@ -61,7 +73,9 @@ fun main(args: Array<String>) {
     if (local.isNotEmpty()) {
         val project = projects.single()
         for (file in local) {
+            println("[local] ${project.repo} parsing $file")
             val parsed = parseJar(project, file)
+            println("[local] ${project.repo} / ${parsed.rules.size} rules")
             check(parsed.rules.isNotEmpty()) { "No rules in $file" }
             val publication = Publication(emptyList(), null, parsed.version.orEmpty())
             for (rule in parsed.rules) {
@@ -71,6 +85,7 @@ fun main(args: Array<String>) {
     } else {
         val resume = options["--resume"]?.let(::File) ?: output.takeIf { it.exists() }
         if (resume != null) {
+            println("[state] Restoring $resume")
             database.restore(resume)
         }
         val index =
@@ -80,7 +95,8 @@ fun main(args: Array<String>) {
         val base = catalog.firstOrNull { it.isBaseMod && it !in projects }
         val scanner = ReleaseScanner(database, index, report, limit, scanLimit, base)
         var failures = 0
-        for (project in projects) {
+        for ((position, project) in projects.withIndex()) {
+            println("[project] ${position + 1}/${projects.size} ${project.repo}")
             try {
                 scanner.scan(project)
             } catch (e: Exception) {
@@ -88,14 +104,16 @@ fun main(args: Array<String>) {
                 System.err.println("::warning::${project.repo} - ${e.message}")
             }
         }
+        println("[state] Saving compatibility index and version report")
         index.save()
         report.save()
         if (failures > 0) {
             if (failures < projects.size || resume != null) {
+                println("[state] Saving partial results to $output")
                 database.save(output)
             }
             error("$failures of ${projects.size} project scans failed")
         }
     }
-    println(if (database.save(output)) "Updated $output" else "No changes to $output")
+    println(if (database.save(output)) "[state] Updated $output" else "[state] No changes to $output")
 }

@@ -120,11 +120,17 @@ Online scans keep three files together.
 | --- | --- |
 | `parsed_data.json` | Rule definitions, translations, and release links. A new release replaces the rules for the Minecraft versions it covers. |
 | `versions.json` | Selected release, revision, date, and parse status for each project and Minecraft version. A revision change can trigger a scan even if the version label stays the same. |
-| `scans.json` | Git release asset keys and Fabric dependency constraints. |
+| `scans.json` | Git release asset keys, and Fabric dependency constraints. |
 
 An initial scan that finds no rules still counts as scanned. If a replacement yields no rules for a Minecraft version that already has data, the generator keeps the previous rules and retries on the next run.
 
 The generator deletes temporary JARs after each project. It caches public HTTP responses, validators, and enum constants in `build/metadata`. It uses `GITHUB_TOKEN` when available and pauses requests to rate-limited hosts for the rest of the run.
+
+## Diagnose a stalled scan
+
+Find the last project in the log, then check its most recent request or processing step. A server can return HTTP 200 and still time out while the generator reads the response body. Check the final request outcome before treating a download as complete.
+
+The timeout count covers HTTP attempts during the current run. A rate limit pauses requests to that host for the rest of the run. It does not count as a timeout.
 
 ## Scheduled updates
 

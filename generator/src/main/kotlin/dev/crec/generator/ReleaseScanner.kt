@@ -47,13 +47,17 @@ class ReleaseScanner(
             } else {
                 published
             }
-        return latest(candidates, stableGames)
+        val selected = latest(candidates, stableGames)
+        println("[releases] ${project.repo} selected ${selected.size} of ${published.size} publications")
+        return selected
     }
 
     fun scan(project: CarpetExtension) =
         TemporaryJars().use { jars ->
+            println("[releases] Listing ${project.repo}")
             val published = project.releases().toList()
             if (published.isEmpty() && project.sourceFallback && !database.hasPublications(project.repo)) {
+                println("[source] ${project.repo} checking fallback revision")
                 val repository = GitRepository(project)
                 val revision = repository.head()
                 updateSource(project, revision) {
@@ -66,7 +70,7 @@ class ReleaseScanner(
             val selected = select(project, published, jars)
             if (selected.isEmpty()) {
                 report.unavailable(project.repo)
-                println("${project.repo} has no compatible stable publications")
+                println("[releases] ${project.repo} has no compatible stable publications")
                 return@use
             }
             update(project, selected, jars)
@@ -81,14 +85,16 @@ class ReleaseScanner(
         val current = database.source(repo)
         val tree = GitRepository(project).tree(revision)
         if (current?.revision == revision && current.url == tree) {
+            println("[source] $repo skipping unchanged ${revision.take(8)}")
             report.recordSource(repo, current)
             return
         }
+        println("[source] $repo fetching and parsing ${revision.take(8)}")
         val parsed = parse()
         val source = SourceReference(tree, revision, parsed.minecraft)
         database.replaceSource(repo, source, parsed.rules)
         report.recordSource(repo, source)
-        println("$repo / source ${revision.take(8)} / ${parsed.rules.size} rules")
+        println("[source] $repo / source ${revision.take(8)} / ${parsed.rules.size} rules")
     }
 
     internal fun update(
@@ -100,6 +106,8 @@ class ReleaseScanner(
         val scanned = mutableSetOf<ReleaseAsset>()
         val failures = mutableSetOf<ReleaseAsset>()
         val (pending, known) = selected.partition { report.needsScan(repo, it, database) }
+        val deferred = (pending.size - limit).coerceAtLeast(0)
+        println("[releases] $repo skipping ${known.size} known, $deferred deferred by limit")
         database.refreshPublished(repo, known)
         if (project.isBaseMod) {
             for (release in selected) {
@@ -110,6 +118,7 @@ class ReleaseScanner(
         for (release in pending.take(limit)) {
             try {
                 val file = jars.get(release)
+                println("[jar] $repo parsing ${release.version}")
                 val parsed = parseRelease(project, release, file, libraries)
                 val covered = parsed.keys.flatMap { it.minecraft }
                 val missing = release.minecraft.filter { it !in covered && database.hasGame(repo, it) }
@@ -119,7 +128,7 @@ class ReleaseScanner(
                 }
                 database.replace(repo, parsed)
                 scanned += release
-                println("$repo / ${release.version} / ${parsed.values.sumOf { it.size }} rules")
+                println("[jar] $repo / ${release.version} / ${parsed.values.sumOf { it.size }} rules")
             } catch (e: Exception) {
                 failures += release
                 System.err.println("::warning::$repo / ${release.version} - ${e.message}")

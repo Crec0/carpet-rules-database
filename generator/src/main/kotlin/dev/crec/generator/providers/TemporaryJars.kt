@@ -16,6 +16,7 @@ class TemporaryJars(
         jars.getOrPut(asset.downloadUrl) {
             val file = File.createTempFile("carpet-release-", ".jar")
             try {
+                println("[jar] Downloading ${asset.version}")
                 fetch(asset, file)
                 ZipFile(file).close()
                 file

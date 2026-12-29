@@ -33,6 +33,7 @@ class ValidatorLibraries(
         val cache = File(directory, "$key.json")
 
         fun rebuild(jar: File): Array<Entry> {
+            println("[validators] Rebuilding cache for ${project.repo} / ${release.version}")
             val entries = extract(project, jar)
             cache.writeIfChanged(adapter.toJson(entries))
             return entries
@@ -42,7 +43,11 @@ class ValidatorLibraries(
             if (file != null) return rebuild(file)
 
             val cached = runCatching { adapter.fromJson(cache.readText()) }.getOrNull()
-            return cached ?: openJars().use { rebuild(it.get(release)) }
+            if (cached != null) {
+                println("[validators] Cache hit for ${project.repo} / ${release.version}")
+                return cached
+            }
+            return openJars().use { rebuild(it.get(release)) }
         }
 
         val index = lazy { load().associateBy { it.path } }
