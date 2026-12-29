@@ -50,22 +50,6 @@ private data class GitRelease(
     val published_at: String?,
 )
 
-private data class ModFile(
-    val filename: String,
-    val url: String,
-    val primary: Boolean,
-    val hashes: Map<String, String>,
-)
-
-private data class Version(
-    val id: String,
-    val date_published: String,
-    val version_type: String,
-    val version_number: String,
-    val game_versions: List<String>,
-    val files: List<ModFile>,
-)
-
 private data class CurseFile(
     val id: Long,
     val releaseType: Int,
@@ -89,43 +73,18 @@ internal inline fun <reified T> fetch(url: String): T =
         requireNotNull(moshi.adapter(T::class.java).fromJson(it.body.source()))
     }
 
-private fun String.isModJar(): Boolean {
+internal fun String.isModJar(): Boolean {
     if (!endsWith(".jar", true)) return false
     val classifier = substringBeforeLast('.').substringAfterLast('-').lowercase()
     return classifier !in setOf("sources", "dev", "javadoc")
 }
 
-fun CarpetExtension.releases(): Sequence<ReleaseAsset> =
+internal fun CarpetExtension.releases(modrinth: ModrinthBatch): Sequence<ReleaseAsset> =
     when (source) {
-        PublicationSource.MODRINTH -> modrinthReleases(projectId)
+        PublicationSource.MODRINTH -> modrinth.releases(projectId).asSequence()
         PublicationSource.GITLAB -> gitlabReleases()
         PublicationSource.GITHUB, PublicationSource.CODEBERG -> gitReleases()
         PublicationSource.CURSEFORGE -> curseForgeReleases(projectId)
-    }
-
-private fun modrinthReleases(id: String): Sequence<ReleaseAsset> =
-    sequence {
-        val versions = fetch<Array<Version>>("https://api.modrinth.com/v2/project/$id/version")
-        for (version in versions) {
-            if (version.version_type != "release") continue
-
-            val jars = version.files.filter { it.filename.isModJar() }
-            val primary = jars.filter { it.primary }
-            for (file in primary.ifEmpty { jars }) {
-                val asset =
-                    ReleaseAsset(
-                        file = file.filename,
-                        downloadUrl = file.url,
-                        version = version.version_number,
-                        minecraft = version.game_versions,
-                        published = version.date_published,
-                        id = version.id,
-                        publicationUrl = "https://modrinth.com/mod/$id/version/" + version.id,
-                        revision = file.hashes["sha512"] ?: version.id,
-                    )
-                yield(asset)
-            }
-        }
     }
 
 private fun CarpetExtension.gitlabReleases(): Sequence<ReleaseAsset> =

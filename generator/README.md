@@ -122,6 +122,14 @@ Online scans keep three files together.
 | `versions.json` | Selected release, revision, date, and parse status for each project and Minecraft version. A revision change can trigger a scan even if the version label stays the same. |
 | `scans.json` | Repository names, Git release asset keys, and Fabric dependency constraints. |
 
+### Modrinth request batching
+
+When a run includes multiple Modrinth projects, the generator checks up to 100 projects per request. It reuses release lists in `build/metadata/modrinth/` while the project ID, update timestamp, and version IDs match. GitHub Actions restores these lists between runs.
+
+The generator fetches changed versions in batches of up to 100 IDs. Projects with more than 100 versions use their individual release endpoint for a refresh. Missing or incomplete bulk results also trigger individual requests.
+
+The generator refreshes each list after seven days to catch edits that leave the project metadata unchanged. To check a project immediately, use `--project`. This bypasses the saved list and still uses the HTTP cache.
+
 ### Remove a project
 
 Delete its entry from `repos.toml`. The next online run removes its records from `versions.json` and `scans.json`. Even with `--project`, the generator checks the entire catalog before it removes records. If you use `--config` with a smaller catalog, give it a separate output directory.

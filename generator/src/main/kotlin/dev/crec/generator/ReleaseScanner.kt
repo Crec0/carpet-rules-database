@@ -7,6 +7,7 @@ import dev.crec.generator.processor.parseRelease
 import dev.crec.generator.processor.parseSourceArchive
 import dev.crec.generator.providers.CompatibilityIndex
 import dev.crec.generator.providers.GitRepository
+import dev.crec.generator.providers.ModrinthBatch
 import dev.crec.generator.providers.ReleaseAsset
 import dev.crec.generator.providers.TemporaryJars
 import dev.crec.generator.providers.latest
@@ -22,11 +23,12 @@ class ReleaseScanner(
     private val scanLimit: Int,
     private val dependency: CarpetExtension? = null,
 ) {
+    internal val modrinth = ModrinthBatch()
     private val libraries by lazy {
         val result = ValidatorLibraries()
         if (dependency != null) {
             TemporaryJars().use { jars ->
-                val selected = select(dependency, dependency.releases().toList(), jars)
+                val selected = select(dependency, dependency.releases(modrinth).toList(), jars)
                 for (release in selected) {
                     result.register(dependency, release)
                 }
@@ -54,7 +56,7 @@ class ReleaseScanner(
     fun scan(project: CarpetExtension) =
         TemporaryJars().use { jars ->
             println("[releases] Listing ${project.repo}")
-            val published = project.releases().toList()
+            val published = project.releases(modrinth).toList()
             if (published.isEmpty() && project.sourceFallback && !database.hasPublications(project.repo)) {
                 println("[source] ${project.repo} checking fallback revision")
                 val repository = GitRepository(project)

@@ -59,6 +59,7 @@ jobs:
                   PREFIX: ${{ steps.metadata.outputs.cache-primary-key }}
                   CONTENT: >-
                       ${{ hashFiles('generator/build/metadata/http/**/*.1',
+                                   'generator/build/metadata/modrinth/**/*.json',
                                    'generator/build/metadata/validators/**/*.json') }}
               run: echo "key=$PREFIX$CONTENT" >> "$GITHUB_OUTPUT"
 

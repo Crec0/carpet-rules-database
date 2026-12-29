@@ -3,6 +3,7 @@ package dev.crec.generator
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dev.crec.generator.config.Catalog
+import dev.crec.generator.config.PublicationSource
 import dev.crec.generator.processor.parseJar
 import dev.crec.generator.providers.CompatibilityIndex
 import dev.crec.generator.providers.RequestLog
@@ -94,6 +95,8 @@ private fun runGenerator(args: Array<String>) {
             VersionReport(options["--report"]?.let(::File) ?: File(output.parentFile, "versions.json"))
         val base = catalog.firstOrNull { it.isBaseMod && it !in projects }
         val scanner = ReleaseScanner(database, index, report, limit, scanLimit, base)
+        val modrinth = projects.filter { it.source == PublicationSource.MODRINTH }
+        scanner.modrinth.prepare(modrinth.map { it.projectId })
         var failures = 0
         for ((position, project) in projects.withIndex()) {
             println("[project] ${position + 1}/${projects.size} ${project.repo}")
