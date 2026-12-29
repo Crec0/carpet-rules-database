@@ -23,54 +23,37 @@ const rule = {
     releases: [{ minecraft: ["1.20"], url: null, version: "1" }]
 };
 
-function rules(list, config = "") {
+function catalogReader(list, config = "") {
     const files = {
         "repos.toml": catalog,
         "rule-options.toml": config,
         "parsed_data.json": JSON.stringify(list)
     };
-    return snapshot((file) => files[file]);
+    return (file) => files[file];
+}
+
+function rules(list, config) {
+    return snapshot(catalogReader(list, config));
 }
 
 test("the summary counts one rule per project and name, including release-only changes", () => {
     const older = { ...rule, value: "false" };
     const before = rules([rule, older, { ...rule, name: "removed" }]);
-    expect(before.definitions.size).toBe(2);
-    expect(changes(before, before)).toBe("No catalog changes.");
+    expect(before.total).toBe(2);
+    expect(changes(before, before)).toBe("No rule changes.");
     const release = { minecraft: ["1.21"], url: null, version: "2" };
     const after = rules([{ ...rule, releases: [release] }, older, { ...rule, name: "added" }]);
-    expect(changes(before, after).split("\n")).toEqual([
-        "1 added, 1 updated, 1 removed",
-        "New Minecraft versions • 1.21",
-        "New mod releases • Sample 2",
-        "Added • Sample / added",
-        "Removed • Sample / removed",
-        "Updated • Sample / one"
-    ]);
+    expect(changes(before, after)).toBe("Sample => M: 1, A: 1, D: 1");
     const manual = rules([rule, older], '[[options]]\ntype="String"\ncategory="command"\nrequired=["ops"]');
-    expect(changes(rules([rule, older]), manual)).toBe(
-        "0 added, 1 updated, 0 removed\nUpdated • Sample / one"
-    );
+    expect(changes(rules([rule, older]), manual)).toBe("Sample => M: 1, A: 0, D: 0");
 });
 
-test("a project gaining an existing Minecraft version does not announce a new game or repeat its release", () => {
-    const source = {
-        ...rule,
-        repo: "other",
-        releases: [],
-        source: { url: "source", revision: "v1", minecraft: ["1.21"] }
-    };
-    const second = { ...rule, name: "two" };
-    const before = rules([rule, second, source]);
-    const releases = [{ minecraft: ["1.21"], url: "release", version: "2" }];
-    const after = rules([{ ...rule, releases }, { ...second, releases }, source]);
-    expect(changes(before, after).split("\n")).toEqual([
-        "0 added, 2 updated, 0 removed",
-        "Removed Minecraft versions • 1.20",
-        "New mod releases • Sample 2",
-        "Updated • Sample / one, Sample / two",
-        "Support added • Sample 1.21"
-    ]);
+test("only changed projects appear, including new and removed projects", () => {
+    const removed = { ...rule, repo: "Old" };
+    const added = { ...rule, repo: "New" };
+    const before = rules([rule, removed]);
+    const after = rules([added, rule]);
+    expect(changes(before, after)).toBe("New => M: 0, A: 1, D: 0\nOld => M: 0, A: 0, D: 1");
 });
 
 const env = {
@@ -78,7 +61,7 @@ const env = {
     GITHUB_REPOSITORY: "owner/repo",
     GITHUB_RUN_ID: "42",
     RULE_TOTAL: "23",
-    RULE_CHANGES: "1 added, 2 updated, 3 removed",
+    RULE_CHANGES: "Sample => M: 2, A: 1, D: 3",
     BUILD_RESULT: "success",
     DEPLOY_RESULT: "success"
 };
@@ -110,4 +93,19 @@ test("Discord is optional and receives one summary with mentions disabled", asyn
         "Deployed successfully"
     ]);
     expect(embed.url).toBe("https://github.com/owner/repo/actions/runs/42");
+});
+
+test("Discord keeps each project on one line when the summary spans fields", async () => {
+    const lines = Array.from({ length: 55 }, (_, i) => `Project ${i} => M: 120, A: 0, D: 0`);
+    let fields;
+    await notify(
+        { ...env, RULE_CHANGES: lines.join("\n"), CARPET_RULES_WEBHOOK_URL: "stub" },
+        (_, request) => {
+            fields = JSON.parse(request.body).embeds[0].fields;
+            return { ok: true };
+        }
+    );
+    expect(fields.every(({ value }) => value.length <= 1024)).toBe(true);
+    const chunks = fields.slice(1, -1).map(({ value }) => value);
+    expect(chunks.join("\n")).toBe(lines.join("\n"));
 });

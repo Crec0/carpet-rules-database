@@ -2,7 +2,6 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import site from "../../data/site.json" with { type: "json" };
 
-// Failures before Bun installs the frontend can still report the catalog size.
 function storedTotal() {
     try {
         const rules = JSON.parse(
@@ -35,6 +34,22 @@ function deploymentStatus(env) {
     }
 }
 
+function changeFields(message) {
+    // Discord limits each field to 1024 characters. Keep the full summary in Actions.
+    const name = "Rule changes since the previous commit";
+    const fields = [];
+    let value = "";
+    for (const line of message.split("\n")) {
+        if (value && value.length + line.length + 1 > 1024) {
+            fields.push({ name, value });
+            value = "";
+        }
+        value = value ? value + "\n" + line : line;
+    }
+    fields.push({ name, value });
+    return fields;
+}
+
 export function summary(env) {
     const url = `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`;
     return {
@@ -48,10 +63,7 @@ export function summary(env) {
                 color: env.DEPLOY_RESULT === "success" ? 0x52976d : 0xcc5544,
                 fields: [
                     { name: "Total rules", value: String(env.RULE_TOTAL || storedTotal()) },
-                    {
-                        name: "Catalog changes since the previous commit",
-                        value: env.RULE_CHANGES || "Unavailable"
-                    },
+                    ...changeFields(env.RULE_CHANGES || "Unavailable"),
                     { name: "GitHub Pages", value: deploymentStatus(env) }
                 ],
                 timestamp: new Date().toISOString()
@@ -70,12 +82,6 @@ export async function notify(env, send = fetch) {
     if (!env.CARPET_RULES_WEBHOOK_URL) {
         return;
     }
-    // Discord limits each field to 1024 characters. Keep the full summary in Actions.
-    for (const field of embed.fields) {
-        if (field.value.length > 1024) {
-            field.value = field.value.slice(0, 1023) + "…";
-        }
-    }
     try {
         const response = await send(env.CARPET_RULES_WEBHOOK_URL, {
             method: "POST",
@@ -87,7 +93,6 @@ export async function notify(env, send = fetch) {
             console.warn("::warning::Discord returned HTTP " + response.status);
         }
     } catch {
-        // Never log the webhook URL or turn a successful deployment into a failure.
         console.warn("::warning::Discord notification could not be delivered.");
     }
 }
