@@ -7089,6 +7089,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["feature","creative","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "creativePlayerOneHitKill",
+    "description": "Allows players in Creative mode to kill entities in one hit. This only works on non-player entities",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["feature","creative"],
     "options": ["true","false"],
     "extras": [],
@@ -7121,6 +7137,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["creative","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "disableMobSpawningInEnd",
+    "description": "Disables mobs from spawning in the End.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["creative"],
     "options": ["true","false"],
     "extras": [],
@@ -7129,6 +7161,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "disableMobSpawningInNether",
+    "description": "Disables mobs from spawning in the Nether.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["creative","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7153,6 +7201,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["creative","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "disableMobSpawningInOverworld",
+    "description": "Disables mobs from spawning in the Overworld.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["creative"],
     "options": ["true","false"],
     "extras": [],
@@ -7169,6 +7233,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["creative","feature","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "disablePhantomSpawningForCreativePlayers",
+    "description": "Phantoms will no longer spawn for creative players.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["creative","feature"],
     "options": ["true","false"],
     "extras": [],
@@ -7177,6 +7257,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "disablePhantomSpawningInMushroomFields",
+    "description": "Phantoms will no longer spawn around a player that is in a mushroom fields biome.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["feature","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7217,6 +7313,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["feature","dispenser","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "dispensersPlaceEyesOfEnder",
+    "description": "Dispensers can place eyes of ender into end portal frames.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["feature","dispenser"],
     "options": ["true","false"],
     "extras": [],
@@ -7225,6 +7337,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "dispensersRemoveEyesOfEnder",
+    "description": "Dispensers can remove eyes of ender from full end portal frames. Any connecting end portals will break.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["feature","experimental","dispenser","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7276,6 +7404,22 @@
     ]
   },
   {
+    "name": "dropEyesOfEnderFromEndPortalFrame",
+    "description": "A full end portal frame will drop an eye of ender when right clicked by a player, turning into an empty end portal frame in the process. Any connecting end portals will break.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["feature","experimental","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
     "name": "endermenSpawnOnlyInTheEnd",
     "description": "Disables endermen from spawning in the Overworld and Nether, only allowing them to spawn in the End.",
     "type": "boolean",
@@ -7297,6 +7441,22 @@
     "type": "MovableBlockOptions",
     "value": "false",
     "strict": true,
+    "categories": ["feature","experimental","carpet-addons-not-found"],
+    "options": ["true","false","drop_as_item_on_explosion"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "movableEmptyEndPortalFrames",
+    "description": "Allows empty end portal frames to be moved.\nThe `drop_as_items_on_explosion` option will allow end portal frames to drop as items when an explosion occurs whilst being pushed by a piston.",
+    "type": "MovableBlockOptions",
+    "value": "false",
+    "strict": true,
     "categories": ["feature","experimental"],
     "options": ["true","false","drop_as_item_on_explosion"],
     "extras": [],
@@ -7305,6 +7465,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "movableSpawners",
+    "description": "Allows spawners to be moved.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["feature","experimental","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": ["This requires the `movableBlockEntities` carpet rule to be enabled"],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7345,6 +7521,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["survival","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "netheriteAxeInstantMineWood",
+    "description": "A netherite axe with efficiency V combined with the haste II status effect will instant mine wood and nether wood type blocks.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["survival"],
     "options": ["true","false"],
     "extras": [],
@@ -7353,6 +7545,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "netheritePickaxeInstantMineBlueIce",
+    "description": "A netherite pickaxe with efficiency V combined with the haste II status effect will instant mine blue ice blocks.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["survival","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7377,6 +7585,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["survival","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "netheritePickaxeInstantMineCobblestone",
+    "description": "A netherite pickaxe with efficiency V combined with the haste II status effect will instant mine cobblestone type blocks.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["survival"],
     "options": ["true","false"],
     "extras": [],
@@ -7385,6 +7609,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "netheritePickaxeInstantMineDeepslate",
+    "description": "A netherite pickaxe with efficiency V combined with the haste II status effect will instant mine deepslate type blocks.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["survival","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7409,6 +7649,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["survival","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "netheritePickaxeInstantMineEndStone",
+    "description": "A netherite pickaxe with efficiency V combined with the haste II status effect will instant mine end stone type blocks.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["survival"],
     "options": ["true","false"],
     "extras": [],
@@ -7417,6 +7673,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "netheritePickaxeInstantMineNetherBricks",
+    "description": "A netherite pickaxe with efficiency V combined with the haste II status effect will instant mine nether brick type blocks.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["survival","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7457,6 +7729,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["feature","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "phantomsObeyHostileMobCap",
+    "description": "Phantoms will no longer spawn if the hostile mobcap is full. This is per player.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["feature"],
     "options": ["true","false"],
     "extras": [],
@@ -7481,6 +7769,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "portalSpectatorDelay",
+    "description": "Amount of delay ticks to use a nether portal in spectator mode. Requires the `spectatorPlayersUsePortals` rule to be enabled.",
+    "type": "int",
+    "value": "1",
+    "strict": false,
+    "categories": ["spectator","carpet-addons-not-found"],
+    "options": ["1","40","80","72000"],
+    "extras": [],
+    "validators": ["You must choose a value from 1 to 72000"],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7521,6 +7825,22 @@
     "type": "ReplaceableFlowersOptions",
     "value": "false",
     "strict": true,
+    "categories": ["feature","survival","carpet-addons-not-found"],
+    "options": ["false","one_tall_flowers","all_flowers"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "replaceableFlowers",
+    "description": "Placing blocks on flowers will replace them like grass.",
+    "type": "ReplaceableFlowersOptions",
+    "value": "false",
+    "strict": true,
     "categories": ["feature","survival"],
     "options": ["false","one_tall_flowers","all_flowers"],
     "extras": [],
@@ -7537,6 +7857,22 @@
     "type": "boolean",
     "value": "false",
     "strict": true,
+    "categories": ["feature","creative","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
+    ]
+  },
+  {
+    "name": "spawnEggsSpawnMobsWithNoAI",
+    "description": "A spawn egg will spawn a mob with no AI.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
     "categories": ["feature","creative"],
     "options": ["true","false"],
     "extras": [],
@@ -7545,6 +7881,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "spectatorPlayersUsePortals",
+    "description": "Spectator players can go through nether portals, end portals and end gateways.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["spectator","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -7593,6 +7945,22 @@
     "repo": "Gilly7CE/Carpet-Addons-Not-Found",
     "releases": [
       {"minecraft":["1.17.1","1.18.2","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2","version":"v2.2.2","published":"2026-01-16T07:53:58Z"}
+    ]
+  },
+  {
+    "name": "xpBubbleColumnInteraction",
+    "description": "Bubble columns will push or pull XP orb entities like with other entities and items.",
+    "type": "boolean",
+    "value": "false",
+    "strict": true,
+    "categories": ["feature","carpet-addons-not-found"],
+    "options": ["true","false"],
+    "extras": [],
+    "validators": [],
+    "conditions": [],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found",
+    "releases": [
+      {"minecraft":["1.19.3"],"url":"https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2","version":"1.19.3-v1.2.2","published":"2023-06-12T21:53:44Z"}
     ]
   },
   {
@@ -86169,7 +86537,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"幼年生物不长大","description":"阻止全部幼年生物或自定义名称完全匹配且区分大小写的幼年生物成长，包括蝌蚪","extras":null,"validators":null},
@@ -86247,7 +86615,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"锁链绑定矿车","description":"允许使用锁链将普通矿车连接为可持久保存的线性列车","extras":null,"validators":null},
@@ -86303,7 +86671,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"},
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"},
       {"minecraft":["1.20","1.20.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/JBK6trms","version":"1.5.4","published":"2026-08-29T15:19:01.637969Z"}
     ],
     "translations": [
@@ -86469,7 +86837,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"深板岩切石配方","description":"让深板岩在切石机中的表现与26.1+一样","extras":null,"validators":null},
@@ -86547,7 +86915,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"地面掉落物合并距离","description":"修改地面掉落物实体的水平合并搜索距离；-1 保持原版 0.5 格，垂直搜索范围不变。","extras":null,"validators":null},
@@ -86603,7 +86971,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"地面掉落物堆叠上限","description":"启用地面掉落物、玩家背包和容器的独立服务端堆叠上限；使用 /droppedItemStackLimit 配置，最大数量为 1000000000；false 关闭功能，true 允许所有玩家管理，ops 或 0-4 设置管理命令的最低权限等级","extras":null,"validators":null},
@@ -86764,7 +87132,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"末地折跃门再生","description":"再生已被破坏的原版末地折跃门，只恢复折跃门方块和自身数据，不改变周围方块。","extras":null,"validators":null},
@@ -86878,7 +87246,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"经验升级消耗扁平化","description":"false 使用原版经验曲线；29-30 让30级后每级升级消耗经验与29到30一样；0-1 让每级升级消耗经验与0到1一样","extras":null,"validators":null},
@@ -86918,7 +87286,7 @@
     "repo": "halfkite/Carpet-FGA-Addition",
     "releases": [
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["26.3","26.4","26.4.1"],"name":"假人丢弃物品增强","description":"扩展 /player 的 drop 和 dropStack，支持物品谓词、潜影盒状态以及持续或间隔丢弃","extras":null,"validators":null},
@@ -87022,7 +87390,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"假人名字最大长度","description":"设置假人名字最大长度（1-128），未安装 FGA 的客户端接收兼容别名；26.3 起查看完整长名需要客户端与服务端均安装对应修复版，26.3 之前使用旧版长名网络路径","extras":null,"validators":null},
@@ -87052,7 +87420,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"自定义假人预设名","description":"自定义 /player 名称参数的假人预设补全","extras":["false：保留 Carpet 默认的 Steve 和 Alex","填写 [名称,名称] 后替换默认预设，并保留在线玩家与夺舍目标补全","仅影响提示，不限制手动输入"],"validators":null},
@@ -87082,7 +87450,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"假人档案预加载","description":"在召唤假人前异步查询玩家档案，避免正版验证请求阻塞服务端主线程。适用于 Minecraft 1.21 及以上版本。","extras":["false：保持 Carpet 原有的同步档案查询。","always：每次召唤假人前都异步预加载档案。","adaptive：第一次召唤保持原行为；30 秒内第二次召唤会开启 2 分钟预加载窗口，窗口内每次召唤都会将剩余时间重置为 2 分钟。"],"validators":null},
@@ -87138,7 +87506,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"},
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"},
       {"minecraft":["1.20.3","1.20.4"],"url":"https://modrinth.com/mod/Nfhbipsz/version/CE9c4PI6","version":"1.4.7","published":"2026-08-12T14:27:14.676849Z"},
       {"minecraft":["1.16.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/FNAebU1b","version":"1.4.7","published":"2026-08-12T14:27:03.886718Z"},
       {"minecraft":["1.18.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/R84L9rO5","version":"1.4.7","published":"2026-08-12T14:27:10.676521Z"},
@@ -87205,7 +87573,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"},
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"},
       {"minecraft":["1.20.3","1.20.4"],"url":"https://modrinth.com/mod/Nfhbipsz/version/CE9c4PI6","version":"1.4.7","published":"2026-08-12T14:27:14.676849Z"},
       {"minecraft":["1.16.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/FNAebU1b","version":"1.4.7","published":"2026-08-12T14:27:03.886718Z"},
       {"minecraft":["1.18.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/R84L9rO5","version":"1.4.7","published":"2026-08-12T14:27:10.676521Z"},
@@ -87272,7 +87640,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"烟花矿车加速","description":"允许玩家乘坐普通矿车时使用烟花火箭，以可配置速度维持满速后线性减速","extras":null,"validators":null},
@@ -87412,7 +87780,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"满潜影盒合成","description":"允许装单种物品的潜影盒按照对应普通合成/切石配方直接合成为成品盒；only64 要求恰好满盒且产出为整数个满盒，any 接受任意数量并一次点满、允许最后一个非满盒","extras":null,"validators":null},
@@ -87442,7 +87810,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"骨粉催任意花","description":"任何群系的草方块上用骨粉都能催出任意花种，花仍需光照充足才能生成，大花会生成完整两格","extras":["false：保持原版（只能催出当前群系的花）","true：可催出原版本就能催熟获得的所有小花","all：还能催出大花（向日葵、丁香、玫瑰丛、牡丹）"],"validators":null},
@@ -87472,7 +87840,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"敌对生物物品栏访问","description":"在当前支持构建节点中，双手空手潜行右键敌对生物，打开其六个装备槽和八格可持久化背包，生物死亡时掉落背包物品","extras":null,"validators":null},
@@ -87557,7 +87925,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"展示框方块化","description":"将展示框移出服务端实体 tick 调度并在支撑方块变化时验证，同时保留原版渲染、交互、掉落、地图与比较器输出","extras":null,"validators":null},
@@ -87700,7 +88068,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"矿车功能命令权限","description":"控制矿车烟花加速与锁链列车配置命令的使用权限","extras":null,"validators":null},
@@ -87843,7 +88211,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"夺舍时交换权限","description":"true：夺舍玩家使用操控者自己的命令权限","extras":["false：夺舍玩家使用被操控者的命令权限","仅影响命令权限，不改变夺舍入口权限、存档归属或离线玩家数据"],"validators":null},
@@ -87889,7 +88257,7 @@
     "conditions": [],
     "repo": "halfkite/Carpet-FGA-Addition",
     "releases": [
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["26.4","26.4.1"],"name":"猪灵交易物品自定义","description":"开启后通过 /fga piglinBarterItemExclusions list 查看并编辑当前猪灵交易战利品表","extras":["可以通过点击列表内容进行编辑，概率总和不足 100% 时剩余部分为空交易，超过 100% 时按比例分配"],"validators":null},
@@ -87992,7 +88360,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"玩家生命值显示","description":"在多人游戏列表显示生命值。true 显示全部玩家，false 仅向 /log playerHealth 订阅者显示，nofake 不显示假人血量。","extras":null,"validators":null},
@@ -88061,7 +88429,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"夺舍操控玩家","description":"使用 /player <名字> possess 夺舍操控在线玩家或假人，无需安装 FGA 客户端","extras":["true：所有玩家可控制假人或真人","onlyfake：所有玩家仅可控制假人","opreal：普通玩家仅可控制假人，OP 可控制假人或真人","ops：仅 OP 可控制假人或真人","服务器继续遵守 Carpet commandPlayer；单人服主预先启用本规则后可用 /fga possess，无需开放局域网","功能和主要代码来源于 PlayerControl 模组，许可证为 CC0-1.0，功能为纯服务端实现"],"validators":null},
@@ -88091,7 +88459,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"夺舍操控允许跨维度","description":"允许操控者与目标处于不同维度时开始或保持夺舍","extras":null,"validators":null},
@@ -88121,7 +88489,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"夺舍操控距离","description":"限制同维度开始夺舍时操控者与目标之间的最大距离，-1 表示不限制","extras":null,"validators":null},
@@ -88229,7 +88597,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"生物死亡掉落预堆叠","description":"指定生物死亡时立即预堆叠兼容掉落物。使用 false 关闭，或填写 [zombified_piglin,zombie] 形式的列表。","extras":["省略命名空间的实体 ID 默认使用 minecraft；玩家、经验、方块掉落和未选中的生物不受影响。","同一游戏刻内，配置范围中的后续选中生物死亡掉落会并入首个兼容实体。"],"validators":null},
@@ -88285,7 +88653,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"生物死亡掉落预堆叠范围","description":"设置旧版生物死亡预堆叠的三维范围，可选 0-16 格，默认 1.5；请使用 /dropPreStack 迁移到逐实体范围。","extras":null,"validators":null},
@@ -88341,7 +88709,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"跨盒整理","description":"允许 QuickCraft 客户端请求跨盒整理背包或箱子内的潜影盒。服务端校验整理方案，再一次性应用。支持聚盒与纯盒模式。","extras":null,"validators":null},
@@ -88400,7 +88768,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"},
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"},
       {"minecraft":["1.20","1.20.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/JBK6trms","version":"1.5.4","published":"2026-08-29T15:19:01.637969Z"}
     ],
     "translations": [
@@ -88482,7 +88850,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"移除命令确认警告","description":"移除服务器发送的运行命令点击事件和对话框操作的确认警告；从 Minecraft 1.21.8 起可用","extras":["警告：只应在信任服务器命令内容时启用","在 Minecraft 1.21.8 至 26.3 的支持构建节点中，不以 / 开头的聊天按钮指令和服务端命令树未注册的指令保留客户端原有处理，包括 !!spbridge 与 Org 高亮；对话框服务端命令允许省略 /；无法区分客户端与服务端同名的命令"],"validators":null},
@@ -88589,7 +88957,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"恢复 26.2 前蜜蜂碰撞箱","description":"将蜜蜂碰撞箱恢复为 Minecraft 26.2 前的大小：宽 0.7 格、高 0.6 格。","extras":null,"validators":null},
@@ -88674,7 +89042,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"显示夺舍关系名称","description":"仅在被操控者名称后显示红色方括号，方括号内为操控者名称，操控者名称使用浅灰色","extras":null,"validators":null},
@@ -88848,7 +89216,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"静默自动进食","description":"允许兼容客户端直接消耗自身背包食物，保留饥饿、饱和度、食用效果及余留物，无食用动画、声音和粒子，默认关闭","extras":null,"validators":null},
@@ -89139,7 +89507,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"解除填充命令上限","description":"解除 /fill 与 /fillbiome 的体积上限；区块仍须加载，其他原版检查保持不变。","extras":null,"validators":null},
@@ -89195,7 +89563,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"多人游戏玩家无上限","description":"允许多人游戏服务器接纳超过 server.properties max-players 的玩家，不改变封禁、白名单和 IP 封禁检查；检测到 GCA 的 fakePlayerResident 开启时自动生效。","extras":null,"validators":null},
@@ -89283,7 +89651,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"玩家离开载具急停","description":"控制驾驶者离开矿车或船时是否立即清除载具水平速度","extras":null,"validators":null},
@@ -89339,7 +89707,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"},
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"},
       {"minecraft":["1.20.3","1.20.4"],"url":"https://modrinth.com/mod/Nfhbipsz/version/CE9c4PI6","version":"1.4.7","published":"2026-08-12T14:27:14.676849Z"},
       {"minecraft":["1.16.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/FNAebU1b","version":"1.4.7","published":"2026-08-12T14:27:03.886718Z"},
       {"minecraft":["1.18.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/R84L9rO5","version":"1.4.7","published":"2026-08-12T14:27:10.676521Z"},
@@ -89512,7 +89880,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"村民性能优化","description":"启用村民性能优化并控制 /villagerPerformance 权限：true 允许所有人，ops 需要 OP 2，1-4 表示最低权限等级。","extras":["使用 /villagerPerformance help 查看可点击的交易优化和村庄英雄赠礼配置。"],"validators":null},
@@ -89592,7 +89960,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"虚空世界生成","description":"保留新生成区块的群系与结构起点、引用和范围数据，但不放置任何方块，包括构成结构的方块","extras":null,"validators":null},
@@ -89648,7 +90016,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"}
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"}
     ],
     "translations": [
       {"language":"zh_CN","minecraft":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"name":"流浪商人不消失","description":"false 保持原版；true 使全部流浪商人不消失；controlled 仅保护命中 /villagerPerformance wanderingTrader 名称或脚下方块名单的流浪商人。","extras":null,"validators":null},
@@ -89752,7 +90120,7 @@
       {"minecraft":["26.3"],"url":"https://modrinth.com/mod/Nfhbipsz/version/aURw6NtR","version":"1.10.4","published":"2026-12-26T09:25:21.425551Z"},
       {"minecraft":["1.21.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/gy21ivHi","version":"1.10.4","published":"2026-12-26T09:23:56.026891Z"},
       {"minecraft":["26.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/qWO5ecXT","version":"1.10.4","published":"2026-12-26T09:25:07.357704Z"},
-      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8","version":"1.10.5","published":"2026-12-28T09:58:31.155624Z"},
+      {"minecraft":["26.4","26.4.1"],"url":"https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS","version":"1.10.6","published":"2026-12-31T07:30:46.305894Z"},
       {"minecraft":["1.20.3","1.20.4"],"url":"https://modrinth.com/mod/Nfhbipsz/version/CE9c4PI6","version":"1.4.7","published":"2026-08-12T14:27:14.676849Z"},
       {"minecraft":["1.16.5"],"url":"https://modrinth.com/mod/Nfhbipsz/version/FNAebU1b","version":"1.4.7","published":"2026-08-12T14:27:03.886718Z"},
       {"minecraft":["1.18.2"],"url":"https://modrinth.com/mod/Nfhbipsz/version/R84L9rO5","version":"1.4.7","published":"2026-08-12T14:27:10.676521Z"},

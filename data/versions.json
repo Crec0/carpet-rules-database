@@ -2196,6 +2196,15 @@
       "url": "https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/v2.2.2",
       "parsed": true,
       "status": "parsed"
+    },
+    "1.19.3": {
+      "selected": "1.19.3-v1.2.2",
+      "id": "112454861",
+      "revision": "112454861",
+      "published": "2023-06-12T21:53:44Z",
+      "url": "https://github.com/Gilly7CE/Carpet-Addons-Not-Found/releases/tag/1.19.3-v1.2.2",
+      "parsed": true,
+      "status": "parsed"
     }
   },
   "Hure-herd/REMS-Carpet-Addition": {
@@ -10594,20 +10603,20 @@
   },
   "halfkite/Carpet-FGA-Addition": {
     "26.4": {
-      "selected": "1.10.5",
-      "id": "7mOW0OL8",
-      "revision": "259d31a80db2c6bb86d8da6e2632fca47044ea180a9e8febea768a8a025456df9ad699e42f3e94dd0e9f74adefcee697640c4a0fa458b568886c083c102efb1b",
-      "published": "2026-12-28T09:58:31.155624Z",
-      "url": "https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8",
+      "selected": "1.10.6",
+      "id": "c9MiQuwS",
+      "revision": "609f8aefff4bf952629cc6775dafe53569504c44881a9b786be31611ae4262feab224f28daf6edd8663191b9db4bf8e1bd36b836036c4bf8363c66493ccd87c5",
+      "published": "2026-12-31T07:30:46.305894Z",
+      "url": "https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS",
       "parsed": true,
       "status": "parsed"
     },
     "26.4.1": {
-      "selected": "1.10.5",
-      "id": "7mOW0OL8",
-      "revision": "259d31a80db2c6bb86d8da6e2632fca47044ea180a9e8febea768a8a025456df9ad699e42f3e94dd0e9f74adefcee697640c4a0fa458b568886c083c102efb1b",
-      "published": "2026-12-28T09:58:31.155624Z",
-      "url": "https://modrinth.com/mod/Nfhbipsz/version/7mOW0OL8",
+      "selected": "1.10.6",
+      "id": "c9MiQuwS",
+      "revision": "609f8aefff4bf952629cc6775dafe53569504c44881a9b786be31611ae4262feab224f28daf6edd8663191b9db4bf8e1bd36b836036c4bf8363c66493ccd87c5",
+      "published": "2026-12-31T07:30:46.305894Z",
+      "url": "https://modrinth.com/mod/Nfhbipsz/version/c9MiQuwS",
       "parsed": true,
       "status": "parsed"
     },
