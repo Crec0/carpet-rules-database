@@ -3828,6 +3828,116 @@
       ]
     }
   },
+  "Melationin/ROF-Carpet-Addition": {
+    "26.3": {
+      "selected": "1.6.4.1",
+      "id": "NjVQInQw",
+      "revision": "bd60f36123f42e97f8af9044733cc900e96be891409ab30e0fb928d7da3a04471a88f55e82cef347adc386d14e5a9df827ed30061b1805428de00a7d280410dc",
+      "published": "2026-11-24T13:56:35.363598Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/NjVQInQw",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "26.2": {
+      "selected": "1.6.4.1",
+      "id": "LoRY6GXi",
+      "revision": "3d51b48ccc6e0c08d72e5a9d7d638c382a69beda93d8115c475242bb8b29f0bb4eddc4c16f7d3fbb511e8f61694fd31fecbf3d8214f3e344c3bc414dc70589b8",
+      "published": "2026-11-24T13:56:32.400698Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/LoRY6GXi",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "26.1": {
+      "selected": "1.6.4.1",
+      "id": "hqLqxp7Q",
+      "revision": "154254e1dca1cc59c39cd10b4ec8fd1cd103187646ff519405a33de101460c5e598e46e749029ea2394e8acea0b0dfb81a9de57edc8986493b4f26bfd26c2abc",
+      "published": "2026-11-24T13:56:29.938409Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/hqLqxp7Q",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "26.1.1": {
+      "selected": "1.6.4.1",
+      "id": "hqLqxp7Q",
+      "revision": "154254e1dca1cc59c39cd10b4ec8fd1cd103187646ff519405a33de101460c5e598e46e749029ea2394e8acea0b0dfb81a9de57edc8986493b4f26bfd26c2abc",
+      "published": "2026-11-24T13:56:29.938409Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/hqLqxp7Q",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "26.1.2": {
+      "selected": "1.6.4.1",
+      "id": "hqLqxp7Q",
+      "revision": "154254e1dca1cc59c39cd10b4ec8fd1cd103187646ff519405a33de101460c5e598e46e749029ea2394e8acea0b0dfb81a9de57edc8986493b4f26bfd26c2abc",
+      "published": "2026-11-24T13:56:29.938409Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/hqLqxp7Q",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.11": {
+      "selected": "1.6.4.1",
+      "id": "Xzdd1aOg",
+      "revision": "739c3cce0d75ba7eacbd4ead1c50414dedab41d8bb5974583e67c212e79f5b6d91bd29ad17ce51a0faa599769ff6c9c56b398fcde2b541ad23dc77eb1c3d0803",
+      "published": "2026-11-24T13:56:26.842106Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/Xzdd1aOg",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.9": {
+      "selected": "1.6.4.1",
+      "id": "rOIbxLxS",
+      "revision": "abb48e2997b220c35f7bc3f8968c7fdb42c76d857c505d1a86b54463e2999f115d7c29639db2c4b4a3912054ddc67104a822e393fbd6b5bba471f6ce70b5b75c",
+      "published": "2026-11-24T13:56:24.022395Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/rOIbxLxS",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.10": {
+      "selected": "1.6.4.1",
+      "id": "rOIbxLxS",
+      "revision": "abb48e2997b220c35f7bc3f8968c7fdb42c76d857c505d1a86b54463e2999f115d7c29639db2c4b4a3912054ddc67104a822e393fbd6b5bba471f6ce70b5b75c",
+      "published": "2026-11-24T13:56:24.022395Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/rOIbxLxS",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.8": {
+      "selected": "1.6.4.1",
+      "id": "bVqdIblS",
+      "revision": "2121580fd21419b8c893c94aca4946bc475b478369d1285a2e5597b80134fa5f0c88ec0b98e512a534aa9bf15f573a683de99a8022c205075088f85c03b95283",
+      "published": "2026-11-24T13:56:20.763736Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/bVqdIblS",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.6": {
+      "selected": "1.6.4.1",
+      "id": "ICk61Yz1",
+      "revision": "7069388524e7ba75c172d25ccf019a2088daacbb4988109e6266aaca2d427e4189cf6e4e53870c76d565c1e2cc9d60f1cb4cac5b5681be522880e3d0bd440678",
+      "published": "2026-11-24T13:56:18.175068Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/ICk61Yz1",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.7": {
+      "selected": "1.6.4.1",
+      "id": "ICk61Yz1",
+      "revision": "7069388524e7ba75c172d25ccf019a2088daacbb4988109e6266aaca2d427e4189cf6e4e53870c76d565c1e2cc9d60f1cb4cac5b5681be522880e3d0bd440678",
+      "published": "2026-11-24T13:56:18.175068Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/ICk61Yz1",
+      "parsed": true,
+      "status": "parsed"
+    },
+    "1.21.5": {
+      "selected": "1.6.4.1",
+      "id": "EJMA4EU6",
+      "revision": "3d23ad683560022f09931d817263385c16deb1e6243cc48ccff4c846a59740d5bd0249c1dd0c7b58fa60475c6c959d99afd1f797b51ac41b0c26eb1057771311",
+      "published": "2026-11-24T13:56:14.834860Z",
+      "url": "https://modrinth.com/mod/YP8psfXu/version/EJMA4EU6",
+      "parsed": true,
+      "status": "parsed"
+    }
+  },
   "MimicEnzymes/Carpet-dwk-addition": {
     "26.4.1": {
       "selected": "1.1",

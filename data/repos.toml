@@ -557,6 +557,14 @@ project-id = "ij9knTzG"
 settings-files = ["rms/carpet_rms_addition/CarpetRMSAdditionSettings"]
 
 [[carpet-extension]]
+display-name = "Carpet ROF Addition"
+repository = "Melationin/ROF-Carpet-Addition"
+jar-publisher = "modrinth"
+project-id = "YP8psfXu"
+settings-files = ["com/carpet/rof/ROFSettings"]
+lang-file-path = "ROFCarpetAddition/lang/en_us.json"
+
+[[carpet-extension]]
 display-name = "Carpet Roxy Addition"
 repository = "123456789-code/CarpetRoxyAddition"
 jar-publisher = "modrinth"
@@ -788,3 +796,4 @@ jar-publisher = "modrinth"
 project-id = "Iib8xwCx"
 settings-files = ["mypals/ml/settings/YetAnotherCarpetAdditionRules"]
 lang-file-path = "yetanothercarpetaddition/lang/en_us.json"
+

@@ -213,7 +213,7 @@ fun parseJar(
         val rules = mutableListOf<Rule>()
         for (entry in zip.entries()) {
             val path = entry.name.removeSuffix(".class")
-            if (!entry.name.endsWith(".class") || !project.isSettings(path)) continue
+            if (!entry.name.endsWith(".class")) continue
             val model = ClassFile.of().parse(zip.getInputStream(entry).use { it.readBytes() })
             if (project.usesFactory(path)) {
                 rules += factoryRules(model, lang, validators, project.rulesRoot, enums)
