@@ -2575,5 +2575,40 @@
       "1.17.1"
     ],
     "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "3f0f7e6814fafcf4fa2e67afabd740ced4f9fcf8ab0011a1c0af56e9e254a7e6",
+    "requirements": [
+      "1.19.4"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "e92e25ac68d19e0059ffcaa4c21aca3868bae4175a16f26db7b12b5b9994b8a2",
+    "requirements": [
+      "1.19.3"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "b93c76a1a121b6a6b648ad5086a46d70ac63e63724f75b59109677d8e1b6d9df",
+    "requirements": [
+      "1.18.2"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "6ec0e357e93fd5dfc1774faf6760dd7e24074c0da39b789958f949cd3dbb8e72",
+    "requirements": [
+      "1.17.1"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
+  },
+  {
+    "key": "2ad1391815164796981356f256e2e9bdcd2de75b86ba49fbf7b6335daa728a2a",
+    "requirements": [
+      "1.19.4"
+    ],
+    "repo": "Gilly7CE/Carpet-Addons-Not-Found"
   }
 ]
